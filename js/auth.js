@@ -1,102 +1,137 @@
 
 
-// Password visibility controls
+import { supabase } from "./supabase.js";
 
-const toggleButtons = document.querySelectorAll("[data-toggle]");
+// Display messages on the page
+function showMessage(elementId, message, isError = false) {
+    const element = document.getElementById(elementId);
 
-toggleButtons.forEach(function(button) {
+    if (!element) return;
 
-    button.addEventListener("click", function() {
+    element.textContent = message;
+    element.style.color = isError ? "#ef4444" : "#22c55e";
+}
 
+// Show or hide passwords
+document.querySelectorAll("[data-toggle]").forEach(button => {
+    button.addEventListener("click", () => {
         const inputId = button.getAttribute("data-toggle");
+        const input = document.getElementById(inputId);
 
-        const passwordInput = document.getElementById(inputId);
+        if (!input) return;
 
-        if (passwordInput.type === "password") {
-
-            passwordInput.type = "text";
-            button.textContent = "Hide";
-
-        } else {
-
-            passwordInput.type = "password";
-            button.textContent = "Show";
-
-        }
-
+        input.type = input.type === "password" ? "text" : "password";
     });
-
 });
 
 
-// Login form
-
-const loginForm = document.getElementById("login-form");
-
-if (loginForm) {
-
-    loginForm.addEventListener("submit", function(event) {
-
-        event.preventDefault();
-
-        const message = document.getElementById("login-message");
-
-        message.textContent =
-            "Your form is valid. Real login authentication will be connected later.";
-
-    });
-
-}
-
-
-// Sign-up form
+// ==================================
+// SIGNUP
+// ==================================
 
 const signupForm = document.getElementById("signup-form");
 
 if (signupForm) {
-
-    signupForm.addEventListener("submit", function(event) {
-
+    signupForm.addEventListener("submit", async (event) => {
         event.preventDefault();
 
-        const password =
-            document.getElementById("signup-password").value;
+        const fullName = document.getElementById("full-name").value.trim();
+        const email = document.getElementById("signup-email").value.trim();
+        const password = document.getElementById("signup-password").value;
+        const confirmPassword = document.getElementById("confirm-password").value;
+        const agreeTerms = document.getElementById("agree-terms").checked;
 
-        const confirmPassword =
-            document.getElementById("confirm-password").value;
-
-        const message =
-            document.getElementById("signup-message");
-
-        if (password !== confirmPassword) {
-
-            message.textContent = "Your passwords do not match.";
-
+        if (password.length < 8) {
+            showMessage("signup-message", "Password must be at least 8 characters.", true);
             return;
-
         }
 
-        message.textContent =
-            "Registration form validated! Real account creation will be connected later.";
+        if (password !== confirmPassword) {
+            showMessage("signup-message", "Passwords do not match.", true);
+            return;
+        }
 
+        if (!agreeTerms) {
+            showMessage("signup-message", "Please accept the terms and conditions.", true);
+            return;
+        }
+
+        showMessage("signup-message", "Creating your account...");
+
+        const { data, error } = await supabase.auth.signUp({
+            email: email,
+            password: password,
+            options: {
+                data: {
+                    full_name: fullName
+                }
+            }
+        });
+
+        if (error) {
+            showMessage("signup-message", error.message, true);
+            return;
+        }
+
+        if (data.session) {
+            showMessage("signup-message", "Account created successfully!");
+
+            setTimeout(() => {
+                window.location.href = "dashboard.html";
+            }, 1500);
+        } else {
+            showMessage(
+                "signup-message",
+                "Account created! Please check your email to verify your account."
+            );
+        }
     });
-
 }
 
 
-// Forgot password placeholder
+// ==================================
+// LOGIN
+// ==================================
 
-const forgotPassword =
-    document.getElementById("forgot-password");
+const loginForm = document.getElementById("login-form");
 
-if (forgotPassword) {
-
-    forgotPassword.addEventListener("click", function(event) {
-
+if (loginForm) {
+    loginForm.addEventListener("submit", async (event) => {
         event.preventDefault();
 
-        alert("Password recovery will be available when authentication is connected.");
+        const email = document.getElementById("login-email").value.trim();
+        const password = document.getElementById("login-password").value;
 
+        showMessage("login-message", "Logging in...");
+
+        const { data, error } = await supabase.auth.signInWithPassword({
+            email: email,
+            password: password
+        });
+
+        if (error) {
+            showMessage("login-message", error.message, true);
+            return;
+        }
+
+        showMessage("login-message", "Login successful!");
+
+        setTimeout(() => {
+        window.location.href = "dashboard.html";
+        }, 1000);
     });
+}
 
+
+// ==================================
+// FORGOT PASSWORD PLACEHOLDER
+// ==================================
+
+const forgotPassword = document.getElementById("forgot-password");
+
+if (forgotPassword) {
+    forgotPassword.addEventListener("click", (event) => {
+        event.preventDefault();
+        alert("Password recovery will be connected next.");
+    });
 }

@@ -1,0 +1,134 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+    body {
+        visibility: hidden;
+    }
+</style>
+    <title>Liquidity Atlas</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Website Header -->
+    <header class="topbar">
+
+        <h1>Liquidity Atlas</h1>
+
+        <nav>
+            <a href="login.html">Login</a>
+            <a href="#" data-page="dashboard">Dashboard</a>
+            <a href="#" data-page="forex">Forex</a>
+            <a href="#" data-page="crypto">Crypto</a>
+            <a href="#" data-page="stocks">Stocks</a>
+            <a href="#" data-page="commodities">Commodities</a>
+            <a href="#" data-page="calculator">Liquidity Calculator</a>
+        </nav>
+
+    </header>
+
+
+    <!-- Main Dashboard -->
+    <main class="dashboard" id="main-content">
+
+        <!-- Welcome Section -->
+        <section class="welcome">
+
+            <h2>Market Liquidity Overview</h2>
+
+            <p> 
+                Understand how money moves across financial markets.
+            </p>
+
+        </section>
+
+
+        <!-- Market Categories -->
+        <section class="market-cards">
+
+            <div class="card">
+                <h3>Forex</h3>
+                <p>Explore currency market liquidity.</p>
+                <span>Global currency markets</span>
+            </div>
+
+            <div class="card">
+                <h3>Cryptocurrency</h3>
+                <p>Understand digital asset liquidity.</p>
+                <span>Crypto markets</span>
+            </div>
+
+            <div class="card">
+                <h3>Stocks</h3>
+                <p>Explore stock market liquidity.</p>
+                <span>Equity markets</span>
+            </div>
+
+            <div class="card">
+                <h3>Commodities</h3>
+                <p>Understand gold, oil and other markets.</p>
+                <span>Commodity markets</span>
+            </div>
+
+        </section>
+
+
+        <!-- Bitcoin API Price -->
+
+        <section class="market-cards">
+
+           <div class="card">
+                <h3>Bitcoin (BTC)</h3>
+                <h2 id="bitcoin-price">Loading...</h2>
+                <span>Price in USD</span>
+            </div>
+
+           <div class="card">
+                <h3>Ethereum (ETH)</h3>
+                <h2 id="ethereum-price">Loading...</h2>
+                <span>Price in USD</span>
+            </div>
+
+           <div class="card">
+                <h3>Solana (SOL)</h3>
+                <h2 id="solana-price">Loading...</h2>
+                <span>Price in USD</span>
+            </div>
+
+        </section>
+
+
+        <!-- Educational Section -->
+        <section class="education">
+
+            <h2>Understanding Liquidity</h2>
+
+            <p>
+                Market liquidity describes how easily an asset
+                can be bought or sold without significantly
+                affecting its price.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- JavaScript -->
+    <script src="js/app.js"></script>
+
+    <script type="module" src="js/dashboard-guard.js"></script>
+
+
+</body>
+
+</html>
