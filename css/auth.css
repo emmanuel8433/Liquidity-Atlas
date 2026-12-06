@@ -11,6 +11,7 @@ body {
     color: white;
     font-family: Arial, sans-serif;
     min-height: 100vh;
+    overflow-x: hidden;
 }
 
 /* Header */
@@ -64,6 +65,7 @@ body {
     border-radius: 16px;
     border: 1px solid #263B58;
     box-shadow: 0 15px 45px rgba(0, 0, 0, 0.3);
+    overflow-wrap: anywhere;
 }
 
 .auth-icon {
@@ -212,6 +214,7 @@ body {
 
     .auth-header {
         padding: 20px;
+        gap: 14px;
     }
 
     .brand {
@@ -226,4 +229,24 @@ body {
         font-size: 24px;
     }
 
+    .form-options {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}
+
+@media (max-width: 360px) {
+    .auth-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .auth-container {
+        padding: 24px 14px;
+    }
+
+    .auth-card {
+        padding: 24px 18px;
+    }
 }

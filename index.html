@@ -19,11 +19,13 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 16px;
             padding: 22px 8%;
         }
 
         header h1 {
             color: #38bdf8;
+            margin: 0;
         }
 
         .hero {
@@ -50,6 +52,8 @@
 
         .buttons {
             display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
             gap: 15px;
             margin-top: 25px;
         }
@@ -98,6 +102,49 @@
             text-align: center;
             padding: 30px;
             color: #94a3b8;
+        }
+
+        @media (max-width: 560px) {
+            header {
+                padding: 18px 20px;
+            }
+
+            header h1 {
+                font-size: 22px;
+            }
+
+            .hero {
+                min-height: auto;
+                padding: 56px 20px;
+            }
+
+            .hero h2 {
+                font-size: clamp(30px, 11vw, 42px);
+            }
+
+            .markets {
+                padding: 32px 20px;
+            }
+
+            .buttons {
+                width: 100%;
+            }
+
+            .buttons a {
+                flex: 1 1 140px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 340px) {
+            header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .buttons a {
+                width: 100%;
+            }
         }
     </style>
 </head>

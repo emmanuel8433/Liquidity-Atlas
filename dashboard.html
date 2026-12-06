@@ -24,7 +24,12 @@
 
         <h1>Liquidity Atlas</h1>
 
-        <nav>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="menu-toggle-icon" aria-hidden="true"></span>
+        </button>
+
+        <nav id="primary-navigation">
             <a href="login.html">Login</a>
             <a href="#" data-page="dashboard">Dashboard</a>
             <a href="#" data-page="forex">Forex</a>
@@ -125,6 +130,23 @@
 
     <!-- JavaScript -->
     <script src="js/app.js"></script>
+
+    <script>
+        const menuToggle = document.querySelector(".menu-toggle");
+        const primaryNavigation = document.getElementById("primary-navigation");
+
+        menuToggle.addEventListener("click", function () {
+            const isOpen = primaryNavigation.classList.toggle("is-open");
+            menuToggle.setAttribute("aria-expanded", isOpen);
+        });
+
+        primaryNavigation.addEventListener("click", function (event) {
+            if (event.target.matches("a")) {
+                primaryNavigation.classList.remove("is-open");
+                menuToggle.setAttribute("aria-expanded", "false");
+            }
+        });
+    </script>
 
     <script type="module" src="js/dashboard-guard.js"></script>
 
