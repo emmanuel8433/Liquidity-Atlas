@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instrument Learning | Liquidity Atlas</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/instrument.css">
+</head>
+
+<body class="instrument-body" style="visibility: hidden;">
+
+    <header class="instrument-header">
+        <a href="market-explorer.html" class="back-link">
+            ← Market Explorer
+        </a>
+        <div class="brand">LIQUIDITY <span>ATLAS</span></div>
+        <span class="workspace-label">LEARNING & ANALYSIS</span>
+    </header>
+
+    <main class="instrument-main">
+
+        <section class="instrument-intro">
+            <div>
+                <p id="instrument-category">FOREX MARKET</p>
+                <h1 id="instrument-name">EUR/USD</h1>
+                <p id="instrument-description">
+                    Euro against the US Dollar
+                </p>
+            </div>
+            <div class="instrument-status">
+                <span class="status-dot"></span>
+                Instrument workspace
+            </div>
+        </section>
+
+        <section class="live-market-panel">
+            <div class="live-market-heading">
+               <div>
+                  <p>LIVE MARKET DATA</p>
+                  <h2>Market Overview</h2>
+               </div>
+               <span id="market-data-status">Connecting...</span>
+           </div>
+
+           <div class="live-market-grid">
+               <article class="market-data-card">
+                  <span>Current Price</span>
+                  <h3 id="live-price">Loading...</h3>
+               </article>
+
+               <article class="market-data-card">
+                  <span>Daily Change</span>
+                  <h3 id="live-change">Loading...</h3>
+               </article>
+
+               <article class="market-data-card">
+                  <span>Day High</span>
+                  <h3 id="live-high">Loading...</h3>
+               </article>
+
+               <article class="market-data-card">
+                  <span>Day Low</span>
+                  <h3 id="live-low">Loading...</h3>
+               </article>
+
+               <article class="market-data-card">
+                  <span>Previous Close</span>
+                  <h3 id="live-previous-close">Loading...</h3>
+               </article>
+           </div>
+
+           <p id="market-data-updated">Waiting for market data...</p>
+       </section>
+
+        <nav class="workspace-tabs">
+            <button class="workspace-tab active" data-tab="learning">
+                Learning Centre
+            </button>
+            <button class="workspace-tab" data-tab="strategies">
+                Trading Strategies
+            </button>
+            <button class="workspace-tab" data-tab="liquidity">
+                Liquidity Analysis
+            </button>
+            <button class="workspace-tab" data-tab="chart">
+                Live Chart
+            </button>
+        </nav>
+
+        <section class="workspace-section active" id="learning">
+            <div class="section-heading">
+                <p>UNDERSTAND THE MARKET</p>
+                <h2>Instrument Learning Centre</h2>
+                <span>Learn how this instrument works, what moves its price
+                    and how traders analyse it.</span>
+            </div>
+
+            <div class="learning-grid" id="learning-content"></div>
+        </section>
+
+        <section class="workspace-section" id="strategies">
+            <div class="section-heading">
+                <p>LEARN DIFFERENT APPROACHES</p>
+                <h2>10 Trading Strategies</h2>
+                <span>Explore different methods traders use to analyse
+                    this market. No strategy guarantees a profit.</span>
+            </div>
+
+            <div class="strategy-grid" id="strategy-content"></div>
+        </section>
+
+        <section class="workspace-section" id="liquidity">
+            <div class="section-heading">
+                <p>UNDERSTAND MARKET CONDITIONS</p>
+                <h2>Liquidity Analysis</h2>
+                <span>Explore the liquidity characteristics of this instrument.</span>
+            </div>
+
+            <div class="coming-soon">
+                <h3>Liquidity tools are coming in the next development stage.</h3>
+                <p>We will add spread, trading activity, market depth
+                    and slippage analysis.</p>
+            </div>
+        </section>
+
+        
+        <section class="workspace-section" id="chart">
+            <div class="section-heading">
+                <p>INTERACTIVE MARKET ANALYSIS</p>
+                <h2>Live Market Chart</h2>
+                <span>
+                   Analyse price movements, candlesticks and technical indicators.
+                </span>
+            </div>
+
+            <div class="chart-panel">
+                <div class="chart-panel-heading">
+                    <div>
+                       <span>SELECTED INSTRUMENT</span>
+                       <h3 id="chart-instrument-name">Loading...</h3>
+                    </div>
+
+                   <span class="chart-provider">POWERED BY TRADINGVIEW</span>
+                </div>
+ 
+                <div id="tradingview-chart"></div>
+
+                <p class="chart-disclaimer">
+                 Chart data is provided by TradingView. Exchange coverage,
+                 data delays and real-time availability vary by instrument.
+                </p>
+            </div>
+        </section>
+
+
+
+    </main>
+
+    <script type="module" src="js/dashboard-guard.js"></script>
+    <script type="module" src="js/instrument.js"></script>
+
+</body>
+</html>
