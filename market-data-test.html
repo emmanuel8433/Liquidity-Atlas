@@ -1,0 +1,91 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liquidity Atlas - API Test</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #081426;
+            color: #e5edf8;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 50px auto;
+            background: #10233d;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        h1 { color: #60a5fa; }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 13px 22px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        pre {
+            background: #07111f;
+            padding: 18px;
+            border-radius: 8px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Liquidity Atlas</h1>
+        <h2>Market Data API Test</h2>
+
+        <p>Test your Twelve Data connection using Apple stock.</p>
+
+        <button id="test-button">Test API Connection</button>
+
+        <pre id="result">Waiting for test...</pre>
+    </div>
+
+    <script type="module">
+        import { getMarketQuote } from "./js/market-data.js";
+
+        const button = document.getElementById("test-button");
+        const result = document.getElementById("result");
+
+        button.addEventListener("click", async () => {
+            button.disabled = true;
+            result.textContent = "Connecting to Twelve Data...";
+
+            try {
+                const data = await getMarketQuote("AAPL");
+
+                result.textContent = JSON.stringify(data, null, 2);
+
+            } catch (error) {
+                console.error(error);
+                result.textContent = "API TEST FAILED:\n" + error.message;
+
+            } finally {
+                button.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
