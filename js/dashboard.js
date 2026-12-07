@@ -68,13 +68,22 @@ document.getElementById("logout-button").addEventListener(
 
 // MOBILE SIDEBAR
 menuToggle.addEventListener("click", () => {
-    sidebar.classList.toggle("open");
-    sidebarOverlay.classList.toggle("open");
+    const isOpen = sidebar.classList.toggle("open");
+    sidebarOverlay.classList.toggle("open", isOpen);
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
 });
 
-sidebarOverlay.addEventListener("click", () => {
+function closeSidebar() {
     sidebar.classList.remove("open");
     sidebarOverlay.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open navigation");
+}
+
+sidebarOverlay.addEventListener("click", closeSidebar);
+sidebar.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", closeSidebar);
 });
 
 // FORMAT CURRENCY

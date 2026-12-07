@@ -10,6 +10,7 @@
     <title>Login | Liquidity Atlas</title>
 
     <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/theme.css">
 </head>
 
 <body>
@@ -19,6 +20,7 @@
             Liquidity <span>Atlas</span>
         </a>
 
+        <button class="theme-toggle" type="button" aria-pressed="false"></button>
         <a href="index.html" class="back-link">Back to website</a>
     </header>
 
@@ -75,9 +77,9 @@
                         Remember me
                     </label>
 
-                    <a href="#" id="forgot-password">
+                    <button type="button" id="forgot-password" class="forgot-password">
                         Forgot password?
-                    </a>
+                    </button>
 
                 </div>
 
@@ -99,6 +101,7 @@
     </main>
 
     <script type="module" src="js/auth.js"></script>
+    <script src="js/theme.js"></script>
 
 </body>
 </html>

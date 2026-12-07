@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Liquidity Atlas | Market Intelligence</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/theme.css">
 
     <style>
         body {
@@ -40,6 +41,7 @@
 
         .hero h2 {
             font-size: clamp(36px, 6vw, 60px);
+            width: 100%;
             max-width: 850px;
             margin-bottom: 15px;
         }
@@ -63,6 +65,14 @@
             border-radius: 8px;
             text-decoration: none;
             font-weight: bold;
+            transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease, box-shadow .2s ease;
+        }
+
+        .buttons a:hover,
+        .buttons a:focus-visible {
+            transform: translateY(-2px);
+            outline: none;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, .22);
         }
 
         .signup-btn {
@@ -70,9 +80,54 @@
             color: white;
         }
 
+        .signup-btn:hover,
+        .signup-btn:focus-visible {
+            background: #38bdf8;
+        }
+
         .login-btn {
             border: 1px solid #64748b;
             color: white;
+        }
+
+        .login-btn:hover,
+        .login-btn:focus-visible {
+            border-color: #38bdf8;
+            color: #38bdf8;
+        }
+
+        .header-login {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 17px;
+            border: 1px solid #38bdf8;
+            border-radius: 8px;
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background .2s ease, color .2s ease, transform .2s ease;
+        }
+
+        .header-login::after {
+            content: "→";
+            font-size: 17px;
+            line-height: 1;
+            transition: transform .2s ease;
+        }
+
+        .header-login:hover,
+        .header-login:focus-visible {
+            background: #38bdf8;
+            color: #0b1120;
+            outline: none;
+            transform: translateY(-2px);
+        }
+
+        .header-login:hover::after,
+        .header-login:focus-visible::after {
+            transform: translateX(3px);
         }
 
         .markets {
@@ -88,10 +143,21 @@
         }
 
         .market-card {
+            display: block;
             background: #172337;
             padding: 30px 20px;
             border-radius: 12px;
             border: 1px solid #26364d;
+            color: inherit;
+            text-decoration: none;
+            transition: border-color .2s ease, background .2s ease, transform .2s ease, box-shadow .2s ease;
+        }
+
+        .market-card:hover {
+            background: #1b2b43;
+            border-color: #38bdf8;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, .22);
+            transform: translateY(-4px);
         }
 
         .market-card h3 {
@@ -107,6 +173,11 @@
         @media (max-width: 560px) {
             header {
                 padding: 18px 20px;
+                flex-wrap: wrap;
+            }
+
+            header nav {
+                margin-left: auto;
             }
 
             header h1 {
@@ -126,6 +197,10 @@
                 padding: 32px 20px;
             }
 
+            .market-grid {
+                grid-template-columns: 1fr;
+            }
+
             .buttons {
                 width: 100%;
             }
@@ -133,6 +208,11 @@
             .buttons a {
                 flex: 1 1 140px;
                 text-align: center;
+            }
+
+            .hero p {
+                width: 100%;
+                overflow-wrap: anywhere;
             }
         }
 
@@ -149,12 +229,13 @@
     </style>
 </head>
 
-<body>
+<body class="home-page">
 
     <header>
         <h1>Liquidity Atlas</h1>
-        <nav>
-            <a href="login.html" class="login-btn">Login</a>
+        <nav style="display:flex; align-items:center; gap:10px">
+            <button class="theme-toggle" type="button" aria-pressed="false"></button>
+            <a href="login.html" class="header-login">Log in</a>
         </nav>
     </header>
 
@@ -185,25 +266,25 @@
 
             <div class="market-grid">
 
-                <div class="market-card">
+                <a class="market-card" href="market-explorer.html?market=forex">
                     <h3>Forex</h3>
                     <p>Explore global currency markets.</p>
-                </div>
+                </a>
 
-                <div class="market-card">
+                <a class="market-card" href="market-explorer.html?market=crypto">
                     <h3>Cryptocurrency</h3>
                     <p>Understand digital asset liquidity.</p>
-                </div>
+                </a>
 
-                <div class="market-card">
+                <a class="market-card" href="market-explorer.html?market=stocks">
                     <h3>Stocks</h3>
                     <p>Explore equity market activity.</p>
-                </div>
+                </a>
 
-                <div class="market-card">
+                <a class="market-card" href="market-explorer.html?market=commodities">
                     <h3>Commodities</h3>
                     <p>Explore gold, oil and other assets.</p>
-                </div>
+                </a>
 
             </div>
         </section>
@@ -213,5 +294,6 @@
         © 2026 Liquidity Atlas. All rights reserved.
     </footer>
 
+    <script src="js/theme.js"></script>
 </body>
 </html>

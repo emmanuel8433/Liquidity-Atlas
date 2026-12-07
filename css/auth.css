@@ -166,6 +166,20 @@ body {
     text-decoration: none;
 }
 
+.forgot-password {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #38BDF8;
+    font: inherit;
+    cursor: pointer;
+}
+
+.forgot-password:hover,
+.forgot-password:focus-visible {
+    color: #7DD3FC;
+}
+
 .terms {
     font-size: 12px;
     margin: 20px 0;

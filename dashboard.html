@@ -11,6 +11,7 @@
 
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/theme.css">
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
@@ -22,13 +23,6 @@
         <!-- SIDEBAR -->
         <aside class="sidebar" id="sidebar">
 
-
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
-            <span class="sr-only">Toggle navigation</span>
-            <span class="menu-toggle-icon" aria-hidden="true"></span>
-        </button>
-
-       
 
             <a href="dashboard.html" class="brand">
                 <span class="brand-icon">L</span>
@@ -49,10 +43,13 @@
                 <a href="instrument.html" class="nav-link" data-section="instrument">
                     <span>⚙</span> Instrument Learning
                 </a>
+
                 <a href="instrument.html#liquidity" class="nav-link" data-section="liquidity">
                     <span>▣</span> Liquidity Analysis
+                <a href="instrument.html?market=forex&amp;tab=liquidity" class="nav-link">
+                    <span>▣</span> Liquidity Analysis
                 </a>
-                <a href="#" class="nav-link" data-section="analytics">
+                <a href="market-explorer.html" class="nav-link">
                     <span>▤</span> Market Analytics
                 </a>
                 <a href="market-intelligence.html" class="nav-link">
@@ -69,7 +66,7 @@
             </nav>    
 
             <div class="sidebar-bottom">
-                <a href="#" class="nav-link" data-section="profile">
+                <a href="dashboard.html#profile-button" class="nav-link">
                     <span>◉</span> My Profile
                 </a>
 
@@ -86,7 +83,7 @@
             <!-- TOPBAR -->
             <header class="terminal-topbar">
 
-                <button id="menu-toggle" class="menu-toggle"
+                <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="sidebar"
                     aria-label="Toggle navigation">☰</button>
 
                 <div class="breadcrumb">
@@ -94,15 +91,16 @@
                 </div>
 
                 <div class="topbar-right">
+                    <button class="theme-toggle" type="button" aria-pressed="false"></button>
                     <span class="market-status">
                         <span class="status-dot"></span>
                         Market Overview
                     </span>
 
-                    <button class="profile-button" id="profile-button">
+                    <div class="profile-button" id="profile-button">
                         <span class="avatar">U</span>
                         <span id="user-name">User</span>
-                    </button>
+                    </div>
                 </div>
 
             </header>
@@ -244,21 +242,21 @@
                         <div class="tool-icon">⌁</div>
                         <h3>Spread Calculator</h3>
                         <p>Calculate bid-ask spreads and percentage spreads.</p>
-                        <a href="#" data-section="liquidity">Explore tool →</a>
+                        <a href="instrument.html?market=forex&amp;tab=liquidity">Explore tool →</a>
                     </article>
 
                     <article class="tool-card">
                         <div class="tool-icon">▥</div>
                         <h3>Volume Analysis</h3>
                         <p>Understand trading activity and market volume.</p>
-                        <a href="#" data-section="analytics">Explore tool →</a>
+                        <a href="market-explorer.html">Explore tool →</a>
                     </article>
 
                     <article class="tool-card">
                         <div class="tool-icon">◈</div>
                         <h3>Market Depth</h3>
                         <p>Learn about order books, bids and asks.</p>
-                        <a href="#" data-section="liquidity">Explore tool →</a>
+                        <a href="instrument.html?market=forex&amp;tab=liquidity">Explore tool →</a>
                     </article>
 
                 </section>
@@ -276,25 +274,9 @@
 
     <div class="sidebar-overlay" id="sidebar-overlay"></div>
 
-    <script>
-        const menuToggle = document.querySelector(".menu-toggle");
-        const primaryNavigation = document.getElementById("primary-navigation");
-
-        menuToggle.addEventListener("click", function () {
-            const isOpen = primaryNavigation.classList.toggle("is-open");
-            menuToggle.setAttribute("aria-expanded", isOpen);
-        });
-
-        primaryNavigation.addEventListener("click", function (event) {
-            if (event.target.matches("a")) {
-                primaryNavigation.classList.remove("is-open");
-                menuToggle.setAttribute("aria-expanded", "false");
-            }
-        });
-    </script>
-
     <script type="module" src="js/dashboard-guard.js"></script>
     <script type="module" src="js/dashboard.js"></script>
+    <script src="js/theme.js"></script>
 
 </body>
 </html>

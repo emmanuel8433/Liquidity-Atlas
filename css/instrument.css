@@ -4,6 +4,7 @@
     background: #071426;
     color: #e5edf8;
     font-family: Arial, sans-serif;
+    overflow-x: hidden;
 }
 
 .instrument-header {
@@ -15,6 +16,10 @@
     gap: 20px;
     border-bottom: 1px solid #1c3452;
     background: #0b1b30;
+}
+
+.instrument-header .theme-toggle {
+    color: #e5edf8;
 }
 
 .brand {
@@ -218,6 +223,30 @@
     .instrument-main {
         margin-top: 22px;
     }
+
+    .instrument-header {
+        padding: 14px 20px;
+    }
+
+    .workspace-label {
+        width: 100%;
+    }
+}
+
+@media (max-width: 420px) {
+    .instrument-main {
+        width: calc(100% - 28px);
+    }
+
+    .instrument-intro,
+    .live-market-panel,
+    .coming-soon {
+        padding: 20px;
+    }
+
+    .instrument-intro h1 {
+        font-size: 30px;
+    }
 }
 
 
@@ -309,9 +338,7 @@
         flex-direction: column;
     }
 
-    .live-market-grid {
-        grid-template-columns: 1fr 1fr;
-    }
+    .live-market-grid { grid-template-columns: 1fr; }
 }
 
 
