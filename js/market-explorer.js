@@ -283,9 +283,31 @@ const marketDescription = document.getElementById("market-description");
 const instrumentCount = document.getElementById("instrument-count");
 const detailsContainer = document.getElementById("instrument-details");
 const emptyMessage = document.getElementById("empty-message");
+const explorerSidebar = document.getElementById("explorer-sidebar");
+const explorerMenuToggle = document.getElementById("explorer-menu-toggle");
+const explorerSidebarOverlay = document.getElementById("explorer-sidebar-overlay");
 
 let currentMarket = "forex";
 let selectedInstrument = null;
+
+function closeExplorerMenu() {
+    explorerSidebar.classList.remove("open");
+    explorerSidebarOverlay.classList.remove("open");
+    explorerMenuToggle.setAttribute("aria-expanded", "false");
+    explorerMenuToggle.setAttribute("aria-label", "Open navigation");
+}
+
+explorerMenuToggle.addEventListener("click", () => {
+    const isOpen = explorerSidebar.classList.toggle("open");
+    explorerSidebarOverlay.classList.toggle("open", isOpen);
+    explorerMenuToggle.setAttribute("aria-expanded", String(isOpen));
+    explorerMenuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+});
+
+explorerSidebarOverlay.addEventListener("click", closeExplorerMenu);
+explorerSidebar.querySelectorAll("a, button").forEach((item) => {
+    item.addEventListener("click", closeExplorerMenu);
+});
 
 
 // ==========================================

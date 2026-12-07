@@ -6,20 +6,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Liquidity Atlas - API Test</title>
+    <link rel="stylesheet" href="css/theme.css">
 
     <style>
         body {
             font-family: Arial, sans-serif;
             background: #081426;
             color: #e5edf8;
-            padding: 40px;
+            margin: 0;
+            padding: clamp(16px, 5vw, 40px);
         }
 
         .container {
             max-width: 650px;
-            margin: 50px auto;
+            margin: clamp(16px, 6vw, 50px) auto;
             background: #10233d;
-            padding: 30px;
+            padding: clamp(20px, 6vw, 30px);
             border-radius: 12px;
         }
 
@@ -53,6 +55,7 @@
 
 <body>
     <div class="container">
+        <button class="theme-toggle" type="button" aria-pressed="false" style="float:right"></button>
         <h1>Liquidity Atlas</h1>
         <h2>Market Data API Test</h2>
 
@@ -87,5 +90,6 @@
             }
         });
     </script>
+    <script src="js/theme.js"></script>
 </body>
 </html>

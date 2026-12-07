@@ -263,23 +263,24 @@ function renderStrategies() {
 }
 
 
-document.querySelectorAll(".workspace-tab").forEach(button => {
-    button.addEventListener("click", () => {
-        const target = button.dataset.tab;
+function selectWorkspace(target) {
+    const tab = document.querySelector(`.workspace-tab[data-tab="${target}"]`);
 
-        document.querySelectorAll(".workspace-tab").forEach(tab => {
-            tab.classList.toggle("active", tab === button);
-        });
+    if (!tab) return;
 
-        document.querySelectorAll(".workspace-section").forEach(section => {
-            section.classList.toggle("active", section.id === target);
-        });
-
-        // Load TradingView when the chart tab is opened.
-        if (target === "chart") {
-            loadTradingViewChart();
-        }
+    document.querySelectorAll(".workspace-tab").forEach((item) => {
+        item.classList.toggle("active", item === tab);
     });
+
+    document.querySelectorAll(".workspace-section").forEach((section) => {
+        section.classList.toggle("active", section.id === target);
+    });
+
+    if (target === "chart") loadTradingViewChart();
+}
+
+document.querySelectorAll(".workspace-tab").forEach((button) => {
+    button.addEventListener("click", () => selectWorkspace(button.dataset.tab));
 });
 
 
@@ -353,7 +354,50 @@ function getTradingViewSymbol() {
 }
 
 function loadTradingViewChart() {
-    function loadTradingViewChart() {
+    const chartContainer = document.getElementById("tradingview-chart");
+    const chartName = document.getElementById("chart-instrument-name");
+
+    if (!chartContainer || !chartName) return;
+
+    chartName.textContent = instrumentName;
+    chartContainer.replaceChildren();
+
+    const widgetContainer = document.createElement("div");
+    widgetContainer.className = "tradingview-widget-container";
+
+    const widget = document.createElement("div");
+    widget.className = "tradingview-widget-container__widget";
+    widgetContainer.appendChild(widget);
+    chartContainer.appendChild(widgetContainer);
+
+    const script = document.createElement("script");
+    script.src = "https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
+    script.async = true;
+    script.textContent = JSON.stringify({
+        autosize: true,
+        symbol: getTradingViewSymbol(),
+        interval: "D",
+        timezone: "Etc/UTC",
+        theme: "dark",
+        style: "1",
+        locale: "en",
+        withdateranges: true,
+        hide_side_toolbar: false,
+        allow_symbol_change: true,
+        hide_volume: false,
+        save_image: false,
+        studies: ["MASimple@tv-basicstudies", "RSI@tv-basicstudies"],
+        calendar: false,
+        support_host: "https://www.tradingview.com"
+    });
+    script.onerror = () => {
+        chartContainer.textContent = "TradingView could not load. Check your internet connection and try again.";
+    };
+    widgetContainer.appendChild(script);
+}
+
+selectWorkspace(params.get("tab") || "learning");
+/* Legacy duplicate implementation (intentionally disabled).
     const chartContainer = document.getElementById("tradingview-chart");
     const chartName = document.getElementById("chart-instrument-name");
 
@@ -422,73 +466,5 @@ function loadTradingViewChart() {
 }
 
 
-setInterval(loadLiveQuote, 60000);
-    const chartContainer = document.getElementById("tradingview-chart");
-    const chartName = document.getElementById("chart-instrument-name");
-
-    if (!chartContainer) return;
-
-    const tradingViewSymbol = getTradingViewSymbol();
-
-    chartName.textContent = instrumentName;
-
-    // Clear the previous chart before loading another.
-    chartContainer.innerHTML = "";
-
-    const widgetContainer = document.createElement("div");
-    widgetContainer.className = "tradingview-widget-container";
-    widgetContainer.style.width = "100%";
-    widgetContainer.style.height = "100%";
-
-    const widget = document.createElement("div");
-    widget.className = "tradingview-widget-container__widget";
-    widget.style.width = "100%";
-    widget.style.height = "100%";
-
-    widgetContainer.appendChild(widget);
-    chartContainer.appendChild(widgetContainer);
-
-    const script = document.createElement("script");
-
-    script.src =
-        "https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
-
-    script.type = "text/javascript";
-    script.async = true;
-
-    const chartConfiguration = {
-        autosize: true,
-        symbol: tradingViewSymbol,
-        interval: "D",
-        timezone: "Etc/UTC",
-        theme: "dark",
-        style: "1",
-        locale: "en",
-        withdateranges: true,
-        hide_side_toolbar: false,
-        allow_symbol_change: true,
-        hide_volume: false,
-        save_image: false,
-        studies: [
-            "MASimple@tv-basicstudies",
-            "RSI@tv-basicstudies"
-        ],
-        calendar: false,
-        support_host: "https://www.tradingview.com"
-    };
-
-    script.textContent = JSON.stringify(chartConfiguration);
-
-    widgetContainer.appendChild(script);
-
-    tradingViewLoaded = true;
-
-    script.onerror = () => {
-       tradingViewLoaded = false;
-      chartContainer.textContent =
-        "TradingView could not load. Check your internet connection and try again.";
-    };
-}
-
-
+*/
 setInterval(loadLiveQuote, 60000);

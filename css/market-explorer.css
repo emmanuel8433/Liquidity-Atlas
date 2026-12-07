@@ -28,6 +28,7 @@
 .explorer-layout {
     display: flex;
     min-height: 100vh;
+    overflow-x: clip;
 }
 
 /* SIDEBAR */
@@ -121,6 +122,11 @@
     margin-bottom: 35px;
 }
 
+.explorer-menu-toggle,
+.explorer-sidebar-overlay {
+    display: none;
+}
+
 .eyebrow {
     color: var(--explorer-blue-light);
     font-size: 10px;
@@ -142,6 +148,9 @@
 .user-info {
     color: var(--explorer-blue-light);
     font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
 /* MARKET INTRO */
@@ -401,23 +410,43 @@
 }
 
 @media (max-width: 600px) {
-    .explorer-layout {
-        flex-direction: column;
-    }
-
     .explorer-sidebar {
-        width: 100%;
-        padding: 15px;
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: -320px;
+        z-index: 1001;
+        width: min(82vw, 300px);
+        padding: 24px 16px;
+        overflow-y: auto;
+        transition: left .25s ease;
     }
 
-    .explorer-nav {
-        margin-top: 18px;
+    .explorer-sidebar.open {
+        left: 0;
+    }
+
+    .explorer-sidebar-overlay.open {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        background: rgba(0, 0, 0, .65);
+    }
+
+    .explorer-menu-toggle {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .nav-heading {
-        grid-column: 1 / -1;
+        place-items: center;
+        width: 42px;
+        height: 42px;
+        flex: 0 0 auto;
+        padding: 0;
+        border: 1px solid var(--explorer-border);
+        border-radius: 8px;
+        background: transparent;
+        color: var(--explorer-text);
+        font-size: 22px;
+        cursor: pointer;
     }
 
     .explorer-header {
@@ -431,6 +460,23 @@
 
     .instrument-list {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 380px) {
+    .explorer-main {
+        padding: 18px 14px;
+    }
+
+    .instrument-list,
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .market-intro,
+    .details-placeholder,
+    .details-panel {
+        padding: 20px;
     }
 }
 

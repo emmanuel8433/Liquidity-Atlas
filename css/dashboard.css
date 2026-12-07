@@ -38,6 +38,7 @@ button {
 .terminal-layout {
     display: flex;
     min-height: 100vh;
+    overflow-x: clip;
 }
 
 /* SIDEBAR */
@@ -540,9 +541,14 @@ tbody tr:hover {
     }
 
     .menu-toggle {
-        display: block;
+        display: grid;
+        place-items: center;
+        width: 42px;
+        height: 42px;
+        padding: 0;
         background: transparent;
-        border: none;
+        border: 1px solid var(--border);
+        border-radius: 8px;
         color: white;
         font-size: 23px;
         cursor: pointer;
@@ -555,6 +561,7 @@ tbody tr:hover {
 
     .topbar-right {
         gap: 12px;
+        margin-left: auto;
     }
 
     .market-status {
@@ -590,6 +597,13 @@ tbody tr:hover {
     .terminal-footer {
         flex-direction: column;
     }
+
+    .sidebar {
+        width: min(82vw, 300px);
+        min-width: 0;
+        left: -320px;
+        overflow-y: auto;
+    }
 }
 
 @media (max-width: 420px) {
@@ -611,5 +625,14 @@ tbody tr:hover {
 
     .chart-container {
         height: 220px;
+    }
+
+    .terminal-topbar {
+        gap: 8px;
+    }
+
+    .avatar {
+        width: 30px;
+        height: 30px;
     }
 }
