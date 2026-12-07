@@ -1,0 +1,394 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Liquidity Atlas | Market Intelligence</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+
+    <style>
+        .workspace-content {
+            padding: 30px;
+            max-width: 1500px;
+            margin: auto;
+        }
+
+        .workspace-heading {
+            margin-bottom: 30px;
+        }
+
+        .workspace-heading h1 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .workspace-heading p {
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .workspace-section {
+            margin-bottom: 40px;
+        }
+
+        .workspace-section h2 {
+            font-size: 21px;
+            margin-bottom: 8px;
+        }
+
+        .section-description {
+            color: var(--muted);
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .workspace-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .workspace-card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            text-decoration: none;
+            color: var(--text);
+            transition: 0.25s ease;
+            display: block;
+        }
+
+        .workspace-card:hover {
+            background: var(--panel-hover);
+            border-color: var(--blue);
+            transform: translateY(-3px);
+        }
+
+        .workspace-icon {
+            font-size: 28px;
+            margin-bottom: 16px;
+        }
+
+        .workspace-card h3 {
+            font-size: 18px;
+            margin-bottom: 9px;
+        }
+
+        .workspace-card p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .workspace-card .card-link {
+            display: inline-block;
+            color: var(--blue-light);
+            margin-top: 18px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .coming-soon {
+            display: inline-block;
+            font-size: 11px;
+            color: var(--muted);
+            border: 1px solid var(--border);
+            padding: 5px 9px;
+            border-radius: 20px;
+            margin-top: 15px;
+        }
+
+        .academy-section {
+            padding-top: 25px;
+            border-top: 1px solid var(--border);
+        }
+
+        @media (max-width: 768px) {
+            .workspace-content {
+                padding: 20px 15px;
+            }
+
+            .workspace-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .workspace-heading h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body class="terminal-body">
+
+    <div class="terminal-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                LIQUIDITY ATLAS
+            </div>
+
+            <div class="sidebar-label">WORKSPACE</div>
+
+            <nav class="sidebar-nav" id="primary-navigation">
+
+                <a href="dashboard.html" class="nav-link">
+                    <span>⌂</span> Dashboard
+                </a>
+
+                <a href="market-intelligence.html" class="nav-link active">
+                    <span>▤</span> Market Intelligence
+                </a>
+
+                <a href="education.html" class="nav-link">
+                    <span>▣</span> Atlas Academy
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="dashboard.html" class="logout-button">
+                    ← Back to Dashboard
+                </a>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-area">
+
+            <header class="terminal-topbar">
+                <div class="breadcrumb">
+                    Workspace / Market Intelligence
+                </div>
+
+                <div class="market-status">
+                    <span></span> Market Intelligence
+                </div>
+            </header>
+
+
+            <div class="workspace-content">
+
+                <!-- PAGE INTRODUCTION -->
+                <section class="workspace-heading">
+                    <h1>Market Intelligence</h1>
+
+                    <p>
+                        Understand markets. Analyse liquidity.
+                        Make informed decisions.
+                    </p>
+                </section>
+
+
+                <!-- MAIN WORKSPACE -->
+                <section class="workspace-section">
+
+                    <h2>Market Intelligence Workspace</h2>
+
+                    <p class="section-description">
+                        Explore financial markets, analyse liquidity
+                        conditions and access practical trading tools.
+                    </p>
+
+                    <div class="workspace-grid">
+
+                        <!-- MARKET INTELLIGENCE -->
+                        <a href="market-explorer.html"
+                           class="workspace-card">
+
+                            <div class="workspace-icon">📊</div>
+
+                            <h3>Market Intelligence</h3>
+
+                            <p>
+                                Explore Forex, Cryptocurrency, Stocks
+                                and Commodities. Access market information,
+                                live prices and interactive charts.
+                            </p>
+
+                            <span class="card-link">
+                                Explore Markets →
+                            </span>
+
+                        </a>
+
+
+                        <!-- LIQUIDITY TOOLS -->
+                        <a href="instrument.html#liquidity"
+                           class="workspace-card">
+
+                            <div class="workspace-icon">💧</div>
+
+                            <h3>Liquidity Tools</h3>
+
+                            <p>
+                                Analyse bid-ask spreads, liquidity metrics,
+                                market depth and potential slippage.
+                            </p>
+
+                            <span class="card-link">
+                                Analyse Liquidity →
+                            </span>
+
+                        </a>
+
+
+                        <!-- TRADING TOOLS -->
+                        <div class="workspace-card">
+
+                            <div class="workspace-icon">🧮</div>
+
+                            <h3>Trading Tools</h3>
+
+                            <p>
+                                Calculate position sizes, risk-to-reward,
+                                pip values, potential profit and trading risk.
+                            </p>
+
+                            <span class="coming-soon">
+                                Coming Soon
+                            </span>
+
+                        </div>
+
+
+                        <!-- ATLAS ACADEMY -->
+                        <a href="education.html"
+                           class="workspace-card">
+
+                            <div class="workspace-icon">🎓</div>
+
+                            <h3>Atlas Academy</h3>
+
+                            <p>
+                                Develop your financial knowledge through
+                                structured lessons, practical learning
+                                materials and educational resources.
+                            </p>
+
+                            <span class="card-link">
+                                Enter Atlas Academy →
+                            </span>
+
+                        </a>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ATLAS ACADEMY LEARNING ENVIRONMENT -->
+                <section class="workspace-section academy-section">
+
+                    <h2>Atlas Academy</h2>
+
+                    <p class="section-description">
+                        Learn. Practise. Improve.
+                        Your connected financial learning environment.
+                    </p>
+
+                    <div class="workspace-grid">
+
+                        <!-- CHEAT SHEETS -->
+                        <a href="cheat-sheet-library.html"
+                           class="workspace-card">
+
+                            <div class="workspace-icon">📝</div>
+
+                            <h3>Cheat Sheets</h3>
+
+                            <p>
+                                Quick-reference guides covering market
+                                concepts, technical analysis and liquidity.
+                            </p>
+
+                            <span class="card-link">
+                                Explore Resources →
+                            </span>
+
+                        </a>
+
+
+                        <!-- PDF LIBRARY -->
+                        <a href="digital-library.html"
+                           class="workspace-card">
+
+                            <div class="workspace-icon">📚</div>
+
+                            <h3>PDFs</h3>
+
+                            <p>
+                                Access educational documents, reading
+                                materials and downloadable learning resources.
+                            </p>
+
+                            <span class="card-link">
+                                Open Digital Library →
+                            </span>
+
+                        </a>
+
+
+                        <!-- QUIZZES -->
+                        <a href="education.html"
+                           class="workspace-card">
+
+                            <div class="workspace-icon">🧠</div>
+
+                            <h3>Quizzes & Challenges</h3>
+
+                            <p>
+                                Test your understanding of financial markets
+                                and strengthen your practical knowledge.
+                            </p>
+
+                            <span class="coming-soon">
+                                Learning Features to Expand
+                            </span>
+
+                        </a>
+
+
+                        <!-- ACHIEVEMENTS -->
+                        <div class="workspace-card">
+
+                            <div class="workspace-icon">🏆</div>
+
+                            <h3>Achievements</h3>
+
+                            <p>
+                                Track learning progress, earn experience
+                                points and unlock achievements as you learn.
+                            </p>
+
+                            <span class="coming-soon">
+                                Coming Soon
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <script type="module" src="js/dashboard-guard.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,712 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atlas Academy | Cheat Sheets</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+
+    <style>
+        :root {
+            --academy-bg: #071426;
+            --academy-panel: #0d2038;
+            --academy-card: #102742;
+            --academy-blue: #2583f5;
+            --academy-light: #65b4ff;
+            --academy-text: #eaf3ff;
+            --academy-muted: #91a9c4;
+            --academy-border: rgba(130, 175, 225, .16);
+        }
+
+        body {
+            background: var(--academy-bg);
+            color: var(--academy-text);
+        }
+
+        .academy-content {
+            padding: 32px;
+            max-width: 1500px;
+            margin: auto;
+        }
+
+        .academy-hero {
+            position: relative;
+            overflow: hidden;
+            padding: 42px;
+            border: 1px solid var(--academy-border);
+            border-radius: 22px;
+            background:
+                radial-gradient(circle at 85% 20%, rgba(37,131,245,.25), transparent 35%),
+                linear-gradient(120deg, #102b4c, #091a30);
+            margin-bottom: 32px;
+        }
+
+        .academy-hero::after {
+            content: "↗";
+            position: absolute;
+            right: 55px;
+            top: 15px;
+            font-size: 150px;
+            font-weight: 800;
+            color: rgba(101,180,255,.09);
+            pointer-events: none;
+        }
+
+        .academy-label {
+            display: inline-block;
+            color: var(--academy-light);
+            background: rgba(37,131,245,.13);
+            border: 1px solid rgba(101,180,255,.2);
+            padding: 7px 13px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .academy-hero h1 {
+            font-size: clamp(30px, 4vw, 48px);
+            margin: 18px 0 12px;
+            max-width: 650px;
+            line-height: 1.15;
+        }
+
+        .academy-hero p {
+            color: var(--academy-muted);
+            max-width: 620px;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        .academy-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 28px;
+            margin-top: 26px;
+        }
+
+        .academy-stat strong {
+            display: block;
+            font-size: 22px;
+            color: white;
+        }
+
+        .academy-stat span {
+            color: var(--academy-muted);
+            font-size: 12px;
+        }
+
+        .academy-section {
+            margin-top: 38px;
+        }
+
+        .academy-section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .academy-section-heading h2 {
+            font-size: 22px;
+            margin: 0 0 7px;
+        }
+
+        .academy-section-heading p {
+            color: var(--academy-muted);
+            margin: 0;
+            font-size: 13px;
+        }
+
+        .academy-search {
+            width: min(100%, 360px);
+            padding: 13px 16px;
+            background: var(--academy-panel);
+            color: white;
+            border: 1px solid var(--academy-border);
+            border-radius: 10px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .academy-search:focus {
+            border-color: var(--academy-blue);
+            box-shadow: 0 0 0 3px rgba(37,131,245,.12);
+        }
+
+        .academy-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-bottom: 22px;
+        }
+
+        .academy-filter {
+            padding: 9px 15px;
+            border-radius: 30px;
+            border: 1px solid var(--academy-border);
+            background: var(--academy-panel);
+            color: var(--academy-muted);
+            cursor: pointer;
+            font-size: 12px;
+            transition: .2s;
+        }
+
+        .academy-filter:hover,
+        .academy-filter.active {
+            background: var(--academy-blue);
+            border-color: var(--academy-blue);
+            color: white;
+        }
+
+        .academy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+            gap: 18px;
+        }
+
+        .academy-card {
+            display: flex;
+            flex-direction: column;
+            min-height: 220px;
+            padding: 22px;
+            border: 1px solid var(--academy-border);
+            border-radius: 16px;
+            background: linear-gradient(145deg, #102742, #0b1c31);
+            transition: transform .2s, border-color .2s, box-shadow .2s;
+            color: var(--academy-text);
+        }
+
+        .academy-card:not(.planned):hover {
+            transform: translateY(-5px);
+            border-color: rgba(66,156,255,.65);
+            box-shadow: 0 12px 35px rgba(0,0,0,.22);
+        }
+
+        .academy-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 19px;
+        }
+
+        .academy-icon {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            background: rgba(37,131,245,.15);
+            color: var(--academy-light);
+            font-size: 23px;
+        }
+
+        .academy-status {
+            font-size: 10px;
+            padding: 6px 9px;
+            border-radius: 20px;
+            background: rgba(37,131,245,.13);
+            color: var(--academy-light);
+            font-weight: 700;
+        }
+
+        .academy-status.planned {
+            background: rgba(148,163,184,.10);
+            color: #aab9cb;
+        }
+
+        .academy-card h3 {
+            font-size: 17px;
+            margin: 0 0 9px;
+        }
+
+        .academy-card p {
+            color: var(--academy-muted);
+            font-size: 13px;
+            line-height: 1.65;
+            margin: 0 0 20px;
+        }
+
+        .academy-card-footer {
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--academy-light);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .academy-card.planned {
+            opacity: .78;
+        }
+
+        .academy-card-link {
+            text-decoration: none;
+        }
+
+        .academy-feature {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .academy-feature-main,
+        .academy-feature-side {
+            padding: 25px;
+            border-radius: 17px;
+            border: 1px solid var(--academy-border);
+            background: var(--academy-panel);
+        }
+
+        .academy-feature-main {
+            background:
+                radial-gradient(circle at 90% 10%, rgba(37,131,245,.2), transparent 40%),
+                var(--academy-panel);
+        }
+
+        .academy-feature h3 {
+            margin: 12px 0 8px;
+        }
+
+        .academy-feature p {
+            color: var(--academy-muted);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .academy-button {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 11px 17px;
+            background: var(--academy-blue);
+            color: white;
+            text-decoration: none;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .academy-feature-side ul {
+            padding-left: 18px;
+            color: var(--academy-muted);
+            line-height: 2;
+            font-size: 13px;
+        }
+
+        .academy-empty {
+            display: none;
+            padding: 30px;
+            text-align: center;
+            color: var(--academy-muted);
+            border: 1px dashed var(--academy-border);
+            border-radius: 12px;
+        }
+
+        @media(max-width: 750px) {
+            .academy-content {
+                padding: 18px;
+            }
+
+            .academy-hero {
+                padding: 27px 22px;
+            }
+
+            .academy-hero::after {
+                right: 15px;
+                font-size: 100px;
+            }
+
+            .academy-feature {
+                grid-template-columns: 1fr;
+            }
+
+            .academy-search {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard-layout">
+
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <h2>LIQUIDITY <span>ATLAS</span></h2>
+            </div>
+
+            <div class="sidebar-label">WORKSPACE</div>
+
+            <nav class="sidebar-nav" id="primary-navigation">
+                <a href="dashboard.html" class="nav-link">
+                    <span>⌂</span> Dashboard
+                </a>
+
+                <a href="market-intelligence.html" class="nav-link">
+                    <span>▤</span> Market Intelligence
+                </a>
+
+                <a href="education.html" class="nav-link active">
+                    <span>▣</span> Atlas Academy
+                </a>
+            </nav>
+
+            <div class="sidebar-label">LEARNING</div>
+
+            <nav class="sidebar-nav">
+                <a href="cheat-sheet-library.html" class="nav-link active">
+                    <span>▤</span> Cheat Sheets
+                </a>
+
+                <a href="digital-library.html" class="nav-link">
+                    <span>▧</span> Digital Library
+                </a>
+
+                <a href="education.html" class="nav-link">
+                    <span>◉</span> Quizzes & Challenges
+                </a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h2>Atlas Academy</h2>
+                    <p>Learn. Practise. Improve.</p>
+                </div>
+            </header>
+
+            <div class="academy-content">
+
+                <section class="academy-hero">
+                    <span class="academy-label">ATLAS ACADEMY / CHEAT SHEETS</span>
+
+                    <h1>Understand the markets. One concept at a time.</h1>
+
+                    <p>
+                        Explore visual trading guides covering candlestick patterns,
+                        technical analysis, market structure, liquidity and risk
+                        management. Learn the concepts, understand the charts and
+                        practise applying your knowledge.
+                    </p>
+
+                    <div class="academy-stats">
+                        <div class="academy-stat">
+                            <strong>10</strong>
+                            <span>Learning categories</span>
+                        </div>
+
+                        <div class="academy-stat">
+                            <strong>Visual</strong>
+                            <span>Illustrated explanations</span>
+                        </div>
+
+                        <div class="academy-stat">
+                            <strong>Practical</strong>
+                            <span>Real market examples</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="academy-section">
+
+                    <div class="academy-section-heading">
+                        <div>
+                            <h2>Explore learning categories</h2>
+                            <p>Choose a topic and build your market knowledge.</p>
+                        </div>
+
+                        <input
+                            type="search"
+                            class="academy-search"
+                            id="academy-search"
+                            placeholder="Search trading topics..."
+                        >
+                    </div>
+
+                    <div class="academy-filters">
+                        <button class="academy-filter active" data-filter="all">All Topics</button>
+                        <button class="academy-filter" data-filter="candlesticks">Candlesticks</button>
+                        <button class="academy-filter" data-filter="patterns">Chart Patterns</button>
+                        <button class="academy-filter" data-filter="technical">Technical Analysis</button>
+                        <button class="academy-filter" data-filter="liquidity">Liquidity</button>
+                        <button class="academy-filter" data-filter="risk">Risk Management</button>
+                    </div>
+
+                    <div class="academy-grid" id="academy-grid">
+
+                        <a href="cheat-sheets.html"
+                           class="academy-card academy-card-link"
+                           data-category="forex candlesticks"
+                           data-title="forex fundamentals">
+                            <div class="academy-card-top">
+                                <div class="academy-icon">💱</div>
+                                <span class="academy-status">AVAILABLE</span>
+                            </div>
+                            <h3>Forex Fundamentals</h3>
+                            <p>Currency pairs, pips, lots, bid, ask and the foundations of Forex trading.</p>
+                            <div class="academy-card-footer">
+                                <span>Start learning</span>
+                                <span>→</span>
+                            </div>
+                        </a>
+
+                        <div class="academy-card planned"
+                             data-category="candlesticks"
+                             data-title="candlestick fundamentals">
+                            <div class="academy-card-top">
+                                <div class="academy-icon">🕯️</div>
+                                <span class="academy-status planned">COMING NEXT</span>
+                            </div>
+                            <h3>Candlestick Fundamentals</h3>
+                            <p>Understand candle anatomy, open, close, high, low, wicks and bullish or bearish candles.</p>
+                            <div class="academy-card-footer">
+                                <span>Learning guide</span>
+                                <span>01</span>
+                            </div>
+                        </div>
+
+                        <div class="academy-card planned"
+                             data-category="candlesticks patterns"
+                             data-title="bullish and bearish candlestick patterns">
+                            <div class="academy-card-top">
+                                <div class="academy-icon">📊</div>
+                                <span class="academy-status planned">PLANNED</span>
+                            </div>
+                            <h3>Candlestick Patterns</h3>
+                            <p>Learn Doji, Hammer, Engulfing, Morning Star, Evening Star and other important patterns.</p>
+                            <div class="academy-card-footer">
+                                <span>Pattern library</span>
+                                <span>02</span>
+                            </div>
+                        </div>
+
+                        <div class="academy-card planned"
+                             data-category="patterns"
+                             data-title="chart patterns">
+                            <div class="academy-card-top">
+                                <div class="academy-icon">📈</div>
+                                <span class="academy-status planned">PLANNED</span>
+                            </div>
+                            <h3>Chart Patterns</h3>
+                            <p>Understand head and shoulders, double tops, triangles, flags, wedges and breakouts.</p>
+                            <div class="academy-card-footer">
+                                <span>Chart guide</span>
+                                <span>03</span>
+                            </div>
+                        </div>
+
+                        <div class="academy-card planned"
+                             data-category="technical"
+                             data-title="technical indicators">
+                            <div class="academy-card-top">
+                                <div class="academy-icon">📉</div>
+                                <span class="academy-status planned">PLANNED</span>
+                            </div>
+                            <h3>Technical Indicators</h3>
+                            <p>Learn RSI, MACD, Moving Averages, Bollinger Bands, ATR and volume indicators.</p>
+                            <div class="academy-card-footer">
+                                <span>Indicator guide</span>
+                                <span>04</span>
+                            </div>
+                        </div>
+
+                        <div class="academy-card planned"
+                             data-category="technical"
+                             data-title="market structure">
+                            <div class="academy-card-top">
+                                <div class="academy-icon">🏗️</div>
+                                <span class="academy-status planned">PLANNED</span>
+                            </div>
+                            <h3>Market Structure</h3>
+                            <p>Understand trends, higher highs, lower lows, support, resistance, BOS and CHoCH.</p>
+                            <div class="academy-card-footer">
+                                <span>Structure guide</span>
+                                <span>05</span>
+                            </div>
+                        </div>
+
+                        <div class="academy-card planned"
+                             data-category="liquidity"
+                             data-title="liquidity and market behaviour">
+                            <div class="academy-card-top">
+                                <div class="academy-icon">🌊</div>
+                                <span class="academy-status planned">PLANNED</span>
+                            </div>
+                            <h3>Liquidity & Market Behaviour</h3>
+                            <p>Explore buy-side liquidity, sell-side liquidity, sweeps, order blocks and fair value gaps.</p>
+                            <div class="academy-card-footer">
+                                <span>Liquidity guide</span>
+                                <span>06</span>
+                            </div>
+                        </div>
+
+                        <div class="academy-card planned"
+                             data-category="liquidity"
+                             data-title="order books and market depth">
+                            <div class="academy-card-top">
+                                <div class="academy-icon">📚</div>
+                                <span class="academy-status planned">PLANNED</span>
+                            </div>
+                            <h3>Order Books & Market Depth</h3>
+                            <p>Understand bids, asks, order books, depth, spread and how liquidity is displayed.</p>
+                            <div class="academy-card-footer">
+                                <span>Market guide</span>
+                                <span>07</span>
+                            </div>
+                        </div>
+
+                        <div class="academy-card planned"
+                             data-category="risk"
+                             data-title="risk management and position sizing">
+                            <div class="academy-card-top">
+                                <div class="academy-icon">🛡️</div>
+                                <span class="academy-status planned">PLANNED</span>
+                            </div>
+                            <h3>Risk Management</h3>
+                            <p>Learn position sizing, stop-loss, take-profit, drawdown and risk-to-reward ratios.</p>
+                            <div class="academy-card-footer">
+                                <span>Risk guide</span>
+                                <span>08</span>
+                            </div>
+                        </div>
+
+                        <div class="academy-card planned"
+                             data-category="risk"
+                             data-title="trading psychology">
+                            <div class="academy-card-top">
+                                <div class="academy-icon">🧠</div>
+                                <span class="academy-status planned">PLANNED</span>
+                            </div>
+                            <h3>Trading Psychology</h3>
+                            <p>Understand discipline, emotional decisions, patience, consistency and trading habits.</p>
+                            <div class="academy-card-footer">
+                                <span>Psychology guide</span>
+                                <span>09</span>
+                            </div>
+                        </div>
+
+                        <div class="academy-card planned"
+                             data-category="technical risk"
+                             data-title="trading formulas and calculations">
+                            <div class="academy-card-top">
+                                <div class="academy-icon">🧮</div>
+                                <span class="academy-status planned">PLANNED</span>
+                            </div>
+                            <h3>Trading Formulas</h3>
+                            <p>Explore pip value, profit and loss, spread, position size and trading calculations.</p>
+                            <div class="academy-card-footer">
+                                <span>Formula guide</span>
+                                <span>10</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="academy-empty" id="academy-empty">
+                        No matching topics found. Try another search.
+                    </div>
+
+                </section>
+
+                <section class="academy-section">
+                    <div class="academy-feature">
+
+                        <div class="academy-feature-main">
+                            <span class="academy-label">LEARNING APPROACH</span>
+                            <h3>Don't just memorise patterns. Understand the market.</h3>
+                            <p>
+                                Every guide will combine clear explanations, visual
+                                diagrams, sample charts, practical examples and
+                                common mistakes. The objective is to help you
+                                understand why a market pattern matters, not just
+                                recognise its name.
+                            </p>
+                            <a href="cheat-sheets.html" class="academy-button">
+                                Explore available guide →
+                            </a>
+                        </div>
+
+                        <div class="academy-feature-side">
+                            <h3>What each guide includes</h3>
+                            <ul>
+                                <li>Visual illustrations and diagrams</li>
+                                <li>Clear beginner-friendly explanations</li>
+                                <li>Market interpretation</li>
+                                <li>Practical chart examples</li>
+                                <li>Confirmation and limitations</li>
+                                <li>Quick revision points</li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const searchInput = document.getElementById("academy-search");
+        const filterButtons = document.querySelectorAll(".academy-filter");
+        const cards = document.querySelectorAll(".academy-card");
+        const emptyMessage = document.getElementById("academy-empty");
+
+        let activeFilter = "all";
+
+        function filterAcademyCards() {
+            const searchTerm = searchInput.value.toLowerCase().trim();
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const categories = card.dataset.category.toLowerCase();
+                const title = card.dataset.title.toLowerCase();
+                const description = card.textContent.toLowerCase();
+
+                const matchesSearch =
+                    title.includes(searchTerm) ||
+                    description.includes(searchTerm);
+
+                const matchesFilter =
+                    activeFilter === "all" ||
+                    categories.split(" ").includes(activeFilter);
+
+                const shouldShow = matchesSearch && matchesFilter;
+
+                card.style.display = shouldShow ? "flex" : "none";
+
+                if (shouldShow) visibleCount++;
+            });
+
+            emptyMessage.style.display =
+                visibleCount === 0 ? "block" : "none";
+        }
+
+        searchInput.addEventListener("input", filterAcademyCards);
+
+        filterButtons.forEach(button => {
+            button.addEventListener("click", () => {
+                filterButtons.forEach(item =>
+                    item.classList.remove("active")
+                );
+
+                button.classList.add("active");
+                activeFilter = button.dataset.filter;
+
+                filterAcademyCards();
+            });
+        });
+    </script>
+
+    <script type="module" src="js/dashboard-guard.js"></script>
+</body>
+</html>

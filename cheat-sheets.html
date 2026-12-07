@@ -1,0 +1,944 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Atlas Academy | Forex Fundamentals</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+
+    <style>
+        .cheat-content {
+            max-width: 1200px;
+            margin: auto;
+            padding: 30px;
+        }
+
+        .cheat-hero {
+            padding: 30px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: linear-gradient(135deg, #142b49, #102039);
+            margin-bottom: 30px;
+        }
+
+        .cheat-hero small {
+            color: var(--blue-light);
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .cheat-hero h1 {
+            font-size: 30px;
+            margin: 12px 0;
+        }
+
+        .cheat-hero p {
+            color: #b4c5da;
+            line-height: 1.7;
+            max-width: 700px;
+        }
+
+        .lesson-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 22px 0 30px;
+        }
+
+        .lesson-nav a {
+            color: var(--text);
+            text-decoration: none;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .lesson-nav a:hover {
+            border-color: var(--blue);
+            color: var(--blue-light);
+        }
+
+        .lesson-card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 25px;
+            margin-bottom: 24px;
+        }
+
+        .lesson-number {
+            color: var(--blue-light);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .lesson-card h2 {
+            margin: 10px 0;
+            font-size: 22px;
+        }
+
+        .lesson-card > p {
+            color: var(--muted);
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .diagram {
+            background: #0b1728;
+            border: 1px solid #29415e;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 22px 0;
+            overflow-x: auto;
+        }
+
+        .diagram svg {
+            display: block;
+            width: 100%;
+            min-width: 290px;
+            max-width: 700px;
+            height: auto;
+            margin: auto;
+        }
+
+        .diagram-caption {
+            color: #a9bdd5;
+            text-align: center;
+            font-size: 12px;
+            margin-top: 12px;
+        }
+
+        .explanation {
+            border-left: 3px solid var(--blue);
+            background: rgba(37, 137, 232, 0.08);
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+
+        .explanation strong {
+            display: block;
+            margin-bottom: 7px;
+            color: var(--blue-light);
+        }
+
+        .explanation p {
+            color: #c0cede;
+            font-size: 14px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .example-box {
+            background: #0d1b2d;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 18px;
+            margin-top: 18px;
+        }
+
+        .example-box h3 {
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .example-box p {
+            color: #bdcadd;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .formula {
+            background: #102b48;
+            color: #70bdff;
+            padding: 14px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 17px;
+            font-weight: 700;
+            margin: 15px 0;
+        }
+
+        .cheat-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .cheat-table th,
+        .cheat-table td {
+            text-align: left;
+            padding: 13px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .cheat-table th {
+            color: var(--blue-light);
+        }
+
+        .cheat-table td {
+            color: #c0cede;
+        }
+
+        .key-points {
+            padding-left: 20px;
+            color: #c0cede;
+            line-height: 2;
+            font-size: 14px;
+        }
+
+        .revision-box {
+            background: linear-gradient(135deg, #102b48, #142238);
+            border: 1px solid var(--blue);
+            border-radius: 12px;
+            padding: 24px;
+            margin-top: 30px;
+        }
+
+        .revision-box h2 {
+            margin-bottom: 15px;
+        }
+
+        .revision-box li {
+            color: #c0cede;
+            line-height: 1.9;
+            font-size: 14px;
+        }
+
+        .page-footer {
+            color: var(--muted);
+            text-align: center;
+            font-size: 12px;
+            padding: 25px 0;
+        }
+
+        @media (max-width: 768px) {
+            .cheat-content {
+                padding: 18px 14px;
+            }
+
+            .cheat-hero {
+                padding: 22px;
+            }
+
+            .cheat-hero h1 {
+                font-size: 25px;
+            }
+
+            .lesson-card {
+                padding: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body class="terminal-body">
+
+<div class="terminal-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">LIQUIDITY ATLAS</div>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav" id="primary-navigation">
+
+            <a href="dashboard.html" class="nav-link">
+                <span>⌂</span> Dashboard
+            </a>
+
+            <a href="market-intelligence.html" class="nav-link">
+                <span>▤</span> Market Intelligence
+            </a>
+
+            <a href="education.html" class="nav-link active">
+                <span>▣</span> Atlas Academy
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="market-intelligence.html" class="logout-button">
+                ← Back to Workspace
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-area">
+
+        <header class="terminal-topbar">
+            <div class="breadcrumb">
+                Atlas Academy / Cheat Sheets / Forex
+            </div>
+        </header>
+
+
+        <div class="cheat-content">
+
+            <!-- INTRODUCTION -->
+            <section class="cheat-hero">
+
+                <small>ATLAS ACADEMY • CHEAT SHEET 01</small>
+
+                <h1>Forex Fundamentals</h1>
+
+                <p>
+                    Learn the essential concepts behind the foreign
+                    exchange market. This visual guide introduces
+                    currency pairs, bid and ask prices, spreads,
+                    pips and trading lots.
+                </p>
+
+                <p>
+                    <strong>Level:</strong> Beginner
+                    &nbsp; | &nbsp;
+                    <strong>Subject:</strong> Forex
+                </p>
+
+            </section>
+
+
+            <!-- LESSON NAVIGATION -->
+            <nav class="lesson-nav">
+
+                <a href="#forex">01. Forex</a>
+                <a href="#pairs">02. Currency Pairs</a>
+                <a href="#spread">03. Bid & Ask</a>
+                <a href="#pips">04. Pips</a>
+                <a href="#lots">05. Lots</a>
+                <a href="#revision">Quick Revision</a>
+
+            </nav>
+
+
+            <!-- LESSON 1 -->
+            <section class="lesson-card" id="forex">
+
+                <span class="lesson-number">LESSON 01</span>
+
+                <h2>What is Forex?</h2>
+
+                <p>
+                    Forex means Foreign Exchange. It is the global
+                    financial market where currencies are exchanged
+                    against one another.
+                </p>
+
+                <div class="diagram">
+
+                    <svg viewBox="0 0 650 250"
+                         xmlns="http://www.w3.org/2000/svg">
+
+                        <rect x="10" y="10" width="630" height="230"
+                              rx="14" fill="#10243c"/>
+
+                        <rect x="35" y="65" width="210" height="110"
+                              rx="12" fill="#183b60"
+                              stroke="#4caeff"/>
+
+                        <text x="140" y="108" fill="#ffffff"
+                              font-size="23" text-anchor="middle"
+                              font-weight="bold">USD</text>
+
+                        <text x="140" y="137" fill="#a9bdd5"
+                              font-size="14" text-anchor="middle">
+                            US Dollar
+                        </text>
+
+                        <path d="M265 120 H385"
+                              stroke="#4caeff" stroke-width="4"
+                              stroke-linecap="round"/>
+
+                        <path d="M370 105 L388 120 L370 135"
+                              stroke="#4caeff" stroke-width="4"
+                              fill="none"/>
+
+                        <rect x="405" y="65" width="210" height="110"
+                              rx="12" fill="#183b60"
+                              stroke="#4caeff"/>
+
+                        <text x="510" y="108" fill="#ffffff"
+                              font-size="23" text-anchor="middle"
+                              font-weight="bold">EUR</text>
+
+                        <text x="510" y="137" fill="#a9bdd5"
+                              font-size="14" text-anchor="middle">
+                            Euro
+                        </text>
+
+                        <text x="325" y="48" fill="#70bdff"
+                              font-size="14" text-anchor="middle">
+                            Currency Exchange
+                        </text>
+
+                        <text x="325" y="207" fill="#a9bdd5"
+                              font-size="13" text-anchor="middle">
+                            Buying one currency involves selling another
+                        </text>
+
+                    </svg>
+
+                    <div class="diagram-caption">
+                        Illustration 1: Forex involves exchanging one
+                        currency for another.
+                    </div>
+
+                </div>
+
+                <div class="explanation">
+
+                    <strong>Understanding the picture</strong>
+
+                    <p>
+                        The diagram shows two currencies: the US Dollar
+                        and the Euro. When exchanging currencies, one
+                        currency is bought while another is sold.
+                        Forex prices show how much one currency is worth
+                        relative to another.
+                    </p>
+
+                </div>
+
+                <div class="example-box">
+
+                    <h3>Practical example</h3>
+
+                    <p>
+                        If you exchange US Dollars for Euros, you are
+                        selling USD and buying EUR. The exchange rate
+                        determines how many Euros you receive.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- LESSON 2 -->
+            <section class="lesson-card" id="pairs">
+
+                <span class="lesson-number">LESSON 02</span>
+
+                <h2>Understanding Currency Pairs</h2>
+
+                <p>
+                    Forex currencies are quoted in pairs. A currency pair
+                    tells you the value of one currency compared with another.
+                </p>
+
+                <div class="diagram">
+
+                    <svg viewBox="0 0 650 270"
+                         xmlns="http://www.w3.org/2000/svg">
+
+                        <rect x="10" y="10" width="630" height="250"
+                              rx="14" fill="#10243c"/>
+
+                        <rect x="75" y="55" width="205" height="105"
+                              rx="12" fill="#174a76"
+                              stroke="#4caeff" stroke-width="2"/>
+
+                        <rect x="370" y="55" width="205" height="105"
+                              rx="12" fill="#184a40"
+                              stroke="#20c997" stroke-width="2"/>
+
+                        <text x="177" y="105" fill="white"
+                              text-anchor="middle" font-size="32"
+                              font-weight="bold">EUR</text>
+
+                        <text x="177" y="133" fill="#a9bdd5"
+                              text-anchor="middle" font-size="14">
+                            Base Currency
+                        </text>
+
+                        <text x="472" y="105" fill="white"
+                              text-anchor="middle" font-size="32"
+                              font-weight="bold">USD</text>
+
+                        <text x="472" y="133" fill="#a9bdd5"
+                              text-anchor="middle" font-size="14">
+                            Quote Currency
+                        </text>
+
+                        <text x="325" y="112" fill="#ffffff"
+                              text-anchor="middle" font-size="34">/</text>
+
+                        <text x="325" y="200" fill="#70bdff"
+                              text-anchor="middle" font-size="19"
+                              font-weight="bold">EUR/USD = 1.0850</text>
+
+                        <text x="325" y="226" fill="#a9bdd5"
+                              text-anchor="middle" font-size="14">
+                            1 EUR = 1.0850 USD
+                        </text>
+
+                    </svg>
+
+                    <div class="diagram-caption">
+                        Illustration 2: The structure of the EUR/USD
+                        currency pair.
+                    </div>
+
+                </div>
+
+                <div class="explanation">
+
+                    <strong>Understanding the picture</strong>
+
+                    <p>
+                        EUR is the base currency because it appears first.
+                        USD is the quote currency because it appears second.
+                        The exchange rate tells us how much of the quote
+                        currency is needed to equal one unit of the base
+                        currency.
+                    </p>
+
+                </div>
+
+                <div class="example-box">
+
+                    <h3>Practical example</h3>
+
+                    <p>
+                        EUR/USD = 1.0850 means one Euro is worth
+                        1.0850 US Dollars.
+                    </p>
+
+                    <p>
+                        If EUR/USD rises to 1.0900, the Euro has
+                        appreciated against the US Dollar over that
+                        price movement.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- LESSON 3 -->
+            <section class="lesson-card" id="spread">
+
+                <span class="lesson-number">LESSON 03</span>
+
+                <h2>Bid Price, Ask Price and Spread</h2>
+
+                <p>
+                    Every Forex quote generally has two important prices:
+                    the bid price and the ask price.
+                </p>
+
+                <div class="diagram">
+
+                    <svg viewBox="0 0 650 270"
+                         xmlns="http://www.w3.org/2000/svg">
+
+                        <rect x="10" y="10" width="630" height="250"
+                              rx="14" fill="#10243c"/>
+
+                        <rect x="45" y="55" width="235" height="125"
+                              rx="12" fill="#163d35"
+                              stroke="#20c997"/>
+
+                        <rect x="370" y="55" width="235" height="125"
+                              rx="12" fill="#472a36"
+                              stroke="#f06b78"/>
+
+                        <text x="162" y="90" fill="#20c997"
+                              text-anchor="middle" font-size="17">
+                            BID PRICE
+                        </text>
+
+                        <text x="162" y="130" fill="white"
+                              text-anchor="middle" font-size="27"
+                              font-weight="bold">1.0850</text>
+
+                        <text x="162" y="155" fill="#b7d5cc"
+                              text-anchor="middle" font-size="13">
+                            Price buyers pay
+                        </text>
+
+                        <text x="487" y="90" fill="#f06b78"
+                              text-anchor="middle" font-size="17">
+                            ASK PRICE
+                        </text>
+
+                        <text x="487" y="130" fill="white"
+                              text-anchor="middle" font-size="27"
+                              font-weight="bold">1.0852</text>
+
+                        <text x="487" y="155" fill="#e2bdc4"
+                              text-anchor="middle" font-size="13">
+                            Price sellers ask
+                        </text>
+
+                        <path d="M285 115 H365"
+                              stroke="#70bdff" stroke-width="3"/>
+
+                        <text x="325" y="205" fill="#70bdff"
+                              font-size="16" text-anchor="middle"
+                              font-weight="bold">2 PIPS</text>
+
+                        <text x="325" y="230" fill="#a9bdd5"
+                              font-size="13" text-anchor="middle">
+                            Bid-Ask Spread
+                        </text>
+
+                    </svg>
+
+                    <div class="diagram-caption">
+                        Illustration 3: Bid and ask prices create the spread.
+                    </div>
+
+                </div>
+
+                <div class="explanation">
+
+                    <strong>Understanding the picture</strong>
+
+                    <p>
+                        The bid is the price at which you can sell the
+                        currency pair to your broker. The ask is the
+                        price at which you can buy it. The difference
+                        between them is called the spread.
+                    </p>
+
+                </div>
+
+                <div class="formula">
+                    Spread = Ask Price − Bid Price
+                </div>
+
+                <div class="example-box">
+
+                    <h3>Practical calculation</h3>
+
+                    <p>Ask = 1.0852</p>
+                    <p>Bid = 1.0850</p>
+                    <p>Spread = 1.0852 − 1.0850</p>
+
+                    <p><strong>Spread = 0.0002 = 2 pips</strong></p>
+
+                    <p>
+                        This example uses a standard four-decimal
+                        EUR/USD quote. Actual transaction costs can
+                        also include commissions and other fees.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- LESSON 4 -->
+            <section class="lesson-card" id="pips">
+
+                <span class="lesson-number">LESSON 04</span>
+
+                <h2>Understanding Pips</h2>
+
+                <p>
+                    A pip is a standard unit used to measure changes
+                    in the exchange rate of a currency pair.
+                </p>
+
+                <div class="diagram">
+
+                    <svg viewBox="0 0 650 260"
+                         xmlns="http://www.w3.org/2000/svg">
+
+                        <rect x="10" y="10" width="630" height="240"
+                              rx="14" fill="#10243c"/>
+
+                        <path d="M85 115 H565"
+                              stroke="#57728e" stroke-width="5"
+                              stroke-linecap="round"/>
+
+                        <path d="M555 100 L575 115 L555 130"
+                              stroke="#57728e" stroke-width="4"
+                              fill="none"/>
+
+                        <circle cx="125" cy="115" r="12"
+                                fill="#f06b78"/>
+
+                        <circle cx="500" cy="115" r="12"
+                                fill="#20c997"/>
+
+                        <text x="125" y="80" fill="#ffffff"
+                              text-anchor="middle" font-size="18"
+                              font-weight="bold">1.0850</text>
+
+                        <text x="500" y="80" fill="#ffffff"
+                              text-anchor="middle" font-size="18"
+                              font-weight="bold">1.0870</text>
+
+                        <text x="125" y="158" fill="#f06b78"
+                              text-anchor="middle" font-size="14">
+                            Starting Price
+                        </text>
+
+                        <text x="500" y="158" fill="#20c997"
+                              text-anchor="middle" font-size="14">
+                            Ending Price
+                        </text>
+
+                        <rect x="235" y="185" width="180" height="38"
+                              rx="18" fill="#174a76"/>
+
+                        <text x="325" y="210" fill="#ffffff"
+                              text-anchor="middle" font-size="17"
+                              font-weight="bold">20 PIPS</text>
+
+                    </svg>
+
+                    <div class="diagram-caption">
+                        Illustration 4: A EUR/USD price movement from
+                        1.0850 to 1.0870.
+                    </div>
+
+                </div>
+
+                <div class="explanation">
+
+                    <strong>Understanding the picture</strong>
+
+                    <p>
+                        The price moves from 1.0850 to 1.0870.
+                        Subtracting the starting price from the ending
+                        price gives 0.0020. For a standard EUR/USD quote,
+                        one pip is 0.0001. Therefore, the movement is
+                        20 pips upward.
+                    </p>
+
+                </div>
+
+                <div class="formula">
+                    Pips = Price Movement ÷ 0.0001
+                </div>
+
+                <div class="example-box">
+
+                    <h3>Important pip rules</h3>
+
+                    <ul class="key-points">
+                        <li>Most Forex pairs: 1 pip = 0.0001.</li>
+                        <li>JPY currency pairs: 1 pip = 0.01.</li>
+                        <li>Some brokers display fractional pips, called pipettes.</li>
+                        <li>One pipette is typically one-tenth of a pip.</li>
+                    </ul>
+
+                </div>
+
+            </section>
+
+
+            <!-- LESSON 5 -->
+            <section class="lesson-card" id="lots">
+
+                <span class="lesson-number">LESSON 05</span>
+
+                <h2>Understanding Lots</h2>
+
+                <p>
+                    A lot represents the size of a Forex trade.
+                    It tells you how many units of the base currency
+                    you are trading.
+                </p>
+
+                <div class="diagram">
+
+                    <svg viewBox="0 0 650 300"
+                         xmlns="http://www.w3.org/2000/svg">
+
+                        <rect x="10" y="10" width="630" height="280"
+                              rx="14" fill="#10243c"/>
+
+                        <text x="325" y="45" fill="#ffffff"
+                              font-size="18" font-weight="bold"
+                              text-anchor="middle">
+                            Forex Lot Sizes
+                        </text>
+
+                        <rect x="60" y="75" width="150" height="155"
+                              rx="10" fill="#174a76"/>
+
+                        <rect x="250" y="75" width="150" height="155"
+                              rx="10" fill="#17604f"/>
+
+                        <rect x="440" y="75" width="150" height="155"
+                              rx="10" fill="#674c25"/>
+
+                        <text x="135" y="112" fill="white"
+                              text-anchor="middle" font-size="17">
+                            STANDARD
+                        </text>
+
+                        <text x="135" y="158" fill="white"
+                              text-anchor="middle" font-size="25"
+                              font-weight="bold">100,000</text>
+
+                        <text x="135" y="190" fill="#c5d7ea"
+                              text-anchor="middle" font-size="13">
+                            Units
+                        </text>
+
+                        <text x="325" y="112" fill="white"
+                              text-anchor="middle" font-size="17">
+                            MINI
+                        </text>
+
+                        <text x="325" y="158" fill="white"
+                              text-anchor="middle" font-size="25"
+                              font-weight="bold">10,000</text>
+
+                        <text x="325" y="190" fill="#c5d7ea"
+                              text-anchor="middle" font-size="13">
+                            Units
+                        </text>
+
+                        <text x="515" y="112" fill="white"
+                              text-anchor="middle" font-size="17">
+                            MICRO
+                        </text>
+
+                        <text x="515" y="158" fill="white"
+                              text-anchor="middle" font-size="25"
+                              font-weight="bold">1,000</text>
+
+                        <text x="515" y="190" fill="#c5d7ea"
+                              text-anchor="middle" font-size="13">
+                            Units
+                        </text>
+
+                        <text x="325" y="260" fill="#a9bdd5"
+                              text-anchor="middle" font-size="14">
+                            Standard: 1.00 lot | Mini: 0.10 lot |
+                            Micro: 0.01 lot
+                        </text>
+
+                    </svg>
+
+                    <div class="diagram-caption">
+                        Illustration 5: Three commonly used Forex lot sizes.
+                    </div>
+
+                </div>
+
+                <div class="explanation">
+
+                    <strong>Understanding the picture</strong>
+
+                    <p>
+                        A standard lot represents 100,000 units of the
+                        base currency. A mini lot represents 10,000 units,
+                        while a micro lot represents 1,000 units.
+                        The smaller the lot size, the fewer currency
+                        units are involved in the trade.
+                    </p>
+
+                </div>
+
+                <table class="cheat-table">
+
+                    <thead>
+                        <tr>
+                            <th>Lot Type</th>
+                            <th>Lot Size</th>
+                            <th>Currency Units</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Standard</td>
+                            <td>1.00</td>
+                            <td>100,000</td>
+                        </tr>
+
+                        <tr>
+                            <td>Mini</td>
+                            <td>0.10</td>
+                            <td>10,000</td>
+                        </tr>
+
+                        <tr>
+                            <td>Micro</td>
+                            <td>0.01</td>
+                            <td>1,000</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+                <div class="example-box">
+
+                    <h3>Practical example</h3>
+
+                    <p>
+                        If you trade 0.10 lots of EUR/USD, you are
+                        trading 10,000 Euros of the base currency.
+                    </p>
+
+                    <p>
+                        Remember: a larger position can produce larger
+                        profits or losses for the same price movement.
+                        Lot size should be determined using risk
+                        management, not guesswork.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- QUICK REVISION -->
+            <section class="revision-box" id="revision">
+
+                <h2>Quick Revision</h2>
+
+                <ul>
+                    <li><strong>Forex:</strong> The market for exchanging currencies.</li>
+                    <li><strong>Currency pair:</strong> Two currencies quoted together.</li>
+                    <li><strong>Base currency:</strong> The first currency in a pair.</li>
+                    <li><strong>Quote currency:</strong> The second currency in a pair.</li>
+                    <li><strong>Bid:</strong> Price at which you can sell.</li>
+                    <li><strong>Ask:</strong> Price at which you can buy.</li>
+                    <li><strong>Spread:</strong> Difference between ask and bid.</li>
+                    <li><strong>Pip:</strong> Standard unit of price movement.</li>
+                    <li><strong>Lot:</strong> Measurement of trade size.</li>
+                </ul>
+
+            </section>
+
+
+            <footer class="page-footer">
+                LIQUIDITY ATLAS • ATLAS ACADEMY
+
+                <p>
+                    Learn. Practise. Improve.
+                </p>
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script type="module" src="js/dashboard-guard.js"></script>
+
+</body>
+</html>

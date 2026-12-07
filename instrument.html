@@ -1,165 +1,739 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Instrument Learning | Liquidity Atlas</title>
+
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/instrument.css">
+    <link rel="stylesheet" href="css/liquidity-analysis.css">
 </head>
 
 <body class="instrument-body" style="visibility: hidden;">
 
+    <!-- HEADER -->
     <header class="instrument-header">
+
         <a href="market-explorer.html" class="back-link">
             ← Market Explorer
         </a>
-        <div class="brand">LIQUIDITY <span>ATLAS</span></div>
+
+        <div class="brand">
+            LIQUIDITY <span>ATLAS</span>
+        </div>
+
         <span class="workspace-label">LEARNING & ANALYSIS</span>
+
     </header>
+
 
     <main class="instrument-main">
 
+        <!-- INSTRUMENT INTRODUCTION -->
         <section class="instrument-intro">
+
             <div>
                 <p id="instrument-category">FOREX MARKET</p>
+
                 <h1 id="instrument-name">EUR/USD</h1>
+
                 <p id="instrument-description">
                     Euro against the US Dollar
                 </p>
             </div>
+
             <div class="instrument-status">
                 <span class="status-dot"></span>
                 Instrument workspace
             </div>
+
         </section>
 
+
+        <!-- LIVE MARKET DATA -->
         <section class="live-market-panel">
+
             <div class="live-market-heading">
-               <div>
-                  <p>LIVE MARKET DATA</p>
-                  <h2>Market Overview</h2>
-               </div>
-               <span id="market-data-status">Connecting...</span>
-           </div>
 
-           <div class="live-market-grid">
-               <article class="market-data-card">
-                  <span>Current Price</span>
-                  <h3 id="live-price">Loading...</h3>
-               </article>
+                <div>
+                    <p>LIVE MARKET DATA</p>
+                    <h2>Market Overview</h2>
+                </div>
 
-               <article class="market-data-card">
-                  <span>Daily Change</span>
-                  <h3 id="live-change">Loading...</h3>
-               </article>
+                <span id="market-data-status">
+                    Connecting...
+                </span>
 
-               <article class="market-data-card">
-                  <span>Day High</span>
-                  <h3 id="live-high">Loading...</h3>
-               </article>
+            </div>
 
-               <article class="market-data-card">
-                  <span>Day Low</span>
-                  <h3 id="live-low">Loading...</h3>
-               </article>
 
-               <article class="market-data-card">
-                  <span>Previous Close</span>
-                  <h3 id="live-previous-close">Loading...</h3>
-               </article>
-           </div>
+            <div class="live-market-grid">
 
-           <p id="market-data-updated">Waiting for market data...</p>
-       </section>
+                <article class="market-data-card">
+                    <span>Current Price</span>
+                    <h3 id="live-price">Loading...</h3>
+                </article>
 
+                <article class="market-data-card">
+                    <span>Daily Change</span>
+                    <h3 id="live-change">Loading...</h3>
+                </article>
+
+                <article class="market-data-card">
+                    <span>Day High</span>
+                    <h3 id="live-high">Loading...</h3>
+                </article>
+
+                <article class="market-data-card">
+                    <span>Day Low</span>
+                    <h3 id="live-low">Loading...</h3>
+                </article>
+
+                <article class="market-data-card">
+                    <span>Previous Close</span>
+                    <h3 id="live-previous-close">Loading...</h3>
+                </article>
+
+            </div>
+
+            <p id="market-data-updated">
+                Waiting for market data...
+            </p>
+
+        </section>
+
+
+        <!-- WORKSPACE NAVIGATION -->
         <nav class="workspace-tabs">
+
             <button class="workspace-tab active" data-tab="learning">
                 Learning Centre
             </button>
+
             <button class="workspace-tab" data-tab="strategies">
                 Trading Strategies
             </button>
+
             <button class="workspace-tab" data-tab="liquidity">
                 Liquidity Analysis
             </button>
+
             <button class="workspace-tab" data-tab="chart">
                 Live Chart
             </button>
+
         </nav>
 
+
+        <!-- LEARNING CENTRE -->
         <section class="workspace-section active" id="learning">
+
             <div class="section-heading">
+
                 <p>UNDERSTAND THE MARKET</p>
+
                 <h2>Instrument Learning Centre</h2>
-                <span>Learn how this instrument works, what moves its price
-                    and how traders analyse it.</span>
+
+                <span>
+                    Learn how this instrument works, what moves its price
+                    and how traders analyse it.
+                </span>
+
             </div>
 
             <div class="learning-grid" id="learning-content"></div>
+
         </section>
 
+
+        <!-- TRADING STRATEGIES -->
         <section class="workspace-section" id="strategies">
+
             <div class="section-heading">
+
                 <p>LEARN DIFFERENT APPROACHES</p>
+
                 <h2>10 Trading Strategies</h2>
-                <span>Explore different methods traders use to analyse
-                    this market. No strategy guarantees a profit.</span>
+
+                <span>
+                    Explore different methods traders use to analyse
+                    this market. No strategy guarantees a profit.
+                </span>
+
             </div>
 
             <div class="strategy-grid" id="strategy-content"></div>
+
         </section>
 
+
+        <!-- LIQUIDITY ANALYSIS -->
         <section class="workspace-section" id="liquidity">
+
             <div class="section-heading">
+
                 <p>UNDERSTAND MARKET CONDITIONS</p>
+
                 <h2>Liquidity Analysis</h2>
-                <span>Explore the liquidity characteristics of this instrument.</span>
-            </div>
 
-            <div class="coming-soon">
-                <h3>Liquidity tools are coming in the next development stage.</h3>
-                <p>We will add spread, trading activity, market depth
-                    and slippage analysis.</p>
-            </div>
-        </section>
-
-        
-        <section class="workspace-section" id="chart">
-            <div class="section-heading">
-                <p>INTERACTIVE MARKET ANALYSIS</p>
-                <h2>Live Market Chart</h2>
                 <span>
-                   Analyse price movements, candlesticks and technical indicators.
+                    Analyse bid-ask spreads, trading activity,
+                    turnover and market conditions.
                 </span>
+
             </div>
 
-            <div class="chart-panel">
-                <div class="chart-panel-heading">
+
+            <!-- TOOL 1: BID-ASK SPREAD ANALYZER -->
+            <div class="liquidity-container">
+
+                <div class="liquidity-intro">
+
                     <div>
-                       <span>SELECTED INSTRUMENT</span>
-                       <h3 id="chart-instrument-name">Loading...</h3>
+                        <p class="liquidity-label">
+                            SPREAD ANALYZER
+                        </p>
+
+                        <h3>Bid-Ask Spread Calculator</h3>
+
+                        <p>
+                            Enter the bid and ask prices to calculate
+                            the spread and understand transaction costs.
+                        </p>
                     </div>
 
-                   <span class="chart-provider">POWERED BY TRADINGVIEW</span>
-                </div>
- 
-                <div id="tradingview-chart"></div>
+                    <span class="liquidity-status">
+                        MANUAL ANALYSIS
+                    </span>
 
-                <p class="chart-disclaimer">
-                 Chart data is provided by TradingView. Exchange coverage,
-                 data delays and real-time availability vary by instrument.
-                </p>
+                </div>
+
+
+                <div class="spread-input-grid">
+
+                    <div class="spread-input-card">
+
+                        <label for="bid-price">Bid Price</label>
+
+                        <input
+                            type="number"
+                            id="bid-price"
+                            placeholder="e.g. 1.08500"
+                            step="any"
+                            min="0"
+                        >
+
+                        <small>
+                            The price buyers are willing to pay.
+                        </small>
+
+                    </div>
+
+
+                    <div class="spread-input-card">
+
+                        <label for="ask-price">Ask Price</label>
+
+                        <input
+                            type="number"
+                            id="ask-price"
+                            placeholder="e.g. 1.08520"
+                            step="any"
+                            min="0"
+                        >
+
+                        <small>
+                            The price sellers are asking for.
+                        </small>
+
+                    </div>
+
+
+                    <div class="spread-input-card">
+
+                        <label for="trade-size">
+                            Trade Size (Units)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="trade-size"
+                            placeholder="e.g. 10000"
+                            value="10000"
+                            step="any"
+                            min="0"
+                        >
+
+                        <small>
+                            Number of units being traded.
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <button type="button" id="calculate-spread">
+                    Calculate Spread
+                </button>
+
+
+                <div class="spread-results">
+
+                    <div class="results-heading">
+
+                        <p>ANALYSIS RESULTS</p>
+
+                        <h3>Spread Breakdown</h3>
+
+                    </div>
+
+
+                    <div class="spread-results-grid">
+
+                        <div class="spread-result-card">
+
+                            <span>Spread</span>
+
+                            <h3 id="spread-value">—</h3>
+
+                            <small>Ask price minus bid price</small>
+
+                        </div>
+
+
+                        <div class="spread-result-card">
+
+                            <span>Spread Percentage</span>
+
+                            <h3 id="spread-percentage">—</h3>
+
+                            <small>Relative spread</small>
+
+                        </div>
+
+
+                        <div class="spread-result-card">
+
+                            <span>Mid Price</span>
+
+                            <h3 id="mid-price">—</h3>
+
+                            <small>Average of bid and ask</small>
+
+                        </div>
+
+
+                        <div class="spread-result-card">
+
+                            <span>Estimated Spread Cost</span>
+
+                            <h3 id="spread-cost">—</h3>
+
+                            <small>For the entered trade size</small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="spread-interpretation">
+
+                        <h4>What does this mean?</h4>
+
+                        <p id="spread-explanation">
+                            Enter valid bid and ask prices to see
+                            your spread analysis.
+                        </p>
+
+                    </div>
+
+
+                    <p class="spread-error" id="spread-error"></p>
+
+                </div>
+
             </div>
+
+
+            <!-- TOOL 2: LIQUIDITY METRICS ANALYZER -->
+            <div class="liquidity-container">
+
+                <div class="liquidity-intro">
+
+                    <div>
+                        <p class="liquidity-label">
+                            MARKET ACTIVITY
+                        </p>
+
+                        <h3>Liquidity Metrics Analyzer</h3>
+
+                        <p>
+                            Examine trading volume, turnover and
+                            changes in market activity.
+                        </p>
+                    </div>
+
+                    <span class="liquidity-status">
+                        ACTIVITY ANALYSIS
+                    </span>
+
+                </div>
+
+
+                <div class="spread-input-grid">
+
+                    <div class="spread-input-card">
+
+                        <label for="current-volume">
+                            Current Trading Volume
+                        </label>
+
+                        <input
+                            type="number"
+                            id="current-volume"
+                            placeholder="e.g. 500000"
+                            min="0"
+                            step="any"
+                        >
+
+                        <small>
+                            Units traded in the current period.
+                        </small>
+
+                    </div>
+
+
+                    <div class="spread-input-card">
+
+                        <label for="previous-volume">
+                            Previous Period Volume
+                        </label>
+
+                        <input
+                            type="number"
+                            id="previous-volume"
+                            placeholder="e.g. 400000"
+                            min="0"
+                            step="any"
+                        >
+
+                        <small>
+                            Units traded in the previous period.
+                        </small>
+
+                    </div>
+
+
+                    <div class="spread-input-card">
+
+                        <label for="average-volume">
+                            Average Daily Volume
+                        </label>
+
+                        <input
+                            type="number"
+                            id="average-volume"
+                            placeholder="e.g. 450000"
+                            min="0"
+                            step="any"
+                        >
+
+                        <small>
+                            Typical daily trading volume.
+                        </small>
+
+                    </div>
+
+
+                    <div class="spread-input-card">
+
+                        <label for="average-price">
+                            Average Trading Price
+                        </label>
+
+                        <input
+                            type="number"
+                            id="average-price"
+                            placeholder="e.g. 1.085"
+                            min="0"
+                            step="any"
+                        >
+
+                        <small>
+                            Average price per unit.
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <button type="button" id="calculate-metrics">
+                    Analyse Liquidity Metrics
+                </button>
+
+
+                <div class="spread-results">
+
+                    <div class="results-heading">
+
+                        <p>MARKET ACTIVITY RESULTS</p>
+
+                        <h3>Liquidity Metrics Breakdown</h3>
+
+                    </div>
+
+
+                    <div class="spread-results-grid">
+
+                        <div class="spread-result-card">
+
+                            <span>Estimated Turnover</span>
+
+                            <h3 id="metric-turnover">—</h3>
+
+                            <small>Volume × Average Price</small>
+
+                        </div>
+
+
+                        <div class="spread-result-card">
+
+                            <span>Volume Change</span>
+
+                            <h3 id="metric-volume-change">—</h3>
+
+                            <small>Compared with previous period</small>
+
+                        </div>
+
+
+                        <div class="spread-result-card">
+
+                            <span>Volume vs Average</span>
+
+                            <h3 id="metric-volume-ratio">—</h3>
+
+                            <small>
+                                Current volume / average daily volume
+                            </small>
+
+                        </div>
+
+
+                        <div class="spread-result-card">
+
+                            <span>Trading Activity</span>
+
+                            <h3 id="metric-activity">—</h3>
+
+                            <small>Relative activity assessment</small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="spread-interpretation">
+
+                        <h4>Market Activity Interpretation</h4>
+
+                        <p id="metrics-explanation">
+                            Enter market data and calculate to see
+                            the trading activity assessment.
+                        </p>
+
+                    </div>
+
+
+                    <p class="spread-error" id="metrics-error"></p>
+
+                </div>
+
+            </div>
+
+
+            <!-- MARKET DEPTH ANALYZER -->
+           <div class="liquidity-container">
+               <div class="liquidity-intro">
+                    <h2>Market Depth Analyzer</h2>
+                    <p>
+                      Examine buy and sell orders at different price levels
+                      to understand order-book liquidity and imbalance.
+                    </p>
+                </div>
+
+                <div class="spread-input-grid">
+
+                   <div class="spread-input-card">
+                       <h3>Bid Orders (Buy)</h3>
+
+                        <div class="liquidity-label">
+                           <label for="bid-level-1-price">Bid Price 1</label>
+                           <input id="bid-level-1-price" type="number" step="any" placeholder="1.08500">
+                           <label for="bid-level-1-volume">Bid Quantity 1</label>
+                           <input id="bid-level-1-volume" type="number" min="0" step="any" placeholder="1000">
+                        </div>
+
+                        <div class="liquidity-label">
+                            <label for="bid-level-2-price">Bid Price 2</label>
+                            <input id="bid-level-2-price" type="number" step="any" placeholder="1.08490">
+                            <label for="bid-level-2-volume">Bid Quantity 2</label>
+                            <input id="bid-level-2-volume" type="number" min="0" step="any" placeholder="2000">
+                        </div>
+
+                        <div class="liquidity-label">
+                            <label for="bid-level-3-price">Bid Price 3</label>
+                            <input id="bid-level-3-price" type="number" step="any" placeholder="1.08480">
+                            <label for="bid-level-3-volume">Bid Quantity 3</label>
+                            <input id="bid-level-3-volume" type="number" min="0" step="any" placeholder="1500">
+                        </div>
+                    </div>
+
+                    <div class="spread-input-card">
+                        <h3>Ask Orders (Sell)</h3>
+
+                        <div class="liquidity-label">
+                            <label for="ask-level-1-price">Ask Price 1</label>
+                            <input id="ask-level-1-price" type="number" step="any" placeholder="1.08520">
+                            <label for="ask-level-1-volume">Ask Quantity 1</label>
+                            <input id="ask-level-1-volume" type="number" min="0" step="any" placeholder="1200">
+                        </div>
+
+                        <div class="liquidity-label">
+                            <label for="ask-level-2-price">Ask Price 2</label>
+                            <input id="ask-level-2-price" type="number" step="any" placeholder="1.08530">
+                            <label for="ask-level-2-volume">Ask Quantity 2</label>
+                            <input id="ask-level-2-volume" type="number" min="0" step="any" placeholder="1800">
+                        </div>
+
+                        <div class="liquidity-label">
+                            <label for="ask-level-3-price">Ask Price 3</label>
+                            <input id="ask-level-3-price" type="number" step="any" placeholder="1.08540">
+                            <label for="ask-level-3-volume">Ask Quantity 3</label>
+                            <input id="ask-level-3-volume" type="number" min="0" step="any" placeholder="1600">
+                        </div>
+                    </div>
+
+                </div>
+
+                <button id="calculate-depth">Analyze Market Depth</button>
+
+                <div id="depth-error" class="spread-error"></div>
+
+                <div class="spread-results">
+                   <h3 class="results-heading">Market Depth Results</h3>
+
+                    <div class="spread-results-grid">
+                        <div class="spread-result-card">
+                           <span>Total Bid Volume</span>
+                           <strong id="depth-bid-total">--</strong>
+                        </div>
+
+                        <div class="spread-result-card">
+                            <span>Total Ask Volume</span>
+                            <strong id="depth-ask-total">--</strong>
+                        </div>
+
+                        <div class="spread-result-card">
+                            <span>Depth Imbalance</span>
+                            <strong id="depth-imbalance">--</strong>
+                        </div>
+
+                        <div class="spread-result-card">
+                            <span>Bid / Ask Ratio</span>
+                            <strong id="depth-ratio">--</strong>
+                        </div>
+
+                        <div class="spread-result-card">
+                           <span>Mid Price</span>
+                           <strong id="depth-mid-price">--</strong>
+                        </div>
+
+                        <div class="spread-result-card">
+                            <span>Best Bid-Ask Spread</span>
+                            <strong id="depth-spread">--</strong>
+                        </div>
+                    </div>
+
+                    <div class="spread-interpretation">
+                        <h4>Market Depth Interpretation</h4>
+                        <p id="depth-explanation">
+                           Enter order-book values to analyze market depth.
+                        </p>
+                    </div>
+                </div>
+            </div>
+                    <!-- END MARKET DEPTH ANALYZER -->
+
+
         </section>
 
 
+        <!-- LIVE TRADINGVIEW CHART -->
+        <section class="workspace-section" id="chart">
+
+            <div class="section-heading">
+
+                <p>INTERACTIVE MARKET ANALYSIS</p>
+
+                <h2>Live Market Chart</h2>
+
+                <span>
+                    Analyse price movements, candlesticks
+                    and technical indicators.
+                </span>
+
+            </div>
+
+
+            <div class="chart-panel">
+
+                <div class="chart-panel-heading">
+
+                    <div>
+                        <span>SELECTED INSTRUMENT</span>
+
+                        <h3 id="chart-instrument-name">
+                            Loading...
+                        </h3>
+                    </div>
+
+                    <span class="chart-provider">
+                        POWERED BY TRADINGVIEW
+                    </span>
+
+                </div>
+
+
+                <div id="tradingview-chart"></div>
+
+
+                <p class="chart-disclaimer">
+                    Chart data is provided by TradingView.
+                    Exchange coverage, data delays and real-time
+                    availability vary by instrument.
+                </p>
+
+            </div>
+
+        </section>
 
     </main>
 
+
+    <!-- JAVASCRIPT FILES -->
     <script type="module" src="js/dashboard-guard.js"></script>
+
     <script type="module" src="js/instrument.js"></script>
+
+    <script src="js/liquidity-analysis.js"></script>
 
 </body>
 </html>

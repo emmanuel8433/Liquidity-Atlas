@@ -1,0 +1,221 @@
+
+
+/* =================================
+   LIQUIDITY ANALYSIS
+================================= */
+
+.liquidity-container {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.liquidity-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 25px;
+    background: #0d1b2e;
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    border-radius: 14px;
+}
+
+.liquidity-label,
+.results-heading p {
+    color: #60a5fa;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.liquidity-intro h3 {
+    color: #f1f5f9;
+    font-size: 21px;
+    margin: 8px 0;
+}
+
+.liquidity-intro p {
+    color: #94a3b8;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.liquidity-status {
+    color: #60a5fa;
+    background: rgba(37, 99, 235, 0.12);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    padding: 9px 13px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.spread-input-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.spread-input-card {
+    background: #0d1b2e;
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.spread-input-card label {
+    display: block;
+    color: #e2e8f0;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.spread-input-card input {
+    width: 100%;
+    box-sizing: border-box;
+    background: #07111f;
+    border: 1px solid #263b56;
+    border-radius: 8px;
+    padding: 13px;
+    color: #f1f5f9;
+    font-size: 16px;
+    outline: none;
+}
+
+.spread-input-card input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+.spread-input-card small {
+    display: block;
+    color: #94a3b8;
+    font-size: 11px;
+    margin-top: 10px;
+    line-height: 1.5;
+}
+
+#calculate-spread {
+    width: fit-content;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 13px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+#calculate-spread:hover {
+    background: #1d4ed8;
+}
+
+.spread-results {
+    background: #0d1b2e;
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    border-radius: 14px;
+    padding: 25px;
+}
+
+.results-heading h3 {
+    color: #f1f5f9;
+    font-size: 20px;
+    margin-top: 8px;
+}
+
+.spread-results-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-top: 22px;
+}
+
+.spread-result-card {
+    background: #07111f;
+    border: 1px solid rgba(148, 163, 184, 0.12);
+    padding: 20px;
+    border-radius: 10px;
+    min-width: 0;
+}
+
+.spread-result-card span {
+    display: block;
+    color: #94a3b8;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.spread-result-card h3 {
+    color: #60a5fa;
+    font-size: 21px;
+    overflow-wrap: anywhere;
+}
+
+.spread-result-card small {
+    display: block;
+    color: #64748b;
+    font-size: 11px;
+    margin-top: 10px;
+}
+
+.spread-interpretation {
+    background: rgba(37, 99, 235, 0.08);
+    border-left: 3px solid #3b82f6;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 22px;
+}
+
+.spread-interpretation h4 {
+    color: #60a5fa;
+    margin-bottom: 10px;
+}
+
+.spread-interpretation p {
+    color: #cbd5e1;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.spread-error {
+    color: #f87171;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+    .spread-results-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    .spread-input-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .liquidity-intro {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .spread-results-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #calculate-spread {
+        width: 100%;
+    }
+
+    .spread-results {
+        padding: 16px;
+    }
+}

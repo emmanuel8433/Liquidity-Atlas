@@ -389,3 +389,69 @@
         flex-direction: column;
     }
 }
+
+
+
+/* Detailed Learning Centre */
+
+.detailed-lesson {
+    padding: 28px;
+}
+
+.lesson-introduction {
+    color: #cbd5e1;
+    line-height: 1.8;
+    margin: 18px 0 28px;
+}
+
+.lesson-section {
+    margin-bottom: 28px;
+}
+
+.lesson-section h4,
+.lesson-takeaway h4 {
+    color: #60a5fa;
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.lesson-section > p {
+    color: #cbd5e1;
+    line-height: 1.8;
+}
+
+.lesson-example {
+    background: rgba(37, 99, 235, 0.10);
+    border-left: 3px solid #3b82f6;
+    border-radius: 6px;
+    padding: 16px;
+    margin-top: 14px;
+}
+
+.lesson-example strong {
+    color: #60a5fa;
+}
+
+.lesson-example p {
+    color: #dbeafe;
+    line-height: 1.7;
+    margin-top: 8px;
+}
+
+.lesson-takeaway {
+    background: rgba(37, 99, 235, 0.08);
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+.lesson-takeaway ul {
+    padding-left: 20px;
+}
+
+.lesson-takeaway li {
+    color: #cbd5e1;
+    line-height: 1.8;
+    margin-bottom: 8px;
+}

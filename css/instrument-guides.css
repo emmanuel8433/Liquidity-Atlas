@@ -1,0 +1,80 @@
+
+
+.instrument-library {
+    padding: 60px 8% 100px;
+}
+
+.instrument-category {
+    margin-bottom: 55px;
+}
+
+.instrument-category > h2 {
+    font-size: 23px;
+    margin-bottom: 22px;
+    color: #60a5fa;
+}
+
+.instrument-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.instrument-card {
+    display: block;
+    padding: 27px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text);
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.instrument-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+    background: var(--surface-light);
+}
+
+.instrument-card span {
+    color: #60a5fa;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.instrument-card h3 {
+    font-size: 24px;
+    margin: 15px 0;
+}
+
+.instrument-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+    min-height: 75px;
+}
+
+.instrument-card strong {
+    display: inline-block;
+    margin-top: 20px;
+    color: #60a5fa;
+    font-size: 14px;
+}
+
+@media (max-width: 900px) {
+    .instrument-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .instrument-library {
+        padding: 40px 5%;
+    }
+
+    .instrument-grid {
+        grid-template-columns: 1fr;
+    }
+}
