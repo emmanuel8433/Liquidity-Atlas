@@ -508,11 +508,9 @@ function renderStrategies() {
 }
 
 
-<<<<<<< HEAD
 /* =====================================================
    7. TRADINGVIEW SYMBOL MAPPING
 ===================================================== */
-=======
 function selectWorkspace(target) {
     const tab = document.querySelector(`.workspace-tab[data-tab="${target}"]`);
 
@@ -541,7 +539,7 @@ loadLiveQuote();
 
 
 // TRADINGVIEW CHART INTEGRATION
->>>>>>> origin/main
+
 
 function getTradingViewSymbol() {
     const cleanSymbol = instrumentName
@@ -608,8 +606,7 @@ function getTradingViewSymbol() {
 let tradingViewLoaded = false;
 
 function loadTradingViewChart() {
-<<<<<<< HEAD
-=======
+
     const chartContainer = document.getElementById("tradingview-chart");
     const chartName = document.getElementById("chart-instrument-name");
 
@@ -654,7 +651,7 @@ function loadTradingViewChart() {
 
 selectWorkspace(params.get("tab") || "learning");
 /* Legacy duplicate implementation (intentionally disabled).
->>>>>>> origin/main
+
     const chartContainer = document.getElementById("tradingview-chart");
     const chartName = document.getElementById("chart-instrument-name");
 
@@ -729,7 +726,7 @@ selectWorkspace(params.get("tab") || "learning");
 }
 
 
-<<<<<<< HEAD
+
 /* =====================================================
    9. WORKSPACE TAB CONTROLS
 ===================================================== */
@@ -767,7 +764,6 @@ renderStrategies();
 loadLiveQuote();
 
 // Refresh market data once every 60 seconds.
-=======
-*/
->>>>>>> origin/main
+
+origin/main
 setInterval(loadLiveQuote, 60000);
