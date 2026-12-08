@@ -1,71 +1,46 @@
 
 
-import { supabase } from "./supabase.js";
-
+import {
+    supabaseUrl,
+    supabasePublishableKey
+} from "./supabase.js";
 // Send requests through the secure Supabase Edge Function.
+
 async function requestMarketData(payload) {
-    const { data, error } = await supabase.functions.invoke(
-        "market-data",
+    const response = await fetch(
+        `${supabaseUrl}/functions/v1/market-data`,
         {
-            body: payload
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "apikey": supabasePublishableKey
+            },
+            body: JSON.stringify(payload)
         }
     );
 
-    // Handle Supabase or Edge Function errors.
-    if (error) {
-        let errorMessage = error.message || "Market data request failed.";
-        let statusCode = "";
+    const result = await response.json();
 
-        if (error.context) {
-            try {
-                const response = error.context.clone
-                    ? error.context.clone()
-                    : error.context;
-
-                statusCode = response.status || "";
-
-                if (typeof response.json === "function") {
-                    const responseBody = await response.json();
-
-                    if (responseBody?.error) {
-                        errorMessage = responseBody.error;
-                    }
-                }
-            } catch (readError) {
-                console.error(
-                    "Could not read Edge Function error:",
-                    readError
-                );
-            }
-        }
-
+    if (!response.ok) {
         throw new Error(
-            statusCode
-                ? `HTTP ${statusCode}: ${errorMessage}`
-                : errorMessage
+            result.message ||
+            result.error ||
+            `HTTP ${response.status}: Market data request failed.`
         );
     }
 
-    // Validate the returned response.
-    if (!data) {
-        throw new Error("The server returned an empty response.");
-    }
-
-    if (!data.success) {
+    if (!result.success || !result.data) {
         throw new Error(
-            data.error || "Unable to retrieve market data."
+            result.error || "Market data provider returned no data."
         );
     }
 
-    if (!data.data) {
-        throw new Error("The market data provider returned no data.");
-    }
-
-    return data.data;
+    return result.data;
 }
 
 
-// Retrieve the latest available market quote.
+
+// Retrieve the latest quote for an instrument.
 export async function getMarketQuote(symbol) {
     if (!symbol || typeof symbol !== "string") {
         throw new Error("A valid instrument symbol is required.");
