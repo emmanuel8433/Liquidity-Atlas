@@ -45,7 +45,66 @@ body.theme-light.terminal-body {
 body.theme-light.terminal-body .sidebar { background: #eaf2fb; }
 body.theme-light.terminal-body .data-badge { background: #dceeff; }
 body.theme-light.terminal-body .nav-link:hover,
-body.theme-light.terminal-body .nav-link.active { color: #172033; }
+body.theme-light.terminal-body .nav-link.active {
+    background: #d6e8fb;
+    color: #124c8c;
+}
+body.theme-light.terminal-body .tool-icon {
+    background: #dceeff;
+    color: #126acb;
+}
+
+body.theme-light.terminal-body .dashboard-hero {
+    background:
+        radial-gradient(
+            circle at 85% 40%,
+            rgba(37, 137, 232, 0.14),
+            transparent 38%
+        ),
+        linear-gradient(
+            115deg,
+            #e4f0ff 0%,
+            #f0f6ff 55%,
+            #ffffff 100%
+        );
+    border-color: #bad3ee;
+}
+
+body.theme-light.terminal-body .dashboard-hero::before {
+    background: rgba(37, 137, 232, 0.12);
+}
+
+body.theme-light.terminal-body .dashboard-hero h1 span {
+    color: #0f9d76;
+}
+
+body.theme-light.terminal-body .hero-highlights span {
+    background: #dceeff;
+    border-color: #bad3ee;
+    color: #124c8c;
+}
+
+body.theme-light.terminal-body .hero-decoration {
+    border-color: #bad3ee;
+    background-color: rgba(255, 255, 255, 0.72);
+    background-image:
+        linear-gradient(
+            rgba(37, 137, 232, 0.08) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(37, 137, 232, 0.08) 1px,
+            transparent 1px
+        );
+    background-size: 32px 32px;
+}
+
+body.theme-light.terminal-body .hero-chart-label,
+body.theme-light.terminal-body .hero-chart-caption,
+body.theme-light.terminal-body .hero-date {
+    color: #52657d;
+}
 
 body.theme-light.explorer-body {
     --explorer-bg: #f4f8fc;
