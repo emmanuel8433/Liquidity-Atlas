@@ -5,13 +5,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Atlas Education - Learn financial markets through structured instrument guides and educational documents.">
+
     <title>Atlas Education | Liquidity Atlas</title>
+
+    <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/education.css">
+    <link rel="stylesheet" href="css/theme.css">
 </head>
+
 <body>
 
+    <!-- NAVIGATION -->
     <header class="navbar">
-        <a href="dashboard.html" class="logo">LIQUIDITY ATLAS</a>
+        <a href="dashboard.html" class="logo">
+            LIQUIDITY ATLAS
+        </a>
+
         <nav>
             <a href="dashboard.html">Dashboard</a>
             <a href="market-explorer.html">Markets</a>
@@ -19,82 +29,176 @@
         </nav>
     </header>
 
-    <main>
-        <section class="hero">
-            <span class="eyebrow">THE KNOWLEDGE CENTRE</span>
-            <h1>Welcome to <span>Atlas Education</span></h1>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <span class="eyebrow">THE KNOWLEDGE CENTRE</span>
+
+        <h1>
+            Welcome to <span>Atlas Education.</span>
+        </h1>
+
+        <p>
+            Build a deeper understanding of financial markets.
+            Explore structured educational documents covering
+            Forex, Cryptocurrency, Stocks and Commodities.
+        </p>
+
+        <a href="#learning" class="primary-btn">
+            Explore Learning Library
+        </a>
+    </section>
+
+
+    <!-- LEARNING LIBRARY -->
+    <main class="learning" id="learning">
+
+        <div class="section-heading">
+            <span>EDUCATIONAL LIBRARY</span>
+
+            <h2>Explore Market Knowledge</h2>
+
             <p>
-                Understand financial markets, explore trading instruments,
-                and discover how liquidity shapes market behaviour.
+                Select a market category to explore its instruments
+                and educational documentation.
             </p>
-            <a href="#learning" class="primary-btn">Explore Learning</a>
-        </section>
+        </div>
 
-        <section class="learning" id="learning">
+
+        <!-- MARKET CATEGORIES -->
+        <div class="category-grid">
+
+            <a href="#forex" class="category-card featured">
+                <span class="number">01 / FOREX</span>
+                <h3>Foreign Exchange</h3>
+
+                <p>
+                    Understand currency pairs, exchange rates,
+                    trading sessions, central banks and forex liquidity.
+                </p>
+
+                <span class="explore">Explore Forex →</span>
+            </a>
+
+
+            <a href="#crypto" class="category-card">
+                <span class="number">02 / CRYPTO</span>
+                <h3>Cryptocurrency</h3>
+
+                <p>
+                    Learn about digital assets, blockchain markets,
+                    crypto trading pairs and market liquidity.
+                </p>
+
+                <span class="explore">Explore Crypto →</span>
+            </a>
+
+
+            <a href="#stocks" class="category-card">
+                <span class="number">03 / STOCKS</span>
+                <h3>Stock Markets</h3>
+
+                <p>
+                    Understand shares, stock exchanges, company
+                    valuation and equity-market behavior.
+                </p>
+
+                <span class="explore">Explore Stocks →</span>
+            </a>
+
+
+            <a href="#commodities" class="category-card">
+                <span class="number">04 / COMMODITIES</span>
+                <h3>Commodities</h3>
+
+                <p>
+                    Explore gold, crude oil, natural gas,
+                    agricultural products and their market drivers.
+                </p>
+
+                <span class="explore">Explore Commodities →</span>
+            </a>
+
+        </div>
+
+
+        <!-- FOREX LIBRARY -->
+        <section class="instrument-library" id="forex">
+
             <div class="section-heading">
-                <h3><span>EXPLORE KNOWLEDGE</span></h3>
-                <h2>What do you want to learn?</h2>
-                <p>Build your financial-market knowledge step by step.</p>
+                <span>FOREIGN EXCHANGE</span>
+                <h2>Forex Education Library</h2>
+
+                <p>
+                    Select a currency pair to explore its complete
+                    educational documentation.
+                </p>
             </div>
 
-            <div class="category-grid">
+            <div class="instrument-card featured">
+                <div>
+                    <span class="number">FOREX INSTRUMENT 01</span>
 
-                <a href="market-fundamentals.html" class="category-card">
-                    <span class="number">01</span>
-                    <h3>Market Fundamentals</h3>
-                    <p>Understand financial markets, participants,
-                    instruments and market operations.</p>
-                    <span class="explore">Explore topics →</span>
+                    <h3>EUR / USD</h3>
+
+                    <p>
+                        Euro versus US Dollar. Explore the fundamentals,
+                        price behavior, economic drivers, trading sessions,
+                        liquidity and risks associated with this pair.
+                    </p>
+
+                    <span class="document-count">
+                        01 introductory document planned
+                    </span>
+                </div>
+
+                <a href="eurusd-education.html" class="primary-btn">
+                    Explore EURUSD →
                 </a>
+            </div>
 
-                <a href="instrument-guides.html" class="category-card">
-                    <span class="number">02</span>
-                    <h3>Instrument Guides</h3>
-                    <p>Explore Forex, cryptocurrencies, stocks
-                    and commodities in detail.</p>
-                    <span class="explore">Explore instruments →</span>
-                </a>
+        </section>
 
-                <a href="liquidity-academy.html" class="category-card featured">
-                    <span class="number">03</span>
-                    <h3>Liquidity Academy</h3>
-                    <p>Learn liquidity, spreads, market depth,
-                    order flow and institutional participation.</p>
-                    <span class="explore">Explore liquidity →</span>
-                </a>
 
-                <a href="market-analysis.html" class="category-card">
-                    <span class="number">04</span>
-                    <h3>Market Analysis</h3>
-                    <p>Understand price discovery, volatility,
-                    market structure and execution.</p>
-                    <span class="explore">Start learning →</span>
-                </a>
-
-                <a href="digital-library.html" class="category-card">
-                    <span class="number">05</span>
-                    <h3>Digital Library</h3>
-                    <p>Access educational books, professional
-                    resources and premium publications.</p>
-                    <span class="explore">Visit library →</span>
-                </a>
-
-                <a href="learning-centre.html" class="category-card">
-                    <span class="number">06</span>
-                    <h3>Learning Centre</h3>
-                    <p>Test your knowledge, complete assessments
-                    and monitor your progress.</p>
-                    <span class="explore">View learning centre →</span>
-                </a>
-
+        <!-- FUTURE LIBRARIES -->
+        <section class="instrument-library" id="crypto">
+            <div class="section-heading">
+                <span>CRYPTOCURRENCY</span>
+                <h2>Crypto Education</h2>
+                <p>Educational libraries for individual crypto assets and trading pairs are planned.</p>
             </div>
         </section>
+
+        <section class="instrument-library" id="stocks">
+            <div class="section-heading">
+                <span>EQUITY MARKETS</span>
+                <h2>Stock Education</h2>
+                <p>Learn about companies, shares, exchanges and equity-market behavior.</p>
+            </div>
+        </section>
+
+        <section class="instrument-library" id="commodities">
+            <div class="section-heading">
+                <span>COMMODITY MARKETS</span>
+                <h2>Commodities Education</h2>
+                <p>Explore precious metals, energy markets and agricultural commodities.</p>
+            </div>
+        </section>
+
     </main>
 
+
+    <!-- FOOTER -->
     <footer>
-        <p>© 2026 Liquidity Atlas — Atlas Education</p>
+        <p>
+            © 2026 Liquidity Atlas | Atlas Education.
+            All rights reserved.
+        </p>
+
+        <p>
+            Educational information only. Not financial advice.
+        </p>
     </footer>
 
-    <script src="js/education.js"></script>
 </body>
 </html>

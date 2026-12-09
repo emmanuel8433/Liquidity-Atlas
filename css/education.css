@@ -234,3 +234,514 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+
+
+/* =====================================
+   ATLAS EDUCATION - INSTRUMENT LIBRARY
+===================================== */
+
+.instrument-library {
+    margin-top: 85px;
+    padding: 45px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: linear-gradient(
+        145deg,
+        #0d1b2e,
+        #091525
+    );
+    scroll-margin-top: 30px;
+}
+
+.instrument-library .section-heading {
+    margin-bottom: 30px;
+}
+
+.instrument-library .section-heading h2 {
+    font-size: 30px;
+    color: #f1f5f9;
+}
+
+.instrument-library .section-heading p {
+    max-width: 650px;
+    line-height: 1.8;
+}
+
+/* EURUSD FEATURE CARD */
+
+.instrument-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 35px;
+    padding: 35px;
+    border-radius: 15px;
+    border: 1px solid rgba(37, 99, 235, 0.35);
+    background:
+        radial-gradient(
+            circle at top right,
+            rgba(37, 99, 235, 0.18),
+            transparent 55%
+        ),
+        #0b192b;
+    transition: 0.3s ease;
+}
+
+.instrument-card:hover {
+    border-color: #3b82f6;
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+.instrument-card .number {
+    color: #60a5fa;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.instrument-card h3 {
+    font-size: 34px;
+    margin: 15px 0;
+    color: white;
+}
+
+.instrument-card p {
+    max-width: 650px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.document-count {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 7px 12px;
+    border-radius: 30px;
+    background: rgba(32, 201, 151, 0.1);
+    color: #20c997;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.instrument-card .primary-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+/* RESPONSIVE LIBRARY */
+
+@media (max-width: 700px) {
+    .instrument-library {
+        padding: 25px 18px;
+        margin-top: 55px;
+    }
+
+    .instrument-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 25px;
+    }
+
+    .instrument-card h3 {
+        font-size: 28px;
+    }
+
+    .instrument-card .primary-btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+
+
+/* =========================================
+   EURUSD ATLAS EDUCATION PAGE
+========================================= */
+
+.eurusd-hero {
+    min-height: 390px;
+    padding: 85px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    overflow: hidden;
+    position: relative;
+    background:
+        radial-gradient(
+            circle at 85% 45%,
+            rgba(37, 99, 235, 0.24),
+            transparent 35%
+        ),
+        linear-gradient(120deg, #07111f, #102746);
+    border-bottom: 1px solid var(--border);
+}
+
+.eurusd-hero-content {
+    max-width: 720px;
+    position: relative;
+    z-index: 2;
+}
+
+.eurusd-hero h1 {
+    font-size: clamp(38px, 5vw, 62px);
+    line-height: 1.15;
+    margin: 22px 0;
+    color: white;
+}
+
+.eurusd-hero h1 span {
+    color: #60a5fa;
+}
+
+.eurusd-hero-content p {
+    max-width: 650px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.eurusd-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+}
+
+.eurusd-tags span {
+    padding: 8px 13px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    background: rgba(255,255,255,0.04);
+    color: #cbd5e1;
+    font-size: 12px;
+}
+
+.eurusd-price-symbol {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-width: 220px;
+    font-size: 36px;
+    font-weight: 800;
+    color: white;
+    text-shadow: 0 0 35px rgba(59,130,246,0.3);
+}
+
+.symbol-divider {
+    color: #20c997;
+}
+
+.eurusd-price-symbol small {
+    display: block;
+    width: 100%;
+    text-align: center;
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* INTRODUCTION */
+
+.eurusd-introduction {
+    padding: 75px 8%;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 65px;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.eurusd-introduction h2 {
+    font-size: 32px;
+    margin: 13px 0;
+}
+
+.eurusd-introduction p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 15px;
+}
+
+.eurusd-facts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.fact-item {
+    padding: 20px 13px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    text-align: center;
+}
+
+.fact-item span {
+    display: block;
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.fact-item strong {
+    display: block;
+    font-size: 23px;
+    margin: 12px 0 5px;
+    color: #60a5fa;
+}
+
+.fact-item small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* DOCUMENT LIBRARY */
+
+.eurusd-library {
+    padding: 85px 8%;
+}
+
+.library-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.library-heading h2 {
+    font-size: 34px;
+    margin: 12px 0;
+}
+
+.library-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.library-total {
+    color: #20c997;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    letter-spacing: 1px;
+}
+
+.eurusd-document-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+/* DOCUMENT CARDS */
+
+.document-card {
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    transition: 0.3s ease;
+}
+
+.document-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(59,130,246,0.7);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+/* PDF COVER DESIGN */
+
+.document-cover {
+    min-height: 195px;
+    padding: 23px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            circle at 100% 0%,
+            rgba(37,99,235,0.4),
+            transparent 45%
+        ),
+        linear-gradient(145deg, #102b50, #07111f);
+    border-bottom: 1px solid var(--border);
+}
+
+.document-cover::after {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    right: -65px;
+    bottom: -75px;
+    border: 1px solid rgba(96,165,250,0.2);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 18px rgba(96,165,250,0.04),
+        0 0 0 38px rgba(96,165,250,0.03);
+}
+
+.document-cover span {
+    color: #60a5fa;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.document-cover strong {
+    color: white;
+    font-size: 25px;
+    line-height: 1.2;
+    letter-spacing: 1px;
+    position: relative;
+    z-index: 1;
+}
+
+.document-cover small {
+    color: #94a3b8;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+/* DOCUMENT DETAILS */
+
+.document-details {
+    padding: 23px;
+}
+
+.document-category {
+    color: #20c997;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.document-details h3 {
+    font-size: 18px;
+    line-height: 1.4;
+    margin: 12px 0;
+    color: white;
+}
+
+.document-details p {
+    min-height: 85px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.document-button {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 16px;
+    border-radius: 6px;
+    background: var(--primary);
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.document-button:hover {
+    background: var(--primary-dark);
+}
+
+.coming-soon {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 7px 11px;
+    border-radius: 5px;
+    background: rgba(148,163,184,0.08);
+    color: #94a3b8;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* FOOTER */
+
+.education-footer {
+    text-align: center;
+    padding: 45px 20px;
+    border-top: 1px solid var(--border);
+    background: #050d18;
+}
+
+.education-footer strong {
+    display: block;
+    color: white;
+    font-size: 17px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.education-footer p {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 7px 0;
+}
+
+.education-footer small {
+    display: block;
+    color: #64748b;
+    margin-top: 15px;
+    font-size: 11px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1000px) {
+    .eurusd-document-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .eurusd-hero {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .eurusd-price-symbol {
+        justify-content: flex-start;
+    }
+
+    .eurusd-price-symbol small {
+        text-align: left;
+    }
+}
+
+@media (max-width: 700px) {
+    .eurusd-hero {
+        padding: 65px 6%;
+    }
+
+    .eurusd-introduction {
+        padding: 55px 6%;
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .eurusd-facts {
+        grid-template-columns: 1fr;
+    }
+
+    .eurusd-library {
+        padding: 60px 6%;
+    }
+
+    .library-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .eurusd-document-grid {
+        grid-template-columns: 1fr;
+    }
+}
