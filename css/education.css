@@ -745,3 +745,76 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+
+
+
+/* =====================================
+   CRYPTOCURRENCY LIBRARY
+===================================== */
+
+.crypto-card {
+    background: linear-gradient(145deg, #0d1b2e, #091525);
+}
+
+.crypto-cover {
+    background:
+        radial-gradient(
+            circle at 100% 0%,
+            rgba(32, 201, 151, 0.22),
+            transparent 45%
+        ),
+        linear-gradient(145deg, #102b50, #07111f);
+}
+
+.crypto-card:hover {
+    border-color: #20c997;
+}
+
+.crypto-card .document-button {
+    background: #2563eb;
+}
+
+.crypto-card .document-button:hover {
+    background: #1d4ed8;
+}
+
+
+
+
+/* Liquidity Atlas Featured Company Card */
+
+.liquidity-atlas-card {
+    border: 1px solid rgba(45, 212, 191, 0.35);
+    background: linear-gradient(
+        145deg,
+        rgba(15, 35, 65, 0.98),
+        rgba(8, 20, 40, 0.98)
+    );
+}
+
+.liquidity-atlas-card:hover {
+    border-color: #2dd4bf;
+    transform: translateY(-5px);
+}
+
+.liquidity-atlas-logo {
+    background: linear-gradient(135deg, #0f766e, #2563eb) !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.liquidity-atlas-logo span {
+    color: white;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -2px;
+}
+
+.liquidity-atlas-card .stock-symbol {
+    color: #2dd4bf;
+}
+
+.liquidity-atlas-card .explore {
+    color: #2dd4bf;
+}

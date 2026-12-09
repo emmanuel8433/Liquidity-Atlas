@@ -1,0 +1,563 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Liquidity Atlas | Financial Market Intelligence</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/theme.css">
+
+    <style>
+        :root {
+            --atlas-teal: #2dd4bf;
+            --atlas-blue: #3b82f6;
+            --atlas-bg: #07111f;
+            --atlas-card: #0d1b2d;
+            --atlas-muted: #9aabc0;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--atlas-bg);
+            color: #f4f7fb;
+        }
+
+        .company-page {
+            overflow: hidden;
+        }
+
+        .company-hero {
+            position: relative;
+            padding: 110px 8% 100px;
+            background:
+                radial-gradient(circle at 85% 20%, rgba(45, 212, 191, 0.15), transparent 30%),
+                radial-gradient(circle at 15% 80%, rgba(59, 130, 246, 0.15), transparent 35%),
+                #07111f;
+        }
+
+        .company-hero-content {
+            max-width: 900px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .company-label {
+            display: inline-block;
+            color: var(--atlas-teal);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 22px;
+        }
+
+        .company-hero h1 {
+            font-size: clamp(42px, 7vw, 76px);
+            line-height: 1.08;
+            letter-spacing: -3px;
+            max-width: 850px;
+            margin: 0 0 25px;
+        }
+
+        .company-hero h1 span {
+            color: var(--atlas-teal);
+        }
+
+        .company-hero p {
+            color: var(--atlas-muted);
+            font-size: 18px;
+            line-height: 1.8;
+            max-width: 700px;
+        }
+
+        .company-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 35px;
+        }
+
+        .company-button {
+            display: inline-block;
+            text-decoration: none;
+            padding: 14px 22px;
+            border-radius: 8px;
+            font-weight: 700;
+            transition: 0.2s ease;
+        }
+
+        .company-button.primary {
+            color: #06121e;
+            background: var(--atlas-teal);
+        }
+
+        .company-button.secondary {
+            color: white;
+            border: 1px solid #34445a;
+        }
+
+        .company-button:hover {
+            transform: translateY(-3px);
+        }
+
+        .company-section {
+            padding: 85px 8%;
+        }
+
+        .company-section-header {
+            max-width: 750px;
+            margin-bottom: 40px;
+        }
+
+        .company-section-header h2 {
+            font-size: clamp(30px, 4vw, 44px);
+            margin: 12px 0;
+            letter-spacing: -1px;
+        }
+
+        .company-section-header p {
+            color: var(--atlas-muted);
+            line-height: 1.8;
+        }
+
+        .company-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .company-card {
+            padding: 28px;
+            background: var(--atlas-card);
+            border: 1px solid rgba(148, 163, 184, 0.13);
+            border-radius: 14px;
+        }
+
+        .company-card .number {
+            color: var(--atlas-teal);
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .company-card h3 {
+            margin: 18px 0 12px;
+            font-size: 21px;
+        }
+
+        .company-card p {
+            color: var(--atlas-muted);
+            line-height: 1.8;
+            margin-bottom: 0;
+        }
+
+        .company-mission {
+            background: #0b1a2b;
+        }
+
+        .mission-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .mission-highlight {
+            padding: 35px;
+            border-left: 3px solid var(--atlas-teal);
+            background: rgba(45, 212, 191, 0.06);
+            border-radius: 0 12px 12px 0;
+        }
+
+        .mission-highlight h3 {
+            font-size: 28px;
+            line-height: 1.4;
+            margin-top: 0;
+        }
+
+        .mission-highlight p {
+            color: var(--atlas-muted);
+            line-height: 1.8;
+        }
+
+        .product-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card .product-icon {
+            font-size: 30px;
+            margin-bottom: 18px;
+        }
+
+        .product-card a {
+            display: inline-block;
+            margin-top: 20px;
+            color: var(--atlas-teal);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .vision-section {
+            text-align: center;
+            background:
+                radial-gradient(circle at center, rgba(45, 212, 191, 0.1), transparent 55%),
+                #07111f;
+        }
+
+        .vision-section .company-section-header {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .vision-section h2 {
+            font-size: clamp(32px, 5vw, 52px);
+        }
+
+        .company-footer {
+            padding: 35px 8%;
+            border-top: 1px solid rgba(148, 163, 184, 0.15);
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            color: var(--atlas-muted);
+            font-size: 13px;
+        }
+
+        .company-footer a {
+            color: var(--atlas-teal);
+            text-decoration: none;
+        }
+
+        @media (max-width: 850px) {
+            .company-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .mission-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .company-hero {
+                padding: 75px 6%;
+            }
+
+            .company-section {
+                padding: 65px 6%;
+            }
+
+            .company-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .company-hero h1 {
+                letter-spacing: -1.5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="dashboard.html" class="logo">LIQUIDITY ATLAS</a>
+
+    <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="market-explorer.html">Markets</a>
+        <a href="market-knowledge.html">Education</a>
+        <a href="liquidity-atlas-company.html" class="active">About Us</a>
+    </nav>
+</header>
+
+
+<main class="company-page">
+
+    <!-- HERO -->
+
+    <section class="company-hero">
+
+        <div class="company-hero-content">
+
+            <span class="company-label">
+                INTRODUCING LIQUIDITY ATLAS
+            </span>
+
+            <h1>
+                Markets Move to Find <span>Liquidity.</span>
+            </h1>
+
+            <p>
+                We are building a financial technology and market
+                intelligence platform designed to make financial markets
+                easier to understand, explore, and analyze.
+            </p>
+
+            <div class="company-actions">
+                <a href="market-explorer.html" class="company-button primary">
+                    Explore Markets
+                </a>
+
+                <a href="market-knowledge.html" class="company-button secondary">
+                    Explore Atlas Education
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT US -->
+
+    <section class="company-section">
+
+        <div class="company-section-header">
+            <span class="company-label">WHO WE ARE</span>
+
+            <h2>Understanding markets should not be complicated.</h2>
+
+            <p>
+                Liquidity Atlas is an emerging financial technology
+                platform focused on financial market education,
+                market intelligence, and liquidity analysis.
+
+                Our goal is to bring useful market information,
+                educational resources, and analytical tools together
+                in one accessible environment.
+            </p>
+        </div>
+
+        <div class="company-grid">
+
+            <article class="company-card">
+                <span class="number">01 / OUR PURPOSE</span>
+                <h3>Make Markets Understandable</h3>
+                <p>
+                    We want to help people understand how financial
+                    instruments work, what influences their prices,
+                    and how markets operate.
+                </p>
+            </article>
+
+            <article class="company-card">
+                <span class="number">02 / OUR APPROACH</span>
+                <h3>Connect Education With Analysis</h3>
+                <p>
+                    We are bringing financial education and practical
+                    market analysis into one connected platform.
+                </p>
+            </article>
+
+            <article class="company-card">
+                <span class="number">03 / OUR DIRECTION</span>
+                <h3>Build Useful Financial Tools</h3>
+                <p>
+                    We aim to develop tools that help users explore
+                    market information, understand liquidity,
+                    and interpret market behavior.
+                </p>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- MISSION -->
+
+    <section class="company-section company-mission">
+
+        <div class="mission-layout">
+
+            <div>
+                <span class="company-label">OUR MISSION</span>
+
+                <h2>
+                    Bringing clarity to financial markets.
+                </h2>
+
+                <p style="color: var(--atlas-muted); line-height: 1.9;">
+                    Financial markets contain enormous amounts of
+                    information. Understanding that information
+                    requires education, context, and the right tools.
+
+                    Liquidity Atlas aims to organize these resources
+                    into a platform that supports learning and
+                    informed market analysis.
+                </p>
+            </div>
+
+            <div class="mission-highlight">
+
+                <h3>
+                    Better understanding.
+                    Better analysis.
+                    More informed decisions.
+                </h3>
+
+                <p>
+                    We believe financial knowledge should be
+                    accessible, structured, and connected to
+                    real market activity.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PRODUCTS -->
+
+    <section class="company-section">
+
+        <div class="company-section-header">
+            <span class="company-label">OUR PLATFORM</span>
+
+            <h2>What we are building</h2>
+
+            <p>
+                Liquidity Atlas is being developed around several
+                connected areas of financial market intelligence.
+            </p>
+        </div>
+
+        <div class="company-grid">
+
+            <article class="company-card product-card">
+                <div class="product-icon">📊</div>
+                <h3>Market Explorer</h3>
+                <p>
+                    A place to explore financial instruments across
+                    cryptocurrency, forex, stocks, and commodities,
+                    with access to relevant market information.
+                </p>
+                <a href="market-explorer.html">
+                    Explore Markets →
+                </a>
+            </article>
+
+            <article class="company-card product-card">
+                <div class="product-icon">📚</div>
+                <h3>Atlas Education</h3>
+                <p>
+                    Our financial education division, designed to
+                    explain financial instruments, market fundamentals,
+                    technical analysis, and market structure.
+                </p>
+                <a href="market-knowledge.html">
+                    Explore Education →
+                </a>
+            </article>
+
+            <article class="company-card product-card">
+                <div class="product-icon">💧</div>
+                <h3>Liquidity Analysis</h3>
+                <p>
+                    We aim to provide tools for understanding bid-ask
+                    spreads, market depth, liquidity conditions,
+                    slippage, and trading costs.
+                </p>
+                <a href="market-explorer.html">
+                    Explore Platform →
+                </a>
+            </article>
+
+            <article class="company-card product-card">
+                <div class="product-icon">📈</div>
+                <h3>Market Intelligence</h3>
+                <p>
+                    Our goal is to connect market data, price
+                    information, and analytical insights to help
+                    users better understand market activity.
+                </p>
+            </article>
+
+            <article class="company-card product-card">
+                <div class="product-icon">🧮</div>
+                <h3>Financial Calculators</h3>
+                <p>
+                    We plan to provide practical calculators for
+                    financial analysis, including spread calculations,
+                    position sizing, and trading costs.
+                </p>
+            </article>
+
+            <article class="company-card product-card">
+                <div class="product-icon">🌐</div>
+                <h3>Multi-Market Coverage</h3>
+                <p>
+                    Our platform is designed to bring different
+                    financial markets together, helping users
+                    explore how they operate and interact.
+                </p>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- VISION -->
+
+    <section class="company-section vision-section">
+
+        <div class="company-section-header">
+
+            <span class="company-label">OUR VISION</span>
+
+            <h2>
+                Building a more informed financial world.
+            </h2>
+
+            <p>
+                Our long-term vision is to grow Liquidity Atlas into
+                a trusted financial market intelligence platform
+                where education, data, research, and analytical tools
+                work together.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="company-footer">
+
+        <div>
+            <strong>LIQUIDITY ATLAS</strong>
+            <p>Financial Education & Market Intelligence</p>
+        </div>
+
+        <div>
+            <a href="dashboard.html">Platform</a>
+            &nbsp; | &nbsp;
+            <a href="market-knowledge.html">Education</a>
+            &nbsp; | &nbsp;
+            <a href="market-explorer.html">Markets</a>
+        </div>
+
+        <p>
+            © 2026 Liquidity Atlas. All rights reserved.
+        </p>
+
+    </footer>
+
+</main>
+
+</body>
+</html>

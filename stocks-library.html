@@ -1,0 +1,309 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stocks | Atlas Education</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/education.css">
+    <link rel="stylesheet" href="css/theme.css">
+
+    <style>
+        .stocks-hero {
+            padding: 70px 6%;
+            background: linear-gradient(135deg, #071426, #102b49);
+            color: white;
+        }
+
+        .stocks-hero h1 {
+            font-size: clamp(32px, 5vw, 52px);
+            margin: 12px 0;
+        }
+
+        .stocks-hero p {
+            max-width: 650px;
+            line-height: 1.8;
+            color: #c5d2e0;
+        }
+
+        .stocks-library {
+            padding: 55px 6%;
+        }
+
+        .stocks-heading {
+            margin-bottom: 30px;
+        }
+
+        .stocks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+        }
+
+        .stock-card {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            background: #101e31;
+            border: 1px solid rgba(255,255,255,0.09);
+            border-radius: 18px;
+            padding: 25px;
+            transition: transform .25s ease, border-color .25s ease;
+        }
+
+        .stock-card:hover {
+            transform: translateY(-5px);
+            border-color: #16c784;
+        }
+
+        .stock-logo {
+            width: 65px;
+            height: 65px;
+            border-radius: 16px;
+            background: #f1f1f3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            margin-bottom: 22px;
+        }
+
+        .stock-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .stock-symbol {
+            color: #16c784;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .stock-card h3 {
+            margin: 8px 0;
+        }
+
+        .stock-card p {
+            line-height: 1.7;
+            color: #aebdce;
+        }
+
+        .stock-card .explore {
+            display: inline-block;
+            margin-top: 15px;
+            color: #16c784;
+            font-weight: 600;
+        }
+
+        .stock-category {
+            color: #8fa4bb;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="dashboard.html" class="logo">LIQUIDITY ATLAS</a>
+
+    <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="market-explorer.html">Markets</a>
+        <a href="market-knowledge.html" class="active">Education</a>
+    </nav>
+</header>
+
+<section class="stocks-hero">
+    <p class="eyebrow">ATLAS EDUCATION / STOCKS</p>
+    <h1>Stock Market Education</h1>
+    <p>
+        Explore publicly traded companies, understand their businesses,
+        study their financial performance, and learn how their shares
+        behave in financial markets.
+    </p>
+</section>
+
+<main class="stocks-library">
+
+    <div class="stocks-heading">
+        <p class="eyebrow">COMPANY LIBRARY</p>
+        <h2>Explore Stocks</h2>
+        <p>Select a company to access its educational learning path.</p>
+    </div>
+
+    <section class="stocks-grid">
+
+        <a href="aapl-education.html" class="stock-card">
+            <div class="stock-logo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg" alt="Apple logo">
+            </div>
+            <span class="stock-symbol">NASDAQ: AAPL</span>
+            <h3>Apple Inc.</h3>
+            <p>Explore Apple's products, business model, financial performance, valuation, and stock liquidity.</p>
+            <span class="stock-category">Technology</span>
+            <br>
+            <span class="explore">Explore Education →</span>
+        </a>
+
+        <a href="msft-education.html" class="stock-card">
+            <div class="stock-logo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" alt="Microsoft logo">
+            </div>
+            <span class="stock-symbol">NASDAQ: MSFT</span>
+            <h3>Microsoft Corporation</h3>
+            <p>Learn about Microsoft's software, cloud computing, AI business, financial performance, and stock.</p>
+            <span class="stock-category">Technology</span>
+            <br>
+            <span class="explore">Explore Education →</span>
+        </a>
+
+        <a href="nvda-education.html" class="stock-card">
+            <div class="stock-logo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/21/Nvidia_logo.svg" alt="NVIDIA logo">
+            </div>
+            <span class="stock-symbol">NASDAQ: NVDA</span>
+            <h3>NVIDIA Corporation</h3>
+            <p>Study NVIDIA's GPUs, AI infrastructure, semiconductor business, financial performance, and stock.</p>
+            <span class="stock-category">Semiconductors</span>
+            <br>
+            <span class="explore">Explore Education →</span>
+        </a>
+
+
+        <a href="spcx-education.html" class="stock-card">
+            <div class="stock-logo">
+               <img
+                  src="https://upload.wikimedia.org/wikipedia/commons/d/de/SpaceX-Logo.svg"
+                  alt="SpaceX logo"
+                >
+            </div>
+
+            <span class="stock-symbol">NASDAQ: SPCX</span>
+            <h3>Space Exploration Technologies Corp.</h3>
+
+            <p>
+                Explore SpaceX's rocket technology, Starlink,
+                space transportation business, financial performance,
+                and stock market activity.
+            </p>
+
+            <span class="stock-category">Aerospace & Space Technology</span>
+            <br>
+            <span class="explore">Explore Education →</span>
+        </a>
+
+
+<a href="amzn-education.html" class="stock-card">
+    <div class="stock-logo">
+        <img
+            src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg"
+            alt="Amazon logo"
+        >
+    </div>
+
+    <span class="stock-symbol">NASDAQ: AMZN</span>
+
+    <h3>Amazon.com, Inc.</h3>
+
+    <p>
+        Explore Amazon's e-commerce business, AWS cloud computing,
+        digital advertising, subscriptions, financial performance,
+        and stock market activity.
+    </p>
+
+    <span class="stock-category">E-Commerce & Cloud Computing</span>
+    <br>
+    <span class="explore">Explore Education →</span>
+</a>
+
+
+<a href="googl-education.html" class="stock-card">
+    <div class="stock-logo">
+        <img
+            src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg"
+            alt="Google logo"
+        >
+    </div>
+
+    <span class="stock-symbol">NASDAQ: GOOGL</span>
+
+    <h3>Alphabet Inc.</h3>
+
+    <p>
+        Explore Google's search business, YouTube, Google Cloud,
+        artificial intelligence, advertising revenue,
+        financial performance, and stock market activity.
+    </p>
+
+    <span class="stock-category">Technology & Artificial Intelligence</span>
+    <br>
+    <span class="explore">Explore Education →</span>
+</a>
+
+
+
+<a href="liquidity-atlas-company.html" class="stock-card liquidity-atlas-card">
+    <div class="stock-logo liquidity-atlas-logo">
+        <span>LA</span>
+    </div>
+
+    <span class="stock-symbol">FEATURED COMPANY</span>
+
+    <h3>Liquidity Atlas</h3>
+
+    <p>
+        Discover our mission to make financial markets easier to
+        understand through market intelligence, liquidity analysis,
+        financial education, and accessible market insights.
+    </p>
+
+    <span class="stock-category">Financial Technology & Market Intelligence</span>
+    <br>
+    <span class="explore">Discover Our Company →</span>
+</a>
+
+
+
+<a href="meta-education.html" class="stock-card">
+    <div class="stock-logo">
+        <img
+            src="https://upload.wikimedia.org/wikipedia/commons/a/ab/Meta-Logo.png"
+            alt="Meta logo"
+        >
+    </div>
+
+    <span class="stock-symbol">NASDAQ: META</span>
+
+    <h3>Meta Platforms, Inc.</h3>
+
+    <p>
+        Explore Facebook, Instagram, WhatsApp, digital advertising,
+        artificial intelligence, Reality Labs, financial performance,
+        and stock market activity.
+    </p>
+
+    <span class="stock-category">Social Media & Technology</span>
+    <br>
+    <span class="explore">Explore Education →</span>
+</a>
+
+
+
+    </section>
+
+</main>
+
+<footer class="education-footer">
+    <p>LIQUIDITY ATLAS — Financial Education & Market Intelligence</p>
+</footer>
+
+</body>
+</html>

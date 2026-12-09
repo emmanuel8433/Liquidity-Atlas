@@ -1,0 +1,237 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Forex Education Library | Atlas Education</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/education.css">
+    <link rel="stylesheet" href="css/theme.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+        <a href="dashboard.html" class="logo">
+            LIQUIDITY ATLAS
+        </a>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="market-explorer.html">Markets</a>
+            <a href="education.html" class="active">Education</a>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="eurusd-hero">
+        <div class="eurusd-hero-content">
+
+            <span class="eyebrow">ATLAS EDUCATION / FOREX</span>
+
+            <h1>
+                Explore <span>Forex Instruments.</span>
+            </h1>
+
+            <p>
+                Explore structured educational collections for
+                currency pairs. Search for an instrument to access
+                its fundamentals, economic drivers, price behavior
+                and market structure.
+            </p>
+
+            <div class="eurusd-tags">
+                <span>Major Pairs</span>
+                <span>Minor Pairs</span>
+                <span>Exotic Pairs</span>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOREX LIBRARY -->
+    <main class="eurusd-library">
+
+        <div class="library-heading">
+            <div>
+                <span class="eyebrow">FOREIGN EXCHANGE KNOWLEDGE COLLECTION</span>
+
+                <h2>Currency Pair Library</h2>
+
+                <p>
+                    Search for a currency pair to explore its
+                    dedicated educational collection.
+                </p>
+            </div>
+        </div>
+
+        <!-- SEARCH -->
+        <section class="instrument-search">
+
+            <label for="forexSearch">SEARCH CURRENCY PAIRS</label>
+
+            <input
+                type="search"
+                id="forexSearch"
+                placeholder="Search e.g. EURUSD, GBPUSD, USDJPY..."
+                autocomplete="off"
+            >
+
+            <p id="searchCount">
+                Search the available currency pairs.
+            </p>
+
+        </section>
+
+        <!-- RESULTS -->
+        <section class="eurusd-document-grid" id="forexPairGrid">
+
+            <article class="document-card available">
+                <div class="document-cover">
+                    <span>ATLAS EDUCATION</span>
+                    <strong>EUR<br>USD</strong>
+                    <small>FOREX INSTRUMENT</small>
+                </div>
+
+                <div class="document-details">
+                    <span class="document-category">MAJOR PAIR</span>
+                    <h3>EUR / USD</h3>
+                    <p>Euro versus US Dollar.</p>
+                    <a href="eurusd-education.html">Explore EURUSD →</a>
+                </div>
+            </article>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="education-footer">
+        <strong>LIQUIDITY ATLAS</strong>
+
+        <p>ATLAS EDUCATION — FOREX KNOWLEDGE COLLECTION</p>
+
+        <p>Copyright © 2026 Liquidity Atlas. All rights reserved.</p>
+
+        <small>Educational information only. Not financial advice.</small>
+    </footer>
+
+
+<script>
+    const forexPairs = [
+        // Major pairs
+        { symbol: "EURUSD", name: "Euro / US Dollar", type: "MAJOR PAIR" },
+        { symbol: "GBPUSD", name: "British Pound / US Dollar", type: "MAJOR PAIR" },
+        { symbol: "USDJPY", name: "US Dollar / Japanese Yen", type: "MAJOR PAIR" },
+        { symbol: "USDCHF", name: "US Dollar / Swiss Franc", type: "MAJOR PAIR" },
+        { symbol: "AUDUSD", name: "Australian Dollar / US Dollar", type: "MAJOR PAIR" },
+        { symbol: "USDCAD", name: "US Dollar / Canadian Dollar", type: "MAJOR PAIR" },
+        { symbol: "NZDUSD", name: "New Zealand Dollar / US Dollar", type: "MAJOR PAIR" },
+
+        // Minor pairs
+        { symbol: "EURGBP", name: "Euro / British Pound", type: "MINOR PAIR" },
+        { symbol: "EURJPY", name: "Euro / Japanese Yen", type: "MINOR PAIR" },
+        { symbol: "EURCHF", name: "Euro / Swiss Franc", type: "MINOR PAIR" },
+        { symbol: "EURAUD", name: "Euro / Australian Dollar", type: "MINOR PAIR" },
+        { symbol: "EURCAD", name: "Euro / Canadian Dollar", type: "MINOR PAIR" },
+        { symbol: "EURNZD", name: "Euro / New Zealand Dollar", type: "MINOR PAIR" },
+        { symbol: "GBPJPY", name: "British Pound / Japanese Yen", type: "MINOR PAIR" },
+        { symbol: "GBPCHF", name: "British Pound / Swiss Franc", type: "MINOR PAIR" },
+        { symbol: "GBPAUD", name: "British Pound / Australian Dollar", type: "MINOR PAIR" },
+        { symbol: "GBPCAD", name: "British Pound / Canadian Dollar", type: "MINOR PAIR" },
+        { symbol: "GBPNZD", name: "British Pound / New Zealand Dollar", type: "MINOR PAIR" },
+        { symbol: "AUDJPY", name: "Australian Dollar / Japanese Yen", type: "MINOR PAIR" },
+        { symbol: "AUDCAD", name: "Australian Dollar / Canadian Dollar", type: "MINOR PAIR" },
+        { symbol: "AUDCHF", name: "Australian Dollar / Swiss Franc", type: "MINOR PAIR" },
+        { symbol: "AUDNZD", name: "Australian Dollar / New Zealand Dollar", type: "MINOR PAIR" },
+        { symbol: "CADJPY", name: "Canadian Dollar / Japanese Yen", type: "MINOR PAIR" },
+        { symbol: "CADCHF", name: "Canadian Dollar / Swiss Franc", type: "MINOR PAIR" },
+        { symbol: "CHFJPY", name: "Swiss Franc / Japanese Yen", type: "MINOR PAIR" },
+        { symbol: "NZDJPY", name: "New Zealand Dollar / Japanese Yen", type: "MINOR PAIR" },
+        { symbol: "NZDCAD", name: "New Zealand Dollar / Canadian Dollar", type: "MINOR PAIR" },
+        { symbol: "NZDCHF", name: "New Zealand Dollar / Swiss Franc", type: "MINOR PAIR" },
+
+        // Selected exotic pairs
+        { symbol: "USDNGN", name: "US Dollar / Nigerian Naira", type: "EXOTIC PAIR" },
+        { symbol: "USDSGD", name: "US Dollar / Singapore Dollar", type: "EXOTIC PAIR" },
+        { symbol: "USDZAR", name: "US Dollar / South African Rand", type: "EXOTIC PAIR" },
+        { symbol: "USDMXN", name: "US Dollar / Mexican Peso", type: "EXOTIC PAIR" },
+        { symbol: "USDTRY", name: "US Dollar / Turkish Lira", type: "EXOTIC PAIR" },
+        { symbol: "USDSEK", name: "US Dollar / Swedish Krona", type: "EXOTIC PAIR" },
+        { symbol: "USDNOK", name: "US Dollar / Norwegian Krone", type: "EXOTIC PAIR" },
+        { symbol: "USDDKK", name: "US Dollar / Danish Krone", type: "EXOTIC PAIR" },
+        { symbol: "USDHKD", name: "US Dollar / Hong Kong Dollar", type: "EXOTIC PAIR" },
+        { symbol: "USDPLN", name: "US Dollar / Polish Zloty", type: "EXOTIC PAIR" },
+        { symbol: "USDCNH", name: "US Dollar / Chinese Yuan", type: "EXOTIC PAIR" }
+    ];
+
+    const searchInput = document.getElementById("forexSearch");
+    const pairGrid = document.getElementById("forexPairGrid");
+    const searchCount = document.getElementById("searchCount");
+
+    function displayForexPairs(pairs) {
+        pairGrid.innerHTML = "";
+
+        if (pairs.length === 0) {
+            pairGrid.innerHTML = `
+                <p class="no-results">
+                    No currency pairs found. Try another search.
+                </p>
+            `;
+            searchCount.textContent = "0 currency pairs found.";
+            return;
+        }
+
+        pairs.forEach(pair => {
+            const card = document.createElement("article");
+            card.className = "document-card available";
+
+            const courseLink = pair.symbol === "EURUSD"
+                ? "eurusd-education.html"
+                : `${pair.symbol.toLowerCase()}-education.html`;
+
+            card.innerHTML = `
+                <div class="document-cover">
+                    <span>ATLAS EDUCATION</span>
+                    <strong>${pair.symbol.slice(0, 3)}<br>${pair.symbol.slice(3)}</strong>
+                    <small>FOREX INSTRUMENT</small>
+                </div>
+
+                <div class="document-details">
+                    <span class="document-category">${pair.type}</span>
+                    <h3>${pair.symbol.slice(0, 3)} / ${pair.symbol.slice(3)}</h3>
+                    <p>${pair.name}</p>
+                    <a href="${courseLink}">Explore Instrument →</a>
+                </div>
+            `;
+
+            pairGrid.appendChild(card);
+        });
+
+        searchCount.textContent =
+            `${pairs.length} currency pair${pairs.length === 1 ? "" : "s"} found.`;
+    }
+
+    searchInput.addEventListener("input", function () {
+        const query = this.value.trim().toLowerCase();
+
+        const filteredPairs = forexPairs.filter(pair =>
+            pair.symbol.toLowerCase().includes(query) ||
+            pair.name.toLowerCase().includes(query) ||
+            pair.type.toLowerCase().includes(query)
+        );
+
+        displayForexPairs(filteredPairs);
+    });
+
+    displayForexPairs(forexPairs);
+</script>
+
+</body>
+</html>
+
