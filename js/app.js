@@ -150,11 +150,13 @@ function displayMarket(page) {
     };
 
     const marketIcons = {
-        forex: "💱",
-        crypto: "₿",
-        stocks: "📈",
-        commodities: "🛢️"
+        forex: "coins",
+        crypto: "bitcoin",
+        stocks: "trending-up",
+        commodities: "fuel"
     };
+
+    const renderIcon = (name) => `<i data-lucide="${name}" aria-hidden="true"></i>`;
 
     const descriptions = market.pairs.map(function(asset, index) {
 
@@ -165,7 +167,7 @@ function displayMarket(page) {
             <article class="asset-card">
 
                 <div class="asset-icon">
-                    ${marketIcons[page] || "🌐"}
+                    ${renderIcon(marketIcons[page] || "globe")}
                 </div>
 
                 <span class="asset-number">
@@ -187,7 +189,7 @@ function displayMarket(page) {
 
     }).join("");
 
-    const icon = marketIcons[page] || "🌐";
+    const icon = renderIcon(marketIcons[page] || "globe");
 
     mainContent.innerHTML = `
 
@@ -238,6 +240,10 @@ function displayMarket(page) {
         </section>
 
     `;
+
+    if (window.lucide) {
+        window.lucide.createIcons();
+    }
 
     // Make the asset buttons interactive
     document.querySelectorAll(".asset-button").forEach(function(button) {

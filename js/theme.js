@@ -6,9 +6,12 @@ function applyTheme(theme) {
     document.querySelectorAll(".theme-toggle").forEach((button) => {
         button.setAttribute("aria-pressed", String(isLight));
         button.setAttribute("aria-label", isLight ? "Switch to dark mode" : "Switch to light mode");
-        button.textContent = isLight ? "☀" : "☾";
+        button.innerHTML = `<i data-lucide="${isLight ? "sun" : "moon"}" aria-hidden="true"></i>`;
         button.title = isLight ? "Switch to dark mode" : "Switch to light mode";
     });
+    if (window.lucide) {
+        window.lucide.createIcons();
+    }
 }
 
 const savedTheme = localStorage.getItem(storageKey);
