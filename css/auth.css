@@ -20,8 +20,13 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 16px;
     padding: 25px 6%;
     background: #111C2E;
+}
+
+.auth-header .theme-toggle {
+    margin-left: auto;
 }
 
 .brand {
@@ -254,6 +259,10 @@ body {
     .auth-header {
         align-items: flex-start;
         flex-direction: column;
+    }
+
+    .auth-header .theme-toggle {
+        margin-left: 0;
     }
 
     .auth-container {

@@ -163,9 +163,37 @@ body.theme-light .chart-disclaimer { color: #52657d; }
 body.theme-light .live-market-heading h2,
 body.theme-light .market-data-card h3,
 body.theme-light .chart-panel-heading h3 { color: #172033; }
+body.theme-light .detailed-lesson {
+    background: #ffffff;
+    border-color: #cad8e8;
+    color: #172033;
+}
+body.theme-light .lesson-introduction,
+body.theme-light .lesson-section > p,
+body.theme-light .lesson-takeaway li {
+    color: #334155;
+}
+body.theme-light .lesson-section h4,
+body.theme-light .lesson-takeaway h4,
+body.theme-light .lesson-example strong {
+    color: #126acb;
+}
+body.theme-light .lesson-example {
+    background: #edf5ff;
+    border-left-color: #126acb;
+}
+body.theme-light .lesson-example p {
+    color: #1e293b;
+}
+body.theme-light .lesson-takeaway {
+    background: #f0f7ff;
+    border-color: #bad3ee;
+}
 
 body.theme-light:not(.terminal-body):not(.explorer-body):not(.instrument-body) { background: #f4f8fc; color: #172033; }
 body.theme-light .auth-header { background: #ffffff; border-bottom: 1px solid #cad8e8; }
+body.theme-light .auth-header .brand { color: #172033; }
+body.theme-light .auth-header .brand span { color: #0284c7; }
 body.theme-light .auth-card { background: #ffffff; border-color: #cad8e8; box-shadow: 0 15px 45px rgba(23, 32, 51, .12); }
 body.theme-light .auth-icon,
 body.theme-light .form-group input { background: #edf5ff; color: #172033; border-color: #cad8e8; }
