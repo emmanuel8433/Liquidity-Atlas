@@ -1,5 +1,4 @@
 
-
 import { supabase } from "./supabase.js";
 
 // Display messages on the page
@@ -10,6 +9,42 @@ function showMessage(elementId, message, isError = false) {
 
     element.textContent = message;
     element.style.color = isError ? "#ef4444" : "#22c55e";
+}
+
+// GOOGLE SIGNUP / LOGIN
+const googleSignupButton = document.getElementById("google-signup");
+
+if (googleSignupButton) {
+    googleSignupButton.addEventListener("click", async () => {
+        googleSignupButton.disabled = true;
+        googleSignupButton.textContent = "Connecting to Google...";
+
+        try {
+            // Redirect back to the dashboard after authentication
+            const redirectUrl = new URL(
+                "dashboard.html",
+                window.location.href
+            ).href;
+
+            const { error } = await supabase.auth.signInWithOAuth({
+                provider: "google",
+                options: {
+                    redirectTo: redirectUrl
+                }
+            });
+
+            if (error) {
+                showMessage("signup-message", error.message, true);
+                googleSignupButton.disabled = false;
+                googleSignupButton.textContent = "Continue with Google";
+            }
+
+        } catch (error) {
+            showMessage("signup-message", error.message, true);
+            googleSignupButton.disabled = false;
+            googleSignupButton.textContent = "Continue with Google";
+        }
+    });
 }
 
 // Show or hide passwords
@@ -24,11 +59,7 @@ document.querySelectorAll("[data-toggle]").forEach(button => {
     });
 });
 
-
-// ==================================
-// SIGNUP
-// ==================================
-
+// EMAIL SIGNUP
 const signupForm = document.getElementById("signup-form");
 
 if (signupForm) {
@@ -79,6 +110,7 @@ if (signupForm) {
             setTimeout(() => {
                 window.location.href = "dashboard.html";
             }, 1500);
+
         } else {
             showMessage(
                 "signup-message",
@@ -88,11 +120,7 @@ if (signupForm) {
     });
 }
 
-
-// ==================================
-// LOGIN
-// ==================================
-
+// EMAIL LOGIN
 const loginForm = document.getElementById("login-form");
 
 if (loginForm) {
@@ -117,16 +145,12 @@ if (loginForm) {
         showMessage("login-message", "Login successful!");
 
         setTimeout(() => {
-        window.location.href = "dashboard.html";
+            window.location.href = "dashboard.html";
         }, 1000);
     });
 }
 
-
-// ==================================
 // FORGOT PASSWORD PLACEHOLDER
-// ==================================
-
 const forgotPassword = document.getElementById("forgot-password");
 
 if (forgotPassword) {

@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,6 +8,7 @@
     <title>Liquidity Atlas | Market Intelligence</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/theme.css">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 
     <style>
         body {
@@ -24,9 +26,31 @@
             padding: 22px 8%;
         }
 
-        header h1 {
+        /* BRAND LOGO */
+        .brand-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 11px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            flex-shrink: 0;
+        }
+
+        .brand-name {
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: -0.8px;
+            color: #f8fafc;
+            white-space: nowrap;
+        }
+
+        .brand-name span {
             color: #38bdf8;
-            margin: 0;
         }
 
         .hero {
@@ -180,8 +204,13 @@
                 margin-left: auto;
             }
 
-            header h1 {
-                font-size: 22px;
+            .brand-name {
+                font-size: 19px;
+            }
+
+            .brand-icon {
+                width: 36px;
+                height: 36px;
             }
 
             .hero {
@@ -232,11 +261,65 @@
 <body class="home-page">
 
     <header>
-        <h1>Liquidity Atlas</h1>
+
+        <!-- LIQUIDITY ATLAS BRAND LOGO -->
+        <a href="index.html" class="brand-logo" aria-label="Liquidity Atlas home">
+
+            <svg class="brand-icon" viewBox="0 0 100 100"
+                 xmlns="http://www.w3.org/2000/svg"
+                 role="img" aria-label="Liquidity Atlas compass logo">
+
+                <defs>
+                    <linearGradient id="atlasGradient" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#38bdf8"/>
+                        <stop offset="100%" stop-color="#0284c7"/>
+                    </linearGradient>
+                </defs>
+
+                <!-- Outer compass -->
+                <circle cx="50" cy="50" r="44"
+                        fill="#10243b"
+                        stroke="url(#atlasGradient)"
+                        stroke-width="4"/>
+
+                <!-- Compass directions -->
+                <path d="M50 10 L55 38 L50 33 L45 38 Z"
+                      fill="#38bdf8"/>
+
+                <path d="M50 90 L45 62 L50 67 L55 62 Z"
+                      fill="#38bdf8" opacity=".65"/>
+
+                <path d="M10 50 L38 45 L33 50 L38 55 Z"
+                      fill="#38bdf8" opacity=".65"/>
+
+                <path d="M90 50 L62 55 L67 50 L62 45 Z"
+                      fill="#38bdf8" opacity=".65"/>
+
+                <!-- Market movement line -->
+                <path d="M25 61 L39 48 L49 55 L68 34 L77 40"
+                      fill="none"
+                      stroke="#ffffff"
+                      stroke-width="5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
+
+                <!-- Market point -->
+                <circle cx="68" cy="34" r="4"
+                        fill="#38bdf8"
+                        stroke="#ffffff"
+                        stroke-width="1.5"/>
+
+            </svg>
+
+            <span class="brand-name">LIQUIDITY <span>ATLAS</span></span>
+
+        </a>
+
         <nav style="display:flex; align-items:center; gap:10px">
             <button class="theme-toggle" type="button" aria-pressed="false"></button>
             <a href="login.html" class="header-login">Log in</a>
         </nav>
+
     </header>
 
     <main>

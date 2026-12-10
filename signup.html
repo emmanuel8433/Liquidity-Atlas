@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -11,14 +10,149 @@
 
     <link rel="stylesheet" href="css/auth.css">
     <link rel="stylesheet" href="css/theme.css">
+
+    <style>
+        .brand-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .brand-icon {
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
+        }
+
+        .brand-name {
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: -0.7px;
+            color: #f8fafc;
+            white-space: nowrap;
+        }
+
+        .brand-name span {
+            color: #38bdf8;
+        }
+
+        .auth-icon {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 18px;
+        }
+
+        .auth-icon svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* GOOGLE SIGNUP BUTTON */
+        .google-auth-button {
+            width: 100%;
+            min-height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 12px 18px;
+            margin-top: 22px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background: #ffffff;
+            color: #1e293b;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .google-auth-button:hover {
+            background: #f1f5f9;
+            transform: translateY(-1px);
+        }
+
+        .google-auth-button svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .auth-divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 22px 0;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        .auth-divider::before,
+        .auth-divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #64748b;
+            opacity: 0.3;
+        }
+
+        @media (max-width: 480px) {
+            .brand-name {
+                font-size: 17px;
+            }
+
+            .brand-icon {
+                width: 34px;
+                height: 34px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
     <header class="auth-header">
 
-        <a href="index.html" class="brand">
-            Liquidity <span>Atlas</span>
+        <a href="index.html" class="brand-logo" aria-label="Liquidity Atlas home">
+
+            <svg class="brand-icon" viewBox="0 0 100 100"
+                 xmlns="http://www.w3.org/2000/svg"
+                 role="img" aria-label="Liquidity Atlas compass logo">
+
+                <defs>
+                    <linearGradient id="atlasGradient" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#38bdf8"/>
+                        <stop offset="100%" stop-color="#0284c7"/>
+                    </linearGradient>
+                </defs>
+
+                <circle cx="50" cy="50" r="44"
+                        fill="#10243b"
+                        stroke="url(#atlasGradient)"
+                        stroke-width="4"/>
+
+                <path d="M50 10 L55 38 L50 33 L45 38 Z" fill="#38bdf8"/>
+                <path d="M50 90 L45 62 L50 67 L55 62 Z" fill="#38bdf8" opacity=".65"/>
+                <path d="M10 50 L38 45 L33 50 L38 55 Z" fill="#38bdf8" opacity=".65"/>
+                <path d="M90 50 L62 55 L67 50 L62 45 Z" fill="#38bdf8" opacity=".65"/>
+
+                <path d="M25 61 L39 48 L49 55 L68 34 L77 40"
+                      fill="none"
+                      stroke="#ffffff"
+                      stroke-width="5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
+
+                <circle cx="68" cy="34" r="4"
+                        fill="#38bdf8"
+                        stroke="#ffffff"
+                        stroke-width="1.5"/>
+
+            </svg>
+
+            <span class="brand-name">LIQUIDITY <span>ATLAS</span></span>
+
         </a>
 
         <button class="theme-toggle" type="button" aria-pressed="false"></button>
@@ -30,7 +164,40 @@
 
         <section class="auth-card">
 
-            <div class="auth-icon">LA</div>
+            <div class="auth-icon">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"
+                     role="img" aria-label="Liquidity Atlas compass">
+
+                    <defs>
+                        <linearGradient id="cardAtlasGradient" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#38bdf8"/>
+                            <stop offset="100%" stop-color="#0284c7"/>
+                        </linearGradient>
+                    </defs>
+
+                    <circle cx="50" cy="50" r="44"
+                            fill="#10243b"
+                            stroke="url(#cardAtlasGradient)"
+                            stroke-width="4"/>
+
+                    <path d="M50 10 L55 38 L50 33 L45 38 Z" fill="#38bdf8"/>
+                    <path d="M50 90 L45 62 L50 67 L55 62 Z" fill="#38bdf8" opacity=".65"/>
+                    <path d="M10 50 L38 45 L33 50 L38 55 Z" fill="#38bdf8" opacity=".65"/>
+                    <path d="M90 50 L62 55 L67 50 L62 45 Z" fill="#38bdf8" opacity=".65"/>
+
+                    <path d="M25 61 L39 48 L49 55 L68 34 L77 40"
+                          fill="none"
+                          stroke="#ffffff"
+                          stroke-width="5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"/>
+
+                    <circle cx="68" cy="34" r="4"
+                            fill="#38bdf8"
+                            stroke="#ffffff"
+                            stroke-width="1.5"/>
+                </svg>
+            </div>
 
             <h1>Create Account</h1>
 
@@ -38,6 +205,25 @@
                 Join Liquidity Atlas and explore financial markets.
             </p>
 
+            <!-- GOOGLE SIGNUP -->
+            <button type="button" id="google-signup" class="google-auth-button">
+
+                <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                    <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                    <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.25 5.48-4.73 7.18l7.73 6C44.45 38.02 46.98 31.96 46.98 24.55z"/>
+                    <path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.52 2.56 10.78l7.97-6.19z"/>
+                    <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.15 1.45-4.89 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+                </svg>
+
+                Continue with Google
+
+            </button>
+
+            <div class="auth-divider">
+                OR SIGN UP WITH EMAIL
+            </div>
+
+            <!-- EMAIL SIGNUP -->
             <form id="signup-form">
 
                 <div class="form-group">
@@ -85,9 +271,7 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="confirm-password">
-                        Confirm Password
-                    </label>
+                    <label for="confirm-password">Confirm Password</label>
 
                     <div class="password-wrapper">
                         <input
@@ -110,7 +294,6 @@
 
                 <label class="terms">
                     <input type="checkbox" id="agree-terms" required>
-
                     I agree to the terms and conditions.
                 </label>
 
