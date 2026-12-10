@@ -1,0 +1,2199 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Atlas Education Bitcoin Basics. A structured beginner course covering Bitcoin, blockchain, decentralisation, Bitcoin economics and BTC/USD and BTC/USDT markets.">
+
+    <title>Bitcoin Basics | Atlas Education</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/education.css">
+    <link rel="stylesheet" href="css/theme.css">
+
+    <style>
+        :root {
+            --atlas-bg: #080d17;
+            --atlas-panel: #101827;
+            --atlas-panel-light: #152136;
+            --atlas-border: rgba(255,255,255,.09);
+            --atlas-text: #e9eef8;
+            --atlas-muted: #9aa8bd;
+            --atlas-accent: #d6a84f;
+            --atlas-blue: #4788e8;
+            --atlas-green: #20b889;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--atlas-bg);
+            color: var(--atlas-text);
+        }
+
+        .bitcoin-course {
+            max-width: 1450px;
+            margin: auto;
+            padding: 35px 5%;
+        }
+
+        .course-hero {
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 85% 20%, rgba(214,168,79,.17), transparent 35%),
+                linear-gradient(135deg, #111c30, #080d17);
+            border: 1px solid var(--atlas-border);
+            border-radius: 20px;
+            padding: 45px;
+            margin-bottom: 30px;
+        }
+
+        .course-hero::after {
+            content: "ATLAS";
+            position: absolute;
+            right: 20px;
+            bottom: -40px;
+            font-size: clamp(90px, 17vw, 190px);
+            font-weight: 900;
+            letter-spacing: 12px;
+            color: rgba(255,255,255,.025);
+            pointer-events: none;
+        }
+
+        .course-label {
+            color: var(--atlas-accent);
+            font-size: 11px;
+            letter-spacing: 2px;
+            font-weight: 800;
+        }
+
+        .course-hero h1 {
+            font-size: clamp(35px, 5vw, 58px);
+            margin: 17px 0 12px;
+            line-height: 1.1;
+        }
+
+        .course-hero h1 span {
+            color: var(--atlas-accent);
+        }
+
+        .course-hero p {
+            max-width: 720px;
+            color: var(--atlas-muted);
+            line-height: 1.9;
+            font-size: 15px;
+        }
+
+        .course-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 25px;
+        }
+
+        .course-tags span {
+            border: 1px solid var(--atlas-border);
+            padding: 8px 13px;
+            border-radius: 30px;
+            font-size: 11px;
+            color: #cbd6e8;
+        }
+
+        .course-overview {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-bottom: 30px;
+        }
+
+        .overview-card {
+            background: var(--atlas-panel);
+            border: 1px solid var(--atlas-border);
+            padding: 19px;
+            border-radius: 13px;
+        }
+
+        .overview-card span {
+            display: block;
+            font-size: 10px;
+            color: var(--atlas-muted);
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .overview-card strong {
+            font-size: 20px;
+        }
+
+        .course-progress {
+            background: var(--atlas-panel);
+            padding: 22px;
+            border: 1px solid var(--atlas-border);
+            border-radius: 14px;
+            margin-bottom: 30px;
+        }
+
+        .progress-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 13px;
+            font-size: 13px;
+        }
+
+        .progress-track {
+            height: 8px;
+            background: #26344a;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #b98935, #f2cf7b);
+            transition: width .3s ease;
+        }
+
+        .course-layout {
+            display: grid;
+            grid-template-columns: 285px minmax(0, 1fr);
+            gap: 22px;
+            align-items: start;
+        }
+
+        .lesson-sidebar {
+            background: var(--atlas-panel);
+            border: 1px solid var(--atlas-border);
+            border-radius: 15px;
+            padding: 20px;
+            position: sticky;
+            top: 20px;
+        }
+
+        .sidebar-heading {
+            color: var(--atlas-accent);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            margin-bottom: 17px;
+        }
+
+        .lesson-list {
+            display: grid;
+            gap: 7px;
+        }
+
+        .lesson-button {
+            width: 100%;
+            background: transparent;
+            color: var(--atlas-muted);
+            border: 1px solid transparent;
+            border-radius: 9px;
+            padding: 12px 10px;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            cursor: pointer;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .lesson-button:hover {
+            background: var(--atlas-panel-light);
+            color: white;
+        }
+
+        .lesson-button.active {
+            background: rgba(214,168,79,.12);
+            border-color: rgba(214,168,79,.3);
+            color: #f1d18c;
+        }
+
+        .lesson-number {
+            min-width: 25px;
+            height: 25px;
+            display: grid;
+            place-items: center;
+            background: #25344a;
+            border-radius: 7px;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .lesson-button.completed .lesson-number {
+            background: rgba(32,184,137,.18);
+            color: #45d5aa;
+        }
+
+        .course-content {
+            min-width: 0;
+            background: var(--atlas-panel);
+            border: 1px solid var(--atlas-border);
+            border-radius: 15px;
+            padding: clamp(20px, 4vw, 38px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-content::after {
+            content: "ATLAS EDUCATION";
+            position: absolute;
+            right: 15px;
+            bottom: 15px;
+            font-size: 18px;
+            font-weight: 900;
+            letter-spacing: 3px;
+            color: rgba(255,255,255,.025);
+            pointer-events: none;
+        }
+
+        .lesson-section {
+            display: none;
+            position: relative;
+            z-index: 1;
+        }
+
+        .lesson-section.active {
+            display: block;
+        }
+
+        .lesson-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .lesson-meta span {
+            font-size: 10px;
+            letter-spacing: 1px;
+            color: var(--atlas-accent);
+            font-weight: 800;
+        }
+
+        .lesson-meta .level {
+            color: var(--atlas-muted);
+            border: 1px solid var(--atlas-border);
+            padding: 6px 10px;
+            border-radius: 20px;
+        }
+
+        .lesson-section h2 {
+            font-size: clamp(25px, 4vw, 36px);
+            margin: 0 0 18px;
+        }
+
+        .lesson-section h3 {
+            margin-top: 30px;
+            margin-bottom: 12px;
+            font-size: 19px;
+            color: #f1d18c;
+        }
+
+        .lesson-section p {
+            color: #bdc9d9;
+            line-height: 1.95;
+            font-size: 14px;
+            margin: 12px 0;
+        }
+
+        .lesson-section ul,
+        .lesson-section ol {
+            color: #bdc9d9;
+            line-height: 2;
+            padding-left: 22px;
+            font-size: 14px;
+        }
+
+        .lesson-section li {
+            margin-bottom: 6px;
+        }
+
+        .lesson-callout {
+            border-left: 3px solid var(--atlas-accent);
+            background: rgba(214,168,79,.08);
+            padding: 17px 19px;
+            border-radius: 0 10px 10px 0;
+            margin: 23px 0;
+        }
+
+        .lesson-callout strong {
+            color: #f1d18c;
+            display: block;
+            margin-bottom: 7px;
+        }
+
+        .lesson-callout p {
+            margin: 0;
+        }
+
+        .lesson-visual {
+            background: #0a1220;
+            border: 1px solid var(--atlas-border);
+            border-radius: 13px;
+            padding: 20px;
+            margin: 24px 0;
+            overflow-x: auto;
+        }
+
+        .lesson-visual-title {
+            font-size: 11px;
+            color: var(--atlas-accent);
+            letter-spacing: 1.2px;
+            margin-bottom: 17px;
+            font-weight: 800;
+        }
+
+        .visual-flow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .visual-node {
+            min-width: 110px;
+            padding: 17px 12px;
+            text-align: center;
+            border: 1px solid rgba(71,136,232,.4);
+            border-radius: 9px;
+            background: rgba(71,136,232,.1);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .visual-arrow {
+            color: var(--atlas-accent);
+            font-size: 22px;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 13px;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 13px 12px;
+            border-bottom: 1px solid var(--atlas-border);
+            text-align: left;
+            line-height: 1.6;
+        }
+
+        .comparison-table th {
+            color: var(--atlas-accent);
+            font-size: 11px;
+        }
+
+        .comparison-table td {
+            color: #bdc9d9;
+        }
+
+        .chart-panel {
+            background: #0a1220;
+            border: 1px solid var(--atlas-border);
+            border-radius: 13px;
+            padding: 17px;
+            margin: 25px 0;
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .chart-header strong {
+            font-size: 14px;
+        }
+
+        .chart-controls {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        .chart-controls button {
+            background: #19263a;
+            color: #bdc9d9;
+            border: 1px solid var(--atlas-border);
+            padding: 8px 12px;
+            border-radius: 7px;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .chart-controls button.active {
+            background: rgba(214,168,79,.16);
+            color: #f1d18c;
+            border-color: var(--atlas-accent);
+        }
+
+        .tradingview-frame {
+            width: 100%;
+            height: 480px;
+            border: 0;
+            border-radius: 8px;
+            display: block;
+            background: #0b1220;
+        }
+
+        .chart-note {
+            color: var(--atlas-muted);
+            font-size: 11px;
+            line-height: 1.7;
+            margin-top: 12px;
+        }
+
+        .lesson-navigation {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            border-top: 1px solid var(--atlas-border);
+            padding-top: 25px;
+            margin-top: 35px;
+        }
+
+        .lesson-navigation button {
+            background: #19263a;
+            border: 1px solid var(--atlas-border);
+            color: white;
+            border-radius: 8px;
+            padding: 12px 17px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .lesson-navigation button.primary {
+            background: var(--atlas-accent);
+            color: #111827;
+            border-color: var(--atlas-accent);
+            font-weight: 800;
+        }
+
+        .lesson-navigation button:disabled {
+            opacity: .35;
+            cursor: not-allowed;
+        }
+
+        .assessment-question {
+            border: 1px solid var(--atlas-border);
+            padding: 17px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .assessment-question label {
+            display: block;
+            margin: 11px 0;
+            color: #bdc9d9;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .assessment-question input {
+            margin-right: 8px;
+            accent-color: var(--atlas-accent);
+        }
+
+        .assessment-result {
+            background: rgba(32,184,137,.1);
+            border: 1px solid rgba(32,184,137,.3);
+            padding: 16px;
+            border-radius: 10px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .course-footer {
+            text-align: center;
+            padding: 35px 15px;
+            margin-top: 35px;
+            border-top: 1px solid var(--atlas-border);
+            color: var(--atlas-muted);
+            font-size: 11px;
+            line-height: 2;
+        }
+
+        .course-footer strong {
+            display: block;
+            color: var(--atlas-accent);
+            letter-spacing: 3px;
+            margin-bottom: 8px;
+        }
+
+        @media(max-width: 900px) {
+            .course-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .lesson-sidebar {
+                position: static;
+            }
+
+            .lesson-list {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media(max-width: 600px) {
+            .bitcoin-course {
+                padding: 20px 4%;
+            }
+
+            .course-hero {
+                padding: 27px 20px;
+            }
+
+            .course-overview {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .lesson-list {
+                grid-template-columns: 1fr;
+            }
+
+            .tradingview-frame {
+                height: 390px;
+            }
+
+            .comparison-table {
+                min-width: 520px;
+            }
+
+            .lesson-navigation button {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="dashboard.html" class="logo">LIQUIDITY ATLAS</a>
+
+    <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="market-explorer.html">Markets</a>
+        <a href="education.html" class="active">Education</a>
+    </nav>
+</header>
+
+
+<main class="bitcoin-course">
+
+    <!-- COURSE HERO -->
+    <section class="course-hero">
+
+        <span class="course-label">
+            ATLAS EDUCATION / CRYPTOCURRENCY
+        </span>
+
+        <h1>BITCOIN <span>BASICS.</span></h1>
+
+        <p>
+            A structured beginner course exploring Bitcoin's origin,
+            purpose, decentralised network, blockchain, monetary
+            properties and the cryptocurrency markets in which
+            Bitcoin is traded.
+        </p>
+
+        <div class="course-tags">
+            <span>DOCUMENT 01</span>
+            <span>BEGINNER LEVEL</span>
+            <span>BITCOIN (BTC)</span>
+            <span>BTC/USD & BTC/USDT</span>
+        </div>
+
+    </section>
+
+
+    <!-- COURSE INFORMATION -->
+    <section class="course-overview">
+
+        <div class="overview-card">
+            <span>COURSE LEVEL</span>
+            <strong>Beginner</strong>
+        </div>
+
+        <div class="overview-card">
+            <span>NUMBER OF LESSONS</span>
+            <strong>12</strong>
+        </div>
+
+        <div class="overview-card">
+            <span>COURSE CATEGORY</span>
+            <strong>Crypto</strong>
+        </div>
+
+        <div class="overview-card">
+            <span>COURSE STATUS</span>
+            <strong>Available</strong>
+        </div>
+
+    </section>
+
+
+    <!-- PROGRESS -->
+    <section class="course-progress">
+
+        <div class="progress-top">
+            <strong>YOUR LEARNING PROGRESS</strong>
+            <span id="progress-text">0 of 12 lessons completed</span>
+        </div>
+
+        <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+    </section>
+
+
+    <!-- MAIN COURSE LAYOUT -->
+    <section class="course-layout">
+
+
+        <!-- LESSON SIDEBAR -->
+        <aside class="lesson-sidebar">
+
+            <div class="sidebar-heading">
+                BITCOIN BASICS / CONTENTS
+            </div>
+
+            <div class="lesson-list" id="lesson-list">
+
+                <button class="lesson-button active" data-lesson="0">
+                    <span class="lesson-number">01</span>
+                    <span>What is Bitcoin?</span>
+                </button>
+
+                <button class="lesson-button" data-lesson="1">
+                    <span class="lesson-number">02</span>
+                    <span>Origin and History</span>
+                </button>
+
+                <button class="lesson-button" data-lesson="2">
+                    <span class="lesson-number">03</span>
+                    <span>Why Bitcoin Was Created</span>
+                </button>
+
+                <button class="lesson-button" data-lesson="3">
+                    <span class="lesson-number">04</span>
+                    <span>Decentralisation</span>
+                </button>
+
+                <button class="lesson-button" data-lesson="4">
+                    <span class="lesson-number">05</span>
+                    <span>Blockchain Technology</span>
+                </button>
+
+                <button class="lesson-button" data-lesson="5">
+                    <span class="lesson-number">06</span>
+                    <span>Bitcoin Transactions</span>
+                </button>
+
+                <button class="lesson-button" data-lesson="6">
+                    <span class="lesson-number">07</span>
+                    <span>Mining and Proof of Work</span>
+                </button>
+
+                <button class="lesson-button" data-lesson="7">
+                    <span class="lesson-number">08</span>
+                    <span>Supply and Digital Scarcity</span>
+                </button>
+
+                <button class="lesson-button" data-lesson="8">
+                    <span class="lesson-number">09</span>
+                    <span>Understanding Crypto Pairs</span>
+                </button>
+
+                <button class="lesson-button" data-lesson="9">
+                    <span class="lesson-number">10</span>
+                    <span>BTC/USD vs BTC/USDT</span>
+                </button>
+
+                <button class="lesson-button" data-lesson="10">
+                    <span class="lesson-number">11</span>
+                    <span>Features, Benefits and Risks</span>
+                </button>
+
+                <button class="lesson-button" data-lesson="11">
+                    <span class="lesson-number">12</span>
+                    <span>Course Review and Assessment</span>
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- LESSON CONTENT -->
+        <article class="course-content">
+
+
+            <!-- LESSON 01 -->
+            <section class="lesson-section active">
+
+                <div class="lesson-meta">
+                    <span>LESSON 01</span>
+                    <span class="level">BEGINNER</span>
+                </div>
+
+                <h2>What is Bitcoin?</h2>
+
+                <p>
+                    Bitcoin is a decentralised digital asset and
+                    monetary network that allows participants to
+                    transfer value electronically without requiring
+                    a central bank or payment company to authorise
+                    every transaction.
+                </p>
+
+                <p>
+                    It was designed to operate through a peer-to-peer
+                    network of computers. These computers communicate
+                    with one another, verify transactions and maintain
+                    a shared public record known as the blockchain.
+                </p>
+
+                <h3>Understanding the two meanings of Bitcoin</h3>
+
+                <p>
+                    The word Bitcoin is commonly used in two related
+                    ways. First, it refers to the digital asset,
+                    represented by the symbol BTC. Second, it refers
+                    to the network and protocol that enables the asset
+                    to be transferred and verified.
+                </p>
+
+                <div class="lesson-visual">
+
+                    <div class="lesson-visual-title">
+                        THE BITCOIN ECOSYSTEM
+                    </div>
+
+                    <div class="visual-flow">
+                        <div class="visual-node">
+                            BITCOIN<br>
+                            <small>BTC asset</small>
+                        </div>
+
+                        <span class="visual-arrow">↔</span>
+
+                        <div class="visual-node">
+                            NETWORK<br>
+                            <small>Peer-to-peer system</small>
+                        </div>
+
+                        <span class="visual-arrow">↔</span>
+
+                        <div class="visual-node">
+                            BLOCKCHAIN<br>
+                            <small>Transaction record</small>
+                        </div>
+                    </div>
+
+                </div>
+
+                <h3>Is Bitcoin physical money?</h3>
+
+                <p>
+                    No. Bitcoin exists digitally. Unlike banknotes
+                    and coins, it has no physical form. Ownership and
+                    control are managed through cryptographic keys
+                    and the Bitcoin network's transaction rules.
+                </p>
+
+                <h3>Can Bitcoin function as money?</h3>
+
+                <p>
+                    Bitcoin can be used as a medium of exchange where
+                    it is accepted. Some people also hold it as a
+                    potential store of value. However, its price
+                    volatility makes it less suitable as a stable
+                    unit of account than many traditional currencies.
+                </p>
+
+                <div class="lesson-callout">
+                    <strong>KEY CONCEPT</strong>
+                    <p>
+                        Bitcoin is both a digital asset and a
+                        decentralised network. Understanding this
+                        distinction is essential before studying
+                        cryptocurrency trading.
+                    </p>
+                </div>
+
+                <h3>What you should understand</h3>
+
+                <ul>
+                    <li>Bitcoin is represented by the ticker BTC.</li>
+                    <li>It operates through a peer-to-peer network.</li>
+                    <li>Transactions are recorded on a blockchain.</li>
+                    <li>It does not depend on one central bank to issue it.</li>
+                    <li>Its market price can fluctuate significantly.</li>
+                </ul>
+
+            </section>
+
+
+            <!-- LESSON 02 -->
+            <section class="lesson-section">
+
+                <div class="lesson-meta">
+                    <span>LESSON 02</span>
+                    <span class="level">BEGINNER</span>
+                </div>
+
+                <h2>The Origin and History of Bitcoin</h2>
+
+                <p>
+                    Bitcoin emerged during a period of financial
+                    uncertainty and growing interest in alternatives
+                    to traditional financial systems.
+                </p>
+
+                <p>
+                    In October 2008, an individual or group using the
+                    pseudonym Satoshi Nakamoto published a technical
+                    document titled
+                    <em>Bitcoin: A Peer-to-Peer Electronic Cash System.</em>
+                </p>
+
+                <p>
+                    The document proposed a way for people to transfer
+                    digital value directly between themselves using
+                    cryptography and a distributed transaction record.
+                </p>
+
+                <h3>Important historical milestones</h3>
+
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>YEAR</th>
+                            <th>EVENT</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2008</td>
+                            <td>Bitcoin whitepaper published.</td>
+                        </tr>
+                        <tr>
+                            <td>2009</td>
+                            <td>Bitcoin network launched and genesis block created.</td>
+                        </tr>
+                        <tr>
+                            <td>2010</td>
+                            <td>Bitcoin gained early commercial use.</td>
+                        </tr>
+                        <tr>
+                            <td>2012</td>
+                            <td>First Bitcoin halving.</td>
+                        </tr>
+                        <tr>
+                            <td>2016</td>
+                            <td>Second Bitcoin halving.</td>
+                        </tr>
+                        <tr>
+                            <td>2020</td>
+                            <td>Third Bitcoin halving.</td>
+                        </tr>
+                        <tr>
+                            <td>2024</td>
+                            <td>Fourth Bitcoin halving.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Who is Satoshi Nakamoto?</h3>
+
+                <p>
+                    Satoshi Nakamoto is the name used by Bitcoin's
+                    pseudonymous creator. The person's real identity
+                    has not been reliably established. Satoshi
+                    published the original proposal and participated
+                    in early development before withdrawing from
+                    public involvement.
+                </p>
+
+                <div class="lesson-callout">
+                    <strong>WHY HISTORY MATTERS</strong>
+                    <p>
+                        Bitcoin's history helps explain why its design
+                        emphasises decentralisation, cryptographic
+                        verification and predictable monetary issuance.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- LESSON 03 -->
+            <section class="lesson-section">
+
+                <div class="lesson-meta">
+                    <span>LESSON 03</span>
+                    <span class="level">BEGINNER</span>
+                </div>
+
+                <h2>Why Was Bitcoin Created?</h2>
+
+                <p>
+                    One of the main problems addressed by Bitcoin is
+                    the double-spending problem in digital payments.
+                </p>
+
+                <h3>Understanding double spending</h3>
+
+                <p>
+                    A digital file can normally be copied. If a digital
+                    currency has no reliable verification mechanism,
+                    someone could attempt to spend the same digital
+                    value more than once.
+                </p>
+
+                <p>
+                    Traditional electronic payment systems generally
+                    prevent this through centralised databases and
+                    trusted intermediaries. Bitcoin introduced a
+                    different approach using a shared transaction
+                    history, cryptography and Proof of Work.
+                </p>
+
+                <h3>Bitcoin's objectives</h3>
+
+                <ul>
+                    <li>Enable peer-to-peer electronic payments.</li>
+                    <li>Reduce dependence on central payment intermediaries.</li>
+                    <li>Allow independent transaction verification.</li>
+                    <li>Provide a publicly verifiable transaction history.</li>
+                    <li>Establish predictable monetary issuance.</li>
+                </ul>
+
+                <div class="lesson-callout">
+                    <strong>IMPORTANT</strong>
+                    <p>
+                        Bitcoin does not eliminate every financial
+                        intermediary. Cryptocurrency exchanges,
+                        custodians and payment providers still exist.
+                        The Bitcoin protocol itself, however, does
+                        not require a central bank to authorise its
+                        transactions.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- LESSON 04 -->
+            <section class="lesson-section">
+
+                <div class="lesson-meta">
+                    <span>LESSON 04</span>
+                    <span class="level">BEGINNER</span>
+                </div>
+
+                <h2>Understanding Decentralisation</h2>
+
+                <p>
+                    Decentralisation means that responsibility and
+                    verification are distributed among independent
+                    participants rather than controlled by a single
+                    central authority.
+                </p>
+
+                <h3>Centralised systems</h3>
+
+                <p>
+                    Consider a traditional bank. It maintains its
+                    own account database and controls access to its
+                    banking services. Customers depend on the bank
+                    to process and record their transactions.
+                </p>
+
+                <h3>Decentralised systems</h3>
+
+                <p>
+                    Bitcoin operates through independently operated
+                    computers called nodes. These nodes communicate
+                    and verify transactions and blocks according
+                    to the protocol's rules.
+                </p>
+
+                <div class="lesson-visual">
+
+                    <div class="lesson-visual-title">
+                        CENTRALISATION VS DECENTRALISATION
+                    </div>
+
+                    <div class="visual-flow">
+                        <div class="visual-node">
+                            CENTRAL AUTHORITY
+                            <br><small>One central controller</small>
+                        </div>
+
+                        <span class="visual-arrow">→</span>
+
+                        <div class="visual-node">
+                            USERS
+                            <br><small>Depend on authority</small>
+                        </div>
+                    </div>
+
+                    <hr style="border-color:rgba(255,255,255,.08);margin:22px 0">
+
+                    <div class="visual-flow">
+                        <div class="visual-node">NODE A</div>
+                        <div class="visual-node">NODE B</div>
+                        <div class="visual-node">NODE C</div>
+                        <div class="visual-node">NODE D</div>
+                    </div>
+
+                    <p style="text-align:center;font-size:12px">
+                        Independent participants verify the network's rules.
+                    </p>
+
+                </div>
+
+                <h3>What is a Bitcoin node?</h3>
+
+                <p>
+                    A node is a computer running Bitcoin software.
+                    A full node independently verifies transactions
+                    and blocks against Bitcoin's consensus rules.
+                </p>
+
+                <p>
+                    Nodes and miners have different responsibilities.
+                    Miners compete to produce blocks. Nodes verify
+                    whether those blocks are valid.
+                </p>
+
+                <div class="lesson-callout">
+                    <strong>KEY CONCEPT</strong>
+                    <p>
+                        Decentralisation does not mean there are no
+                        rules or no coordination. It means participants
+                        follow shared protocol rules without needing
+                        one central organisation to control the system.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- LESSON 05 -->
+            <section class="lesson-section">
+
+                <div class="lesson-meta">
+                    <span>LESSON 05</span>
+                    <span class="level">BEGINNER</span>
+                </div>
+
+                <h2>Understanding Blockchain Technology</h2>
+
+                <p>
+                    A blockchain is a distributed digital ledger
+                    that organises transactions into groups called
+                    blocks. In Bitcoin, each block contains a set
+                    of transactions and information linking it
+                    to the previous block.
+                </p>
+
+                <h3>What information does a block contain?</h3>
+
+                <ul>
+                    <li>Transaction data.</li>
+                    <li>A reference to the previous block's hash.</li>
+                    <li>A timestamp.</li>
+                    <li>Other block-header information.</li>
+                    <li>Proof-of-Work information.</li>
+                </ul>
+
+                <div class="lesson-visual">
+
+                    <div class="lesson-visual-title">
+                        HOW BLOCKS CONNECT
+                    </div>
+
+                    <div class="visual-flow">
+
+                        <div class="visual-node">
+                            BLOCK 001
+                            <br><small>Previous: None</small>
+                            <br><small>Hash: A</small>
+                        </div>
+
+                        <span class="visual-arrow">→</span>
+
+                        <div class="visual-node">
+                            BLOCK 002
+                            <br><small>Previous: A</small>
+                            <br><small>Hash: B</small>
+                        </div>
+
+                        <span class="visual-arrow">→</span>
+
+                        <div class="visual-node">
+                            BLOCK 003
+                            <br><small>Previous: B</small>
+                            <br><small>Hash: C</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <h3>What is a cryptographic hash?</h3>
+
+                <p>
+                    A cryptographic hash is a fixed-length output
+                    generated from input data. Bitcoin uses the
+                    SHA-256 hashing algorithm in its Proof-of-Work
+                    system.
+                </p>
+
+                <p>
+                    If the underlying data changes, the resulting
+                    hash changes. This makes unauthorised alterations
+                    to the blockchain detectable.
+                </p>
+
+                <h3>Why is blockchain important?</h3>
+
+                <p>
+                    Because each block references its predecessor,
+                    changing an old block would require recalculating
+                    the subsequent Proof of Work and overcoming the
+                    work represented by the accepted chain.
+                </p>
+
+                <div class="lesson-callout">
+                    <strong>REMEMBER</strong>
+                    <p>
+                        Blockchain is not simply a database. It is
+                        a distributed ledger combined with cryptographic
+                        linking and a consensus mechanism.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- LESSON 06 -->
+            <section class="lesson-section">
+
+                <div class="lesson-meta">
+                    <span>LESSON 06</span>
+                    <span class="level">BEGINNER</span>
+                </div>
+
+                <h2>How Bitcoin Transactions Work</h2>
+
+                <p>
+                    Bitcoin transactions transfer control over
+                    bitcoin between users. The network verifies
+                    that the transaction follows its rules before
+                    it is included in the blockchain.
+                </p>
+
+                <h3>The transaction process</h3>
+
+                <div class="lesson-visual">
+
+                    <div class="lesson-visual-title">
+                        A SIMPLIFIED BITCOIN TRANSACTION
+                    </div>
+
+                    <div class="visual-flow">
+                        <div class="visual-node">
+                            SENDER
+                            <br><small>Creates transaction</small>
+                        </div>
+
+                        <span class="visual-arrow">→</span>
+
+                        <div class="visual-node">
+                            NETWORK
+                            <br><small>Verifies transaction</small>
+                        </div>
+
+                        <span class="visual-arrow">→</span>
+
+                        <div class="visual-node">
+                            MINERS
+                            <br><small>Build blocks</small>
+                        </div>
+
+                        <span class="visual-arrow">→</span>
+
+                        <div class="visual-node">
+                            RECEIVER
+                            <br><small>Receives BTC</small>
+                        </div>
+                    </div>
+
+                </div>
+
+                <ol>
+                    <li>A sender creates a transaction using a wallet.</li>
+                    <li>The transaction is authorised with the relevant private key.</li>
+                    <li>The transaction is broadcast to the Bitcoin network.</li>
+                    <li>Nodes check whether it follows the protocol rules.</li>
+                    <li>Miners may include it in a candidate block.</li>
+                    <li>The block is accepted by the network if valid.</li>
+                    <li>Additional blocks provide further confirmations.</li>
+                </ol>
+
+                <h3>Public and private keys</h3>
+
+                <p>
+                    A private key is secret cryptographic information
+                    used to authorise spending. A public key is
+                    mathematically related to it and is used in
+                    verifying digital signatures.
+                </p>
+
+                <p>
+                    Bitcoin addresses are derived from public-key
+                    information or scripts. An address can be shared
+                    to receive bitcoin. A private key or recovery
+                    phrase must never be shared.
+                </p>
+
+                <div class="lesson-callout">
+                    <strong>SECURITY WARNING</strong>
+                    <p>
+                        Anyone who gains control of the necessary
+                        private keys or recovery phrase may be able
+                        to spend the associated bitcoin. Protect
+                        these credentials carefully.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- LESSON 07 -->
+            <section class="lesson-section">
+
+                <div class="lesson-meta">
+                    <span>LESSON 07</span>
+                    <span class="level">BEGINNER</span>
+                </div>
+
+                <h2>Bitcoin Mining and Proof of Work</h2>
+
+                <p>
+                    Bitcoin mining is the process through which
+                    specialised computers compete to produce
+                    new blocks. It also helps secure the network
+                    and establishes the order of transactions.
+                </p>
+
+                <h3>What is Proof of Work?</h3>
+
+                <p>
+                    Proof of Work requires miners to perform
+                    computational work to find a block header
+                    hash that satisfies the network's difficulty
+                    target.
+                </p>
+
+                <p>
+                    Miners repeatedly try different values until
+                    they find a valid result. Other nodes can
+                    efficiently verify the resulting proof.
+                </p>
+
+                <h3>Why do miners participate?</h3>
+
+                <ul>
+                    <li>They may receive newly issued bitcoin as a block subsidy.</li>
+                    <li>They may collect transaction fees from included transactions.</li>
+                    <li>They contribute computational work to block production.</li>
+                </ul>
+
+                <h3>What happens when a block is mined?</h3>
+
+                <p>
+                    A miner broadcasts its candidate block.
+                    Other nodes independently check the transactions,
+                    block structure and Proof of Work. A block that
+                    violates the consensus rules is rejected by
+                    validating nodes.
+                </p>
+
+                <div class="lesson-callout">
+                    <strong>IMPORTANT DISTINCTION</strong>
+                    <p>
+                        Mining does not mean miners can freely create
+                        bitcoin or change the 21-million supply limit.
+                        Validating nodes enforce the protocol's rules.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- LESSON 08 -->
+            <section class="lesson-section">
+
+                <div class="lesson-meta">
+                    <span>LESSON 08</span>
+                    <span class="level">BEGINNER</span>
+                </div>
+
+                <h2>Bitcoin Supply and Digital Scarcity</h2>
+
+                <p>
+                    Bitcoin's monetary design includes a maximum
+                    supply of 21 million BTC. Its issuance follows
+                    a predictable schedule defined by the protocol.
+                </p>
+
+                <h3>How is new Bitcoin issued?</h3>
+
+                <p>
+                    New bitcoin enters circulation through the
+                    block subsidy paid to miners when they produce
+                    valid blocks. This subsidy reduces over time
+                    through an event called a halving.
+                </p>
+
+                <h3>What is a Bitcoin halving?</h3>
+
+                <p>
+                    A halving occurs every 210,000 blocks. It
+                    reduces the block subsidy by 50%. The fourth
+                    halving occurred in April 2024, reducing the
+                    subsidy from 6.25 BTC to 3.125 BTC per block.
+                </p>
+
+                <h3>What is a satoshi?</h3>
+
+                <p>
+                    One bitcoin can be divided into 100 million
+                    smaller units called satoshis.
+                </p>
+
+                <div class="lesson-visual">
+                    <div class="lesson-visual-title">
+                        BITCOIN DIVISIBILITY
+                    </div>
+
+                    <div class="visual-node" style="max-width:300px;margin:auto">
+                        1 BTC
+                        <br><small>100,000,000 satoshis</small>
+                    </div>
+                </div>
+
+                <h3>Does scarcity guarantee an increase in price?</h3>
+
+                <p>
+                    No. Limited supply alone does not guarantee
+                    price appreciation. Market price also depends
+                    on demand, liquidity, investor expectations,
+                    regulation and broader economic conditions.
+                </p>
+
+                <div class="lesson-callout">
+                    <strong>KEY CONCEPT</strong>
+                    <p>
+                        Scarcity describes a supply characteristic.
+                        It does not guarantee investment returns or
+                        protect Bitcoin from market losses.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- LESSON 09 -->
+            <section class="lesson-section">
+
+                <div class="lesson-meta">
+                    <span>LESSON 09</span>
+                    <span class="level">BEGINNER</span>
+                </div>
+
+                <h2>Understanding Cryptocurrency Trading Pairs</h2>
+
+                <p>
+                    A trading pair is a market in which one asset
+                    is priced against another. It tells a trader
+                    what amount of the quote asset is required
+                    to buy one unit of the base asset.
+                </p>
+
+                <h3>Base asset and quote asset</h3>
+
+                <p>
+                    In BTC/USDT, Bitcoin is the base asset and
+                    Tether is the quote asset. The same structure
+                    applies to BTC/USD.
+                </p>
+
+                <div class="lesson-visual">
+                    <div class="lesson-visual-title">
+                        HOW TO READ A TRADING PAIR
+                    </div>
+
+                    <div class="visual-flow">
+                        <div class="visual-node">
+                            BTC
+                            <br><small>Base asset</small>
+                        </div>
+
+                        <span class="visual-arrow">/</span>
+
+                        <div class="visual-node">
+                            USDT
+                            <br><small>Quote asset</small>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>Example</h3>
+
+                <p>
+                    Suppose BTC/USDT is trading at 90,000.
+                    This means one bitcoin is priced at 90,000
+                    USDT on that particular market.
+                </p>
+
+                <p>
+                    If a trader buys 0.1 BTC at that price,
+                    the approximate purchase value before fees
+                    and execution differences is 9,000 USDT.
+                </p>
+
+                <h3>Why do trading pairs matter?</h3>
+
+                <ul>
+                    <li>They identify the asset being bought and sold.</li>
+                    <li>They determine the currency used to express price.</li>
+                    <li>They help traders compare markets.</li>
+                    <li>They influence which market's liquidity is relevant.</li>
+                </ul>
+
+            </section>
+
+
+            <!-- LESSON 10 -->
+            <section class="lesson-section">
+
+                <div class="lesson-meta">
+                    <span>LESSON 10</span>
+                    <span class="level">BEGINNER</span>
+                </div>
+
+                <h2>BTC/USD versus BTC/USDT</h2>
+
+                <p>
+                    Both pairs express the price of Bitcoin against
+                    another asset. The difference is the quote asset:
+                    USD is a national currency, while USDT is a
+                    privately issued stablecoin designed to maintain
+                    a value close to one US dollar.
+                </p>
+
+                <h3>Understanding BTC/USD</h3>
+
+                <p>
+                    BTC/USD expresses the price of one bitcoin in
+                    US dollars. Depending on the provider, the
+                    market may represent spot trading, a derivative
+                    or another financial product.
+                </p>
+
+                <h3>Understanding BTC/USDT</h3>
+
+                <p>
+                    BTC/USDT expresses the price of one bitcoin in
+                    Tether. It is widely used on cryptocurrency
+                    exchanges. USDT is designed to track the US
+                    dollar, but its market price can deviate from
+                    one dollar.
+                </p>
+
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>FEATURE</th>
+                            <th>BTC/USD</th>
+                            <th>BTC/USDT</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Base asset</td>
+                            <td>Bitcoin</td>
+                            <td>Bitcoin</td>
+                        </tr>
+                        <tr>
+                            <td>Quote asset</td>
+                            <td>US Dollar</td>
+                            <td>Tether</td>
+                        </tr>
+                        <tr>
+                            <td>Asset type</td>
+                            <td>Fiat currency</td>
+                            <td>Stablecoin</td>
+                        </tr>
+                        <tr>
+                            <td>Price expression</td>
+                            <td>USD per BTC</td>
+                            <td>USDT per BTC</td>
+                        </tr>
+                        <tr>
+                            <td>Market structure</td>
+                            <td>Depends on provider</td>
+                            <td>Depends on exchange</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Practical price comparison</h3>
+
+                <p>
+                    Consider an illustrative situation:
+                </p>
+
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>PAIR</th>
+                            <th>ILLUSTRATIVE PRICE</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>BTC/USD</td>
+                            <td>$90,000</td>
+                        </tr>
+                        <tr>
+                            <td>BTC/USDT</td>
+                            <td>90,050 USDT</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p>
+                    The difference could reflect a USDT premium
+                    or discount, differences between exchanges,
+                    fees, liquidity and the timing of price updates.
+                    These are illustrative numbers, not live quotes.
+                </p>
+
+                <div class="lesson-callout">
+                    <strong>IMPORTANT</strong>
+                    <p>
+                        USDT is designed to track the US dollar,
+                        but one USDT is not guaranteed to equal
+                        exactly one USD in every market at all times.
+                    </p>
+                </div>
+
+                <h3>Explore the live Bitcoin market</h3>
+
+                <p>
+                    Switch between the two trading pairs below.
+                    The chart displays market data from TradingView.
+                </p>
+
+                <div class="chart-panel">
+
+                    <div class="chart-header">
+
+                        <strong id="chart-title">BTC/USD MARKET CHART</strong>
+
+                        <div class="chart-controls">
+
+                            <button class="active"
+                                data-symbol="BITSTAMP:BTCUSD"
+                                data-title="BTC/USD MARKET CHART">
+                                BTC/USD
+                            </button>
+
+                            <button
+                                data-symbol="BINANCE:BTCUSDT"
+                                data-title="BTC/USDT MARKET CHART">
+                                BTC/USDT
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <iframe
+                        id="tradingview-chart"
+                        class="tradingview-frame"
+                        src="https://s.tradingview.com/widgetembed/?symbol=BITSTAMP%3ABTCUSD&interval=D&hidesidetoolbar=0&symboledit=1&saveimage=1&toolbarbg=0b1220&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&studies=%5B%5D"
+                        title="Bitcoin live market chart"
+                        loading="lazy"
+                        allowtransparency="true"
+                        allowfullscreen>
+                    </iframe>
+
+                    <p class="chart-note">
+                        Chart provided by TradingView. Prices,
+                        available history and trading sessions
+                        depend on the selected market and data provider.
+                        This chart is for education, not a trading signal.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- LESSON 11 -->
+            <section class="lesson-section">
+
+                <div class="lesson-meta">
+                    <span>LESSON 11</span>
+                    <span class="level">BEGINNER</span>
+                </div>
+
+                <h2>Bitcoin Features, Benefits and Risks</h2>
+
+                <h3>Important characteristics</h3>
+
+                <ul>
+                    <li><strong>Decentralisation:</strong> Network verification is distributed among independent participants.</li>
+                    <li><strong>Limited supply:</strong> Protocol rules enforce a maximum supply of 21 million BTC.</li>
+                    <li><strong>Divisibility:</strong> One BTC is divisible into 100 million satoshis.</li>
+                    <li><strong>Transparency:</strong> Bitcoin transactions are recorded on a public blockchain.</li>
+                    <li><strong>Portability:</strong> Bitcoin can be transferred digitally across borders, subject to network and legal constraints.</li>
+                    <li><strong>Cryptographic security:</strong> Digital signatures and hashing support transaction authorisation and blockchain security.</li>
+                </ul>
+
+                <h3>Potential benefits</h3>
+
+                <ul>
+                    <li>Users can independently verify network activity.</li>
+                    <li>It can enable transfers without a conventional banking intermediary.</li>
+                    <li>Its issuance schedule is publicly defined.</li>
+                    <li>Its network is accessible to participants with compatible technology and connectivity.</li>
+                </ul>
+
+                <h3>Important risks and limitations</h3>
+
+                <ul>
+                    <li><strong>Volatility:</strong> Bitcoin's market value can rise or fall sharply.</li>
+                    <li><strong>Custody risk:</strong> Losing private keys or recovery credentials can result in permanent loss of access.</li>
+                    <li><strong>Regulatory uncertainty:</strong> Laws and restrictions differ across jurisdictions.</li>
+                    <li><strong>Scams:</strong> Fraudulent exchanges, investment schemes and impersonation attacks exist.</li>
+                    <li><strong>Transaction irreversibility:</strong> Confirmed transactions generally cannot simply be reversed.</li>
+                    <li><strong>Network costs:</strong> Transaction fees and confirmation times can vary with network conditions.</li>
+                </ul>
+
+                <div class="lesson-callout">
+                    <strong>LEARNING PRINCIPLE</strong>
+                    <p>
+                        Understanding Bitcoin's technology does
+                        not eliminate its financial risks. Technical
+                        knowledge and responsible risk management
+                        must be learned together.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- LESSON 12 -->
+            <section class="lesson-section">
+
+                <div class="lesson-meta">
+                    <span>LESSON 12</span>
+                    <span class="level">COURSE ASSESSMENT</span>
+                </div>
+
+                <h2>Course Review and Assessment</h2>
+
+                <p>
+                    You have reached the final section of Bitcoin
+                    Basics. Use this assessment to check your
+                    understanding of the concepts covered in
+                    the course.
+                </p>
+
+                <div class="assessment-question">
+                    <strong>1. What is Bitcoin?</strong>
+
+                    <label>
+                        <input type="radio" name="q1" value="a">
+                        A central bank digital currency.
+                    </label>
+
+                    <label>
+                        <input type="radio" name="q1" value="b">
+                        A decentralised digital asset and network.
+                    </label>
+
+                    <label>
+                        <input type="radio" name="q1" value="c">
+                        A traditional bank account.
+                    </label>
+                </div>
+
+                <div class="assessment-question">
+                    <strong>2. Who published the Bitcoin whitepaper?</strong>
+
+                    <label>
+                        <input type="radio" name="q2" value="a">
+                        Satoshi Nakamoto.
+                    </label>
+
+                    <label>
+                        <input type="radio" name="q2" value="b">
+                        The Federal Reserve.
+                    </label>
+
+                    <label>
+                        <input type="radio" name="q2" value="c">
+                        The European Central Bank.
+                    </label>
+                </div>
+
+                <div class="assessment-question">
+                    <strong>3. What is the maximum Bitcoin supply?</strong>
+
+                    <label>
+                        <input type="radio" name="q3" value="a">
+                        100 million BTC.
+                    </label>
+
+                    <label>
+                        <input type="radio" name="q3" value="b">
+                        Unlimited.
+                    </label>
+
+                    <label>
+                        <input type="radio" name="q3" value="c">
+                        21 million BTC.
+                    </label>
+                </div>
+
+                <div class="assessment-question">
+                    <strong>4. What does a Bitcoin full node do?</strong>
+
+                    <label>
+                        <input type="radio" name="q4" value="a">
+                        Independently verifies blocks and transactions.
+                    </label>
+
+                    <label>
+                        <input type="radio" name="q4" value="b">
+                        Sets the market price of Bitcoin.
+                    </label>
+
+                    <label>
+                        <input type="radio" name="q4" value="c">
+                        Guarantees investment returns.
+                    </label>
+                </div>
+
+                <div class="assessment-question">
+                    <strong>5. What is the quote asset in BTC/USDT?</strong>
+
+                    <label>
+                        <input type="radio" name="q5" value="a">
+                        Bitcoin.
+                    </label>
+
+                    <label>
+                        <input type="radio" name="q5" value="b">
+                        Tether.
+                    </label>
+
+                    <label>
+                        <input type="radio" name="q5" value="c">
+                        Ethereum.
+                    </label>
+                </div>
+
+                <div class="assessment-question">
+                    <strong>6. What is Bitcoin mining primarily responsible for?</strong>
+
+                    <label>
+                        <input type="radio" name="q6" value="a">
+                        Setting the USD exchange rate.
+                    </label>
+
+                    <label>
+                        <input type="radio" name="q6" value="b">
+                        Producing blocks through Proof of Work.
+                    </label>
+
+                    <label>
+                        <input type="radio" name="q6" value="c">
+                        Controlling every Bitcoin wallet.
+                    </label>
+                </div>
+
+                <div class="assessment-question">
+                    <strong>7. Does Bitcoin's limited supply guarantee its price will increase?</strong>
+
+                    <label>
+                        <input type="radio" name="q7" value="a">
+                        Yes, always.
+                    </label>
+
+                    <label>
+                        <input type="radio" name="q7" value="b">
+                        Only during weekends.
+                    </label>
+
+                    <label>
+                        <input type="radio" name="q7" value="c">
+                        No. Demand and other market conditions also matter.
+                    </label>
+                </div>
+
+                <button id="submit-assessment"
+                    class="lesson-navigation-button"
+                    style="background:#d6a84f;color:#111827;border:0;padding:13px 19px;border-radius:8px;font-weight:800;cursor:pointer">
+                    Submit Assessment
+                </button>
+
+                <div id="assessment-result" class="assessment-result"></div>
+
+            </section>
+
+
+            <!-- LESSON NAVIGATION -->
+            <div class="lesson-navigation">
+
+                <button id="previous-lesson" disabled>
+                    ← Previous Lesson
+                </button>
+
+                <button id="complete-lesson" class="primary">
+                    Mark as Complete
+                </button>
+
+                <button id="next-lesson" class="primary">
+                    Next Lesson →
+                </button>
+
+            </div>
+
+        </article>
+
+    </section>
+
+
+    <footer class="course-footer">
+
+        <strong>ATLAS EDUCATION</strong>
+
+        LIQUIDITY ATLAS — BITCOIN BASICS / DOCUMENT 01
+
+        <br>
+
+        Building financial-market knowledge through structured education.
+
+        <br>
+
+        Educational content only. Not financial advice.
+
+        <br>
+
+        © 2026 Liquidity Atlas. All rights reserved.
+
+    </footer>
+
+</main>
+
+
+<script>
+    // COURSE NAVIGATION
+
+    const lessonSections = document.querySelectorAll(".lesson-section");
+    const lessonButtons = document.querySelectorAll(".lesson-button");
+
+    const previousButton = document.getElementById("previous-lesson");
+    const nextButton = document.getElementById("next-lesson");
+    const completeButton = document.getElementById("complete-lesson");
+
+    const progressFill = document.getElementById("progress-fill");
+    const progressText = document.getElementById("progress-text");
+
+    const totalLessons = lessonSections.length;
+
+    let currentLesson = 0;
+
+    const storageKey = "atlas-bitcoin-basics-progress";
+
+    let completedLessons = [];
+
+    try {
+        const savedProgress = JSON.parse(localStorage.getItem(storageKey) || "[]");
+
+        if (Array.isArray(savedProgress)) {
+            completedLessons = savedProgress.filter(
+                index => Number.isInteger(index) &&
+                index >= 0 &&
+                index < totalLessons
+            );
+        }
+    } catch (error) {
+        completedLessons = [];
+    }
+
+
+    function saveProgress() {
+        try {
+            localStorage.setItem(
+                storageKey,
+                JSON.stringify(completedLessons)
+            );
+        } catch (error) {
+            console.warn("Course progress could not be saved.");
+        }
+    }
+
+
+    function updateProgress() {
+
+        const completedCount = completedLessons.length;
+
+        const percentage = (completedCount / totalLessons) * 100;
+
+        progressFill.style.width = percentage + "%";
+
+        progressText.textContent =
+            completedCount + " of " + totalLessons + " lessons completed";
+
+        lessonButtons.forEach((button, index) => {
+
+            button.classList.toggle(
+                "completed",
+                completedLessons.includes(index)
+            );
+
+            const number = button.querySelector(".lesson-number");
+
+            number.textContent = completedLessons.includes(index)
+                ? "✓"
+                : String(index + 1).padStart(2, "0");
+
+        });
+
+        completeButton.textContent =
+            completedLessons.includes(currentLesson)
+                ? "✓ Lesson Completed"
+                : "Mark as Complete";
+
+    }
+
+
+    function showLesson(index) {
+
+        if (index < 0 || index >= totalLessons) return;
+
+        currentLesson = index;
+
+        lessonSections.forEach((section, i) => {
+            section.classList.toggle("active", i === index);
+        });
+
+        lessonButtons.forEach((button, i) => {
+            button.classList.toggle("active", i === index);
+        });
+
+        previousButton.disabled = index === 0;
+
+        nextButton.disabled = index === totalLessons - 1;
+
+        updateProgress();
+
+        window.scrollTo({
+            top: document.querySelector(".course-layout").offsetTop - 20,
+            behavior: "smooth"
+        });
+
+    }
+
+
+    lessonButtons.forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            showLesson(Number(button.dataset.lesson));
+
+        });
+
+    });
+
+
+    previousButton.addEventListener("click", () => {
+
+        showLesson(currentLesson - 1);
+
+    });
+
+
+    nextButton.addEventListener("click", () => {
+
+        showLesson(currentLesson + 1);
+
+    });
+
+
+    completeButton.addEventListener("click", () => {
+
+        if (!completedLessons.includes(currentLesson)) {
+
+            completedLessons.push(currentLesson);
+
+            saveProgress();
+
+        }
+
+        updateProgress();
+
+    });
+
+
+    // TRADINGVIEW PAIR SWITCHER
+
+    const chartFrame = document.getElementById("tradingview-chart");
+    const chartTitle = document.getElementById("chart-title");
+    const chartButtons = document.querySelectorAll(".chart-controls button");
+
+    chartButtons.forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            const symbol = button.dataset.symbol;
+            const title = button.dataset.title;
+
+            chartFrame.src =
+                "https://s.tradingview.com/widgetembed/?symbol=" +
+                encodeURIComponent(symbol) +
+                "&interval=D&hidesidetoolbar=0&symboledit=1&saveimage=1&toolbarbg=0b1220&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1";
+
+            chartTitle.textContent = title;
+
+            chartButtons.forEach(item => {
+                item.classList.toggle("active", item === button);
+            });
+
+        });
+
+    });
+
+
+    // FINAL ASSESSMENT
+
+    const answers = {
+        q1: "b",
+        q2: "a",
+        q3: "c",
+        q4: "a",
+        q5: "b",
+        q6: "b",
+        q7: "c"
+    };
+
+
+    document.getElementById("submit-assessment").addEventListener("click", () => {
+
+        let score = 0;
+        let unanswered = [];
+
+        Object.keys(answers).forEach(question => {
+
+            const selected = document.querySelector(
+                'input[name="' + question + '"]:checked'
+            );
+
+            if (!selected) {
+                unanswered.push(question);
+                return;
+            }
+
+            if (selected.value === answers[question]) {
+                score++;
+            }
+
+        });
+
+
+        const result = document.getElementById("assessment-result");
+
+        if (unanswered.length > 0) {
+
+            result.style.display = "block";
+
+            result.textContent =
+                "Please answer all 7 questions before submitting.";
+
+            return;
+
+        }
+
+
+        const percentage = Math.round((score / 7) * 100);
+
+        result.style.display = "block";
+
+        result.innerHTML =
+            "<strong>Assessment Result: " + score + " / 7 (" +
+            percentage + "%)</strong><p>" +
+            (score >= 5
+                ? "Good work! You have demonstrated a good understanding of Bitcoin Basics."
+                : "Keep studying the lessons and try the assessment again.") +
+            "</p>";
+
+
+        if (score >= 5) {
+
+            if (!completedLessons.includes(11)) {
+
+                completedLessons.push(11);
+
+                saveProgress();
+
+                updateProgress();
+
+            }
+
+        }
+
+    });
+
+
+    // INITIALISE COURSE
+
+    updateProgress();
+
+    showLesson(0);
+
+</script>
+
+<script type="module" src="js/dashboard-guard.js"></script>
+
+</body>
+</html>

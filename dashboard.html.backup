@@ -1,0 +1,394 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Liquidity Atlas | Market Terminal</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/theme.css">
+
+    <!-- Lightweight Charts for candlestick visualization -->
+    <script src="https://unpkg.com/lightweight-charts@4.2.2/dist/lightweight-charts.standalone.production.js"></script>
+</head>
+
+<body class="terminal-body" style="visibility: hidden;">
+
+    <div class="terminal-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+
+            <a href="dashboard.html" class="brand">
+                <span class="brand-icon">L</span>
+                <span>LIQUIDITY <strong>ATLAS</strong></span>
+            </a>
+
+            <div class="sidebar-label">WORKSPACE</div>
+
+            <nav class="sidebar-nav" id="primary-navigation">
+
+                <a href="dashboard.html" class="nav-link active" data-section="dashboard">
+                    <span>⌂</span> Dashboard
+                </a>
+
+                <a href="market-explorer.html" class="nav-link" data-section="market-explorer">
+                    <span>⧉</span> Market Explorer
+                </a>
+
+                <a href="instrument.html" class="nav-link" data-section="instrument">
+                    <span>⚙</span> Instrument Learning
+                </a>
+
+                <a href="instrument.html?market=forex&amp;tab=liquidity"
+                    class="nav-link" data-section="liquidity">
+                    <span>▣</span> Liquidity Analysis
+                </a>
+
+                <a href="market-explorer.html" class="nav-link">
+                    <span>▤</span> Market Analytics
+                </a>
+
+                <a href="market-intelligence.html" class="nav-link">
+                    <span>▤</span> Market Intelligence
+                </a>
+
+                <a href="education.html" class="nav-link" data-section="education">
+                    <span>▤</span> Atlas Education
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <a href="dashboard.html#profile-button" class="nav-link">
+                    <span>◉</span> My Profile
+                </a>
+
+                <button id="logout-button" class="logout-button" type="button">
+                    ↪ Sign Out
+                </button>
+
+            </div>
+
+        </aside>
+
+        <!-- MAIN AREA -->
+        <div class="main-area">
+
+            <!-- TOPBAR -->
+            <header class="terminal-topbar">
+
+                <button
+                    id="menu-toggle"
+                    class="menu-toggle"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="sidebar"
+                    aria-label="Toggle navigation">
+                    ☰
+                </button>
+
+                <div class="breadcrumb">
+                    Workspace / <strong>Dashboard</strong>
+                </div>
+
+                <div class="topbar-right">
+
+                    <button
+                        class="theme-toggle"
+                        type="button"
+                        aria-pressed="false">
+                    </button>
+
+                    <span class="market-status">
+                        <span class="status-dot"></span>
+                        Market Overview
+                    </span>
+
+                    <div class="profile-button" id="profile-button">
+                        <span class="avatar">U</span>
+                        <span id="user-name">User</span>
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- DASHBOARD CONTENT -->
+            <main class="dashboard-content">
+
+                <!-- DASHBOARD HERO -->
+                <section class="dashboard-hero">
+
+                    <div class="hero-content">
+
+                        <p class="eyebrow">
+                            LIQUIDITY ATLAS · MARKET INTELLIGENCE
+                        </p>
+
+                        <h1>
+                            Markets Move to Find <span>Liquidity.</span>
+                        </h1>
+
+                        <p class="hero-description">
+                            Understand the forces behind every market movement.
+                            Explore liquidity, analyse price action and discover
+                            what drives financial markets.
+                        </p>
+
+                        <div class="hero-highlights">
+                            <span>Market Intelligence</span>
+                            <span>Liquidity Analysis</span>
+                            <span>Financial Education</span>
+                        </div>
+
+                    </div>
+
+                    <!-- Decorative candlestick illustration -->
+                    <div class="hero-decoration">
+
+                        <div class="hero-chart-label">
+                            MARKET STRUCTURE
+                        </div>
+
+                        <div class="hero-candles">
+
+                            <i class="candle red" style="--wick: 58px; --body: 25px;"></i>
+                            <i class="candle green" style="--wick: 76px; --body: 36px;"></i>
+                            <i class="candle green" style="--wick: 62px; --body: 29px;"></i>
+                            <i class="candle red" style="--wick: 88px; --body: 32px;"></i>
+                            <i class="candle green" style="--wick: 72px; --body: 40px;"></i>
+                            <i class="candle green" style="--wick: 95px; --body: 43px;"></i>
+                            <i class="candle red" style="--wick: 65px; --body: 24px;"></i>
+                            <i class="candle green" style="--wick: 82px; --body: 38px;"></i>
+                            <i class="candle green" style="--wick: 70px; --body: 31px;"></i>
+
+                        </div>
+
+                        <div class="hero-chart-caption">
+                            PRICE ACTION · LIQUIDITY · MARKET FLOW
+                        </div>
+
+                    </div>
+
+                    <div class="hero-date" id="current-date"></div>
+
+                </section>
+
+                <!-- MARKET SUMMARY -->
+                <section class="overview-grid">
+
+                    <article class="overview-card">
+                        <span class="card-label">CRYPTO MARKET</span>
+                        <h2 id="crypto-market-value">Loading...</h2>
+                        <p class="card-note">Market information</p>
+                    </article>
+
+                    <article class="overview-card">
+                        <span class="card-label">FOREX MARKET</span>
+                        <h2>Global FX</h2>
+                        <p class="card-note">Currency markets</p>
+                    </article>
+
+                    <article class="overview-card">
+                        <span class="card-label">STOCK MARKET</span>
+                        <h2>Equities</h2>
+                        <p class="card-note">Global stock markets</p>
+                    </article>
+
+                    <article class="overview-card">
+                        <span class="card-label">COMMODITIES</span>
+                        <h2>Gold &amp; Oil</h2>
+                        <p class="card-note">Commodity markets</p>
+                    </article>
+
+                </section>
+
+                <!-- CHART AND MARKET SNAPSHOT -->
+                <section class="dashboard-grid">
+
+                    <!-- BITCOIN CHART -->
+                    <article class="panel chart-panel">
+
+                        <div class="panel-heading">
+
+                            <div>
+                                <h2>Bitcoin Market Performance</h2>
+                                <p class="muted">7-day historical price action</p>
+                            </div>
+
+                            <span class="data-badge">BTC / USD</span>
+
+                        </div>
+
+                        <div class="chart-container">
+                            <div id="market-chart"></div>
+                        </div>
+
+                        <p class="data-disclaimer">
+                            Historical data is informational and does not predict future prices.
+                        </p>
+
+                    </article>
+
+                    <!-- MARKET SNAPSHOT -->
+                    <article class="panel market-panel">
+
+                        <div class="panel-heading">
+
+                            <div>
+                                <h2>Market Snapshot</h2>
+                                <p class="muted">Selected crypto assets</p>
+                            </div>
+
+                        </div>
+
+                        <div id="market-snapshot">
+                            <p class="muted">Loading market data...</p>
+                        </div>
+
+                    </article>
+
+                </section>
+
+                <!-- ASSET TABLE -->
+                <section class="panel asset-panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <h2>Top Market Assets</h2>
+                            <p class="muted">Live data where available</p>
+                        </div>
+
+                        <span class="data-badge">CRYPTO</span>
+
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>ASSET</th>
+                                    <th>PRICE (USD)</th>
+                                    <th>24H CHANGE</th>
+                                    <th>MARKET CAP</th>
+                                    <th>STATUS</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="asset-table-body">
+                                <tr>
+                                    <td colspan="5">Loading market data...</td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <p class="data-disclaimer">
+                        Prices and market metrics are supplied by the connected data provider.
+                    </p>
+
+                </section>
+
+                <!-- LIQUIDITY TOOLS HEADING -->
+                <section class="section-heading">
+
+                    <div>
+                        <p class="eyebrow">ANALYTICAL TOOLS</p>
+                        <h2>Liquidity Intelligence</h2>
+                    </div>
+
+                </section>
+
+                <!-- LIQUIDITY TOOLS -->
+                <section class="tools-grid">
+
+                    <article class="tool-card">
+
+                        <div class="tool-icon">⌁</div>
+
+                        <h3>Spread Calculator</h3>
+
+                        <p>
+                            Calculate bid-ask spreads and percentage spreads.
+                        </p>
+
+                        <a href="instrument.html?market=forex&amp;tab=liquidity">
+                            Explore tool →
+                        </a>
+
+                    </article>
+
+                    <article class="tool-card">
+
+                        <div class="tool-icon">▥</div>
+
+                        <h3>Volume Analysis</h3>
+
+                        <p>
+                            Understand trading activity and market volume.
+                        </p>
+
+                        <a href="market-explorer.html">
+                            Explore tool →
+                        </a>
+
+                    </article>
+
+                    <article class="tool-card">
+
+                        <div class="tool-icon">◈</div>
+
+                        <h3>Market Depth</h3>
+
+                        <p>
+                            Learn about order books, bids and asks.
+                        </p>
+
+                        <a href="instrument.html?market=forex&amp;tab=liquidity">
+                            Explore tool →
+                        </a>
+
+                    </article>
+
+                </section>
+
+                <!-- FOOTER -->
+                <footer class="terminal-footer">
+
+                    <span>© 2026 Liquidity Atlas</span>
+
+                    <span>
+                        Educational and market intelligence platform
+                    </span>
+
+                </footer>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- MOBILE SIDEBAR OVERLAY -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- JAVASCRIPT -->
+    <script type="module" src="js/dashboard-guard.js"></script>
+    <script type="module" src="js/dashboard.js"></script>
+    <script src="js/theme.js"></script>
+
+</body>
+</html>

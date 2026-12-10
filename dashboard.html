@@ -1,4 +1,4 @@
-
+﻿
 
 <!DOCTYPE html>
 <html lang="en">
@@ -13,6 +13,45 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/dashboard.css">
     <link rel="stylesheet" href="css/theme.css">
+
+    <!-- SOLID NAVY HERO DESIGN -->
+    <style>
+        .dashboard-hero {
+            background: #0B1F3A !important;
+            background-image: none !important;
+            border: 1px solid #203A5B;
+            box-shadow: none;
+        }
+
+        .dashboard-hero::before,
+        .dashboard-hero::after {
+            background: none !important;
+            background-image: none !important;
+            box-shadow: none !important;
+            opacity: 0 !important;
+        }
+
+        .dashboard-hero .hero-content,
+        .dashboard-hero .hero-decoration,
+        .dashboard-hero .hero-chart-label,
+        .dashboard-hero .hero-chart-caption {
+            background-image: none !important;
+        }
+
+        .dashboard-hero h1,
+        .dashboard-hero .eyebrow,
+        .dashboard-hero .hero-description,
+        .dashboard-hero .hero-highlights,
+        .dashboard-hero .hero-chart-label,
+        .dashboard-hero .hero-chart-caption,
+        .dashboard-hero .hero-date {
+            color: #F3F6FB;
+        }
+
+        .dashboard-hero h1 span {
+            color: #8FB5E8;
+        }
+    </style>
 
     <!-- Lightweight Charts for candlestick visualization -->
     <script src="https://unpkg.com/lightweight-charts@4.2.2/dist/lightweight-charts.standalone.production.js"></script>
@@ -61,6 +100,10 @@
 
                 <a href="education.html" class="nav-link" data-section="education">
                     <span><i data-lucide="graduation-cap" aria-hidden="true"></i></span> Atlas Education
+
+                <a href="market-knowledge.html" class="nav-link" data-section="education">
+                    <span>▤</span> Atlas Education
+
                 </a>
 
             </nav>
