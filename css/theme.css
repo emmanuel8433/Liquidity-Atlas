@@ -55,23 +55,8 @@ body.theme-light.terminal-body .tool-icon {
 }
 
 body.theme-light.terminal-body .dashboard-hero {
-    background:
-        radial-gradient(
-            circle at 85% 40%,
-            rgba(37, 137, 232, 0.14),
-            transparent 38%
-        ),
-        linear-gradient(
-            115deg,
-            #e4f0ff 0%,
-            #f0f6ff 55%,
-            #ffffff 100%
-        );
+    background: #ffffff;
     border-color: #bad3ee;
-}
-
-body.theme-light.terminal-body .dashboard-hero::before {
-    background: rgba(37, 137, 232, 0.12);
 }
 
 body.theme-light.terminal-body .dashboard-hero h1 span {
@@ -117,7 +102,7 @@ body.theme-light.explorer-body {
 }
 
 body.theme-light.explorer-body .market-intro {
-    background: linear-gradient(120deg, #e7f2ff, #ffffff);
+    background: #ffffff;
     border-color: #bad3ee;
 }
 
@@ -139,6 +124,24 @@ body.theme-light.explorer-body .sign-out-btn:hover {
 body.theme-light.explorer-body .market-nav.active {
     color: #126acb;
 }
+body.theme-light.explorer-body #instrument-search {
+    background: #ffffff;
+    border-color: #cad8e8;
+    color: #172033;
+}
+body.theme-light.explorer-body #instrument-search::placeholder {
+    color: #64748b;
+}
+body.theme-light.explorer-body .workspace-link-section {
+    background: #ffffff;
+    border-color: #cad8e8;
+}
+body.theme-light.explorer-body .workspace-link-section h3 {
+    color: #172033;
+}
+body.theme-light.explorer-body .workspace-link-section p {
+    color: #52657d;
+}
 
 body.theme-light.instrument-body {
     background: #f4f8fc;
@@ -146,13 +149,23 @@ body.theme-light.instrument-body {
 }
 
 body.theme-light .instrument-header { background: #ffffff; border-color: #cad8e8; }
-body.theme-light .instrument-intro { background: linear-gradient(120deg, #e7f2ff, #ffffff); border-color: #bad3ee; }
+body.theme-light .instrument-intro { background: #ffffff; border-color: #bad3ee; }
+body.theme-light .instrument-intro p:last-child,
+body.theme-light .instrument-status,
+body.theme-light.instrument-body .section-heading span { color: #52657d; }
+body.theme-light .workspace-tabs { border-bottom-color: #cad8e8; }
 body.theme-light .workspace-tab,
 body.theme-light .learning-card,
 body.theme-light .strategy-card,
 body.theme-light .coming-soon,
 body.theme-light .live-market-panel,
 body.theme-light .chart-panel { background: #ffffff; border-color: #cad8e8; color: #172033; }
+body.theme-light .workspace-tab:hover,
+body.theme-light .workspace-tab.active {
+    background: #1d4ed8;
+    border-color: #3b82f6;
+    color: #ffffff;
+}
 body.theme-light .market-data-card { background: #edf5ff; border-color: #cad8e8; }
 body.theme-light .learning-card p,
 body.theme-light .strategy-card p,
@@ -189,6 +202,47 @@ body.theme-light .lesson-takeaway {
     background: #f0f7ff;
     border-color: #bad3ee;
 }
+body.theme-light .liquidity-intro,
+body.theme-light .spread-input-card,
+body.theme-light .spread-results {
+    background: #ffffff;
+    border-color: #cad8e8;
+}
+body.theme-light .liquidity-intro h3,
+body.theme-light .results-heading h3,
+body.theme-light .spread-input-card label {
+    color: #172033;
+}
+body.theme-light .liquidity-intro p,
+body.theme-light .spread-input-card small,
+body.theme-light .spread-result-card span,
+body.theme-light .spread-result-card small {
+    color: #52657d;
+}
+body.theme-light .liquidity-label,
+body.theme-light .results-heading p,
+body.theme-light .liquidity-status,
+body.theme-light .spread-result-card h3,
+body.theme-light .spread-interpretation h4 {
+    color: #126acb;
+}
+body.theme-light .liquidity-status {
+    background: #dceeff;
+    border-color: #bad3ee;
+}
+body.theme-light .spread-input-card input,
+body.theme-light .spread-result-card {
+    background: #f8fbff;
+    border-color: #cad8e8;
+    color: #172033;
+}
+body.theme-light .spread-interpretation {
+    background: #f0f7ff;
+    border-left-color: #126acb;
+}
+body.theme-light .spread-interpretation p {
+    color: #334155;
+}
 
 body.theme-light:not(.terminal-body):not(.explorer-body):not(.instrument-body) { background: #f4f8fc; color: #172033; }
 body.theme-light .auth-header { background: #ffffff; border-bottom: 1px solid #cad8e8; }
@@ -212,7 +266,113 @@ body.theme-light.home-page .header-login { color: #172033; }
 body.theme-light.home-page .market-card { background: #ffffff; border-color: #cad8e8; }
 body.theme-light.home-page .market-card:hover { background: #edf5ff; }
 
+body.theme-light.education-body {
+    --background: #f4f8fc;
+    --surface: #ffffff;
+    --surface-light: #edf5ff;
+    --text: #172033;
+    --muted: #52657d;
+    --border: #cad8e8;
+    background: #f4f8fc;
+    color: #172033;
+}
+body.theme-light.education-body .navbar {
+    background: #ffffff;
+    border-bottom: 1px solid #cad8e8;
+}
+body.theme-light.education-body .logo,
+body.theme-light.education-body .hero h1,
+body.theme-light.education-body .section-heading h2,
+body.theme-light.education-body .category-card h3,
+body.theme-light.education-body .instrument-library .section-heading h2,
+body.theme-light.education-body .instrument-card h3,
+body.theme-light.education-body .eurusd-hero h1,
+body.theme-light.education-body .eurusd-introduction h2,
+body.theme-light.education-body .fact-item strong,
+body.theme-light.education-body .library-heading h2,
+body.theme-light.education-body .document-details h3,
+body.theme-light.education-body .document-cover strong,
+body.theme-light.education-body .education-footer strong {
+    color: #172033;
+}
+body.theme-light.education-body .navbar nav a,
+body.theme-light.education-body .hero p,
+body.theme-light.education-body .section-heading p,
+body.theme-light.education-body .category-card p,
+body.theme-light.education-body .instrument-card p,
+body.theme-light.education-body .eurusd-hero-content p,
+body.theme-light.education-body .eurusd-introduction p,
+body.theme-light.education-body .fact-item small,
+body.theme-light.education-body .library-heading p,
+body.theme-light.education-body .document-details p,
+body.theme-light.education-body .document-cover small,
+body.theme-light.education-body footer,
+body.theme-light.education-body .education-footer,
+body.theme-light.education-body .education-footer p,
+body.theme-light.education-body .education-footer small {
+    color: #52657d;
+}
+body.theme-light.education-body .navbar nav a:hover,
+body.theme-light.education-body .navbar nav a.active,
+body.theme-light.education-body .eyebrow,
+body.theme-light.education-body .section-heading span,
+body.theme-light.education-body .hero h1 span,
+body.theme-light.education-body .category-card .number,
+body.theme-light.education-body .explore,
+body.theme-light.education-body .instrument-card .number,
+body.theme-light.education-body .eurusd-hero h1 span,
+body.theme-light.education-body .fact-item span,
+body.theme-light.education-body .document-category {
+    color: #126acb;
+}
+body.theme-light.education-body .category-card,
+body.theme-light.education-body .instrument-library,
+body.theme-light.education-body .fact-item,
+body.theme-light.education-body .document-card {
+    background: #ffffff;
+    border-color: #cad8e8;
+    color: #172033;
+}
+body.theme-light.education-body .category-card:hover {
+    background: #edf5ff;
+    border-color: #2563eb;
+}
+body.theme-light.education-body .category-card.featured {
+    background: #f0f7ff;
+    border-color: #93c5fd;
+}
+body.theme-light.education-body .instrument-card {
+    background: #f8fbff;
+    border-color: #bad3ee;
+}
+body.theme-light.education-body .eurusd-hero {
+    background: #ffffff;
+    border-bottom-color: #cad8e8;
+}
+body.theme-light.education-body .eurusd-price-symbol {
+    color: #172033;
+    text-shadow: none;
+}
+body.theme-light.education-body .eurusd-tags span {
+    background: #dceeff;
+    border-color: #bad3ee;
+    color: #124c8c;
+}
+body.theme-light.education-body .document-cover {
+    background: #edf5ff;
+    border-bottom-color: #cad8e8;
+}
+body.theme-light.education-body .document-count {
+    background: rgba(15, 157, 118, 0.12);
+    color: #0f766e;
+}
+body.theme-light.education-body footer,
+body.theme-light.education-body .education-footer {
+    border-top-color: #cad8e8;
+}
+
 body.theme-light .theme-toggle { color: #172033; }
+body.theme-light .menu-toggle { color: #172033; border-color: #cad8e8; }
 
 body.theme-light .container {
     background: #ffffff;

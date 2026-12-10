@@ -49,6 +49,7 @@ body {
 
 .navbar nav {
     display: flex;
+    align-items: center;
     gap: 30px;
 }
 
@@ -69,8 +70,6 @@ body {
 .hero {
     text-align: center;
     padding: 110px 20px 100px;
-    background:
-        radial-gradient(ellipse at top, rgba(37, 99, 235, 0.2), transparent 65%);
 }
 
 .eyebrow,
@@ -185,11 +184,7 @@ body {
 
 .featured {
     border-color: rgba(37, 99, 235, 0.6);
-    background: linear-gradient(
-        145deg,
-        #102b50,
-        #0d1b2e
-    );
+    background: #0d1b2e;
 }
 
 /* FOOTER */
@@ -245,11 +240,7 @@ footer {
     padding: 45px;
     border: 1px solid var(--border);
     border-radius: 18px;
-    background: linear-gradient(
-        145deg,
-        #0d1b2e,
-        #091525
-    );
+    background: #0d1b2e;
     scroll-margin-top: 30px;
 }
 
@@ -277,13 +268,7 @@ footer {
     padding: 35px;
     border-radius: 15px;
     border: 1px solid rgba(37, 99, 235, 0.35);
-    background:
-        radial-gradient(
-            circle at top right,
-            rgba(37, 99, 235, 0.18),
-            transparent 55%
-        ),
-        #0b192b;
+    background: #0b192b;
     transition: 0.3s ease;
 }
 
@@ -368,13 +353,7 @@ footer {
     gap: 40px;
     overflow: hidden;
     position: relative;
-    background:
-        radial-gradient(
-            circle at 85% 45%,
-            rgba(37, 99, 235, 0.24),
-            transparent 35%
-        ),
-        linear-gradient(120deg, #07111f, #102746);
+    background: #0b192b;
     border-bottom: 1px solid var(--border);
 }
 
@@ -564,13 +543,7 @@ footer {
     justify-content: space-between;
     position: relative;
     overflow: hidden;
-    background:
-        radial-gradient(
-            circle at 100% 0%,
-            rgba(37,99,235,0.4),
-            transparent 45%
-        ),
-        linear-gradient(145deg, #102b50, #07111f);
+    background: #0b192b;
     border-bottom: 1px solid var(--border);
 }
 

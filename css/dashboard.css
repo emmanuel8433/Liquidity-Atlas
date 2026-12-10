@@ -210,6 +210,7 @@ button {
     display: grid;
     place-items: center;
     background: var(--blue);
+    color: #ffffff;
 }
 
 .menu-toggle {
@@ -252,33 +253,9 @@ button {
     min-height: 270px;
     margin-bottom: 28px;
     padding: 36px 38px;
-    background:
-        radial-gradient(
-            circle at 85% 40%,
-            rgba(37, 137, 232, 0.16),
-            transparent 35%
-        ),
-        linear-gradient(
-            115deg,
-            #102746 0%,
-            #10233b 55%,
-            #0c1a2d 100%
-        );
+    background: #10233b;
     border: 1px solid #25486b;
     border-radius: 16px;
-}
-
-.dashboard-hero::before {
-    content: "";
-    position: absolute;
-    width: 300px;
-    height: 300px;
-    right: 15%;
-    top: -190px;
-    border-radius: 50%;
-    background: rgba(76, 174, 255, 0.07);
-    filter: blur(35px);
-    pointer-events: none;
 }
 
 .hero-content {
@@ -772,7 +749,7 @@ tbody tr:hover {
         background: transparent;
         border: 1px solid var(--border);
         border-radius: 8px;
-        color: white;
+        color: var(--text);
         font-size: 23px;
         cursor: pointer;
     }

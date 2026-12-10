@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="css/theme.css">
 </head>
 
-<body style="visibility: hidden">
+<body class="education-body" style="visibility: hidden">
 
     <!-- NAVIGATION -->
     <header class="navbar">
@@ -24,7 +24,7 @@
             <a href="dashboard.html">Dashboard</a>
             <a href="market-explorer.html">Markets</a>
             <a href="education.html" class="active">Education</a>
-            
+            <button class="theme-toggle" type="button" aria-pressed="false"></button>
         </nav>
     </header>
 
@@ -418,7 +418,9 @@
 
     </footer>
 
+    <script src="https://unpkg.com/lucide@latest"></script>
     <script type="module" src="js/dashboard-guard.js"></script>
+    <script src="js/theme.js"></script>
 </body>
 </html>
 
