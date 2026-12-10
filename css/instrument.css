@@ -55,7 +55,7 @@
     padding: 30px;
     border: 1px solid #203b5d;
     border-radius: 14px;
-    background: linear-gradient(120deg, #102744, #0b1b30);
+    background: #0b1b30;
 }
 
 .instrument-intro p:first-child {
