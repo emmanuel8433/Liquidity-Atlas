@@ -1,0 +1,1159 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Atlas Education - Understanding BTC/USDT. Learn cryptocurrency trading pairs, Tether, Bitcoin pricing and market analysis.">
+<title>Understanding BTC/USDT | Atlas Education</title>
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/theme.css">
+
+<style>
+:root {
+    --course-bg: #080d18;
+    --course-panel: #101a2b;
+    --course-border: rgba(255,255,255,.09);
+    --course-text: #e8edf7;
+    --course-muted: #9aa8bd;
+    --course-blue: #3987ff;
+    --course-green: #21c58e;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--course-bg);
+    color: var(--course-text);
+    font-family: Arial, sans-serif;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 6%;
+    border-bottom: 1px solid var(--course-border);
+    background: #0b1322;
+}
+
+.navbar .logo {
+    color: white;
+    font-weight: 800;
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+.navbar nav {
+    display: flex;
+    gap: 22px;
+}
+
+.navbar nav a {
+    color: var(--course-muted);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.navbar nav a:hover { color: white; }
+
+.course-hero {
+    padding: 55px 7% 35px;
+    background: linear-gradient(120deg,#102443,#101827 70%);
+    border-bottom: 1px solid var(--course-border);
+}
+
+.eyebrow {
+    color: #67a8ff;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.course-hero h1 {
+    font-size: clamp(30px,5vw,48px);
+    margin: 15px 0;
+}
+
+.course-hero h1 span { color: #5d9dff; }
+
+.course-hero p {
+    max-width: 750px;
+    line-height: 1.8;
+    color: var(--course-muted);
+}
+
+.course-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.meta-tag {
+    padding: 9px 14px;
+    border: 1px solid var(--course-border);
+    border-radius: 20px;
+    font-size: 12px;
+    color: #cbd8ec;
+}
+
+.progress-area {
+    margin-top: 25px;
+    max-width: 500px;
+}
+
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    color: var(--course-muted);
+    font-size: 12px;
+    margin-bottom: 9px;
+}
+
+.progress-track {
+    height: 7px;
+    background: #26344a;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--course-green);
+    transition: width .3s;
+}
+
+.course-layout {
+    display: grid;
+    grid-template-columns: 280px minmax(0,1fr);
+    gap: 28px;
+    max-width: 1450px;
+    margin: auto;
+    padding: 35px 5%;
+}
+
+.lesson-sidebar {
+    background: var(--course-panel);
+    border: 1px solid var(--course-border);
+    border-radius: 13px;
+    padding: 20px;
+    height: fit-content;
+    position: sticky;
+    top: 20px;
+}
+
+.lesson-sidebar h3 {
+    font-size: 14px;
+    margin: 0 0 18px;
+}
+
+.lesson-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.lesson-link {
+    border: 0;
+    background: transparent;
+    color: var(--course-muted);
+    padding: 12px;
+    text-align: left;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.lesson-link:hover,
+.lesson-link.active {
+    background: rgba(57,135,255,.14);
+    color: white;
+}
+
+.lesson-link.completed::after {
+    content: " ✓";
+    color: var(--course-green);
+}
+
+.lesson-content {
+    min-width: 0;
+    background: var(--course-panel);
+    border: 1px solid var(--course-border);
+    border-radius: 13px;
+    padding: clamp(20px,4vw,42px);
+    position: relative;
+    overflow: hidden;
+}
+
+.lesson-content::after {
+    content: "ATLAS EDUCATION";
+    position: absolute;
+    right: -15px;
+    bottom: 30px;
+    font-size: 35px;
+    font-weight: 900;
+    letter-spacing: 5px;
+    color: rgba(255,255,255,.025);
+    pointer-events: none;
+}
+
+.lesson-number {
+    color: #65a4ff;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.lesson-content h2 {
+    font-size: clamp(25px,4vw,34px);
+    margin: 12px 0;
+}
+
+.lesson-content h3 {
+    color: #83b5ff;
+    margin-top: 30px;
+}
+
+.lesson-content p,
+.lesson-content li {
+    color: #bac6d8;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.lesson-content ul { padding-left: 22px; }
+
+.info-box {
+    background: rgba(57,135,255,.09);
+    border-left: 3px solid var(--course-blue);
+    padding: 17px 20px;
+    margin: 22px 0;
+    border-radius: 5px;
+    line-height: 1.8;
+    color: #dce9ff;
+}
+
+.example-box {
+    background: rgba(33,197,142,.07);
+    border: 1px solid rgba(33,197,142,.2);
+    border-radius: 9px;
+    padding: 20px;
+    margin: 22px 0;
+}
+
+.example-box strong { color: var(--course-green); }
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 14px;
+}
+
+.data-table th,
+.data-table td {
+    padding: 13px;
+    text-align: left;
+    border-bottom: 1px solid var(--course-border);
+}
+
+.data-table th { color: #83b5ff; }
+.data-table td { color: #c3cede; }
+
+.chart-frame {
+    width: 100%;
+    height: 450px;
+    border: 1px solid var(--course-border);
+    border-radius: 9px;
+    margin: 20px 0;
+    overflow: hidden;
+}
+
+.chart-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.lesson-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 35px;
+    flex-wrap: wrap;
+}
+
+.action-btn {
+    border: 1px solid var(--course-border);
+    background: #1a2b43;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.action-btn.primary {
+    background: var(--course-blue);
+    border-color: var(--course-blue);
+}
+
+.action-btn:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.quiz-question {
+    background: #142239;
+    border: 1px solid var(--course-border);
+    border-radius: 9px;
+    padding: 18px;
+    margin: 18px 0;
+}
+
+.quiz-question label {
+    display: block;
+    color: #c6d2e4;
+    margin: 12px 0;
+    cursor: pointer;
+    line-height: 1.6;
+}
+
+.quiz-question input { margin-right: 8px; }
+
+.quiz-result {
+    padding: 18px;
+    margin-top: 20px;
+    border-radius: 8px;
+    background: rgba(33,197,142,.1);
+    color: var(--course-green);
+    display: none;
+    line-height: 1.7;
+}
+
+.course-footer {
+    text-align: center;
+    padding: 30px;
+    color: var(--course-muted);
+    border-top: 1px solid var(--course-border);
+    font-size: 12px;
+}
+
+@media(max-width:850px) {
+    .course-layout { grid-template-columns: 1fr; }
+    .lesson-sidebar { position: static; }
+    .lesson-list {
+        display: grid;
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+    .navbar { flex-wrap: wrap; gap: 15px; }
+    .navbar nav { gap: 12px; }
+}
+
+@media(max-width:500px) {
+    .lesson-list { grid-template-columns: 1fr; }
+    .chart-frame { height: 350px; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="dashboard.html" class="logo">LIQUIDITY ATLAS</a>
+    <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="market-explorer.html">Markets</a>
+        <a href="education.html">Education</a>
+    </nav>
+</header>
+
+<section class="course-hero">
+    <span class="eyebrow">ATLAS EDUCATION / CRYPTOCURRENCY / DOCUMENT 02</span>
+
+    <h1>Understanding <span>BTC/USDT</span></h1>
+
+    <p>
+        Learn how Bitcoin is quoted against Tether, how cryptocurrency
+        trading pairs work, how to calculate Bitcoin values and how
+        to interpret BTC/USDT market movements.
+    </p>
+
+    <div class="course-meta">
+        <span class="meta-tag">BEGINNER LEVEL</span>
+        <span class="meta-tag">10 LESSONS</span>
+        <span class="meta-tag">CRYPTOCURRENCY</span>
+        <span class="meta-tag">DOCUMENT 02</span>
+    </div>
+
+    <div class="progress-area">
+        <div class="progress-label">
+            <span>COURSE PROGRESS</span>
+            <span id="progressText">0% completed</span>
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </div>
+</section>
+
+<main class="course-layout">
+
+<aside class="lesson-sidebar">
+    <h3>COURSE CONTENT</h3>
+    <div class="lesson-list" id="lessonList"></div>
+</aside>
+
+<article class="lesson-content">
+    <div id="lessonDisplay"></div>
+
+    <div class="lesson-actions">
+        <button class="action-btn" id="previousBtn" onclick="changeLesson(-1)">← Previous</button>
+        <button class="action-btn primary" id="completeBtn" onclick="completeLesson()">Mark as Complete ✓</button>
+        <button class="action-btn" id="nextBtn" onclick="changeLesson(1)">Next →</button>
+    </div>
+</article>
+
+</main>
+
+<footer class="course-footer">
+    © 2026 Liquidity Atlas | Atlas Education.
+    <br><br>
+    Educational information only. Not financial advice.
+</footer>
+
+<script>
+const courseId = "atlas-btcusdt-document-02";
+
+const lessons = [
+
+{
+title: "Introduction to BTC/USDT",
+content: `
+<h2>Introduction to BTC/USDT</h2>
+
+<p>
+BTC/USDT is a cryptocurrency trading pair that expresses the
+market price of Bitcoin in Tether. It tells us how many units
+of USDT are required to purchase one Bitcoin at the quoted price.
+</p>
+
+<h3>What does BTC/USDT mean?</h3>
+
+<p>The pair contains two assets:</p>
+
+<ul>
+<li><strong>BTC:</strong> Bitcoin, the base currency.</li>
+<li><strong>USDT:</strong> Tether, the quote currency.</li>
+</ul>
+
+<div class="info-box">
+If BTC/USDT is trading at 90,000, the quoted price means
+one Bitcoin is valued at 90,000 USDT.
+</div>
+
+<h3>Why is this pair important?</h3>
+
+<p>
+BTC/USDT is widely used on cryptocurrency exchanges. It allows
+market participants to trade Bitcoin against a dollar-linked
+stablecoin without necessarily converting their funds into
+traditional bank currency.
+</p>
+
+<h3>What you should understand</h3>
+<ul>
+<li>BTC/USDT is a trading pair, not a separate cryptocurrency.</li>
+<li>The price expresses Bitcoin's value in USDT.</li>
+<li>The price changes as market supply and demand change.</li>
+</ul>
+`
+},
+
+{
+title: "Understanding Bitcoin (BTC)",
+content: `
+<h2>Understanding Bitcoin (BTC)</h2>
+
+<p>
+Bitcoin is a decentralised digital asset introduced in 2009.
+It operates through a peer-to-peer network that allows participants
+to transfer value without relying on a central bank.
+</p>
+
+<h3>Important characteristics</h3>
+
+<ul>
+<li><strong>Decentralisation:</strong> The network is maintained by distributed participants.</li>
+<li><strong>Limited supply:</strong> Bitcoin's protocol limits its supply to 21 million BTC.</li>
+<li><strong>Transparency:</strong> Transactions are recorded on a public blockchain.</li>
+<li><strong>Digital ownership:</strong> Bitcoin can be held in compatible wallets.</li>
+<li><strong>Volatility:</strong> Its market price can change significantly.</li>
+</ul>
+
+<div class="info-box">
+Bitcoin is the asset being priced in the BTC/USDT pair.
+USDT is the unit used to express that price.
+</div>
+
+<h3>Bitcoin and its market value</h3>
+
+<p>
+Bitcoin's market price is influenced by demand, available supply,
+investor expectations, regulation, macroeconomic conditions and
+market liquidity.
+</p>
+`
+},
+
+{
+title: "Understanding Tether (USDT)",
+content: `
+<h2>Understanding Tether (USDT)</h2>
+
+<p>
+Tether is a stablecoin designed to maintain a value close to
+one US dollar. It is commonly used in cryptocurrency markets
+for quoting prices and transferring value between digital assets.
+</p>
+
+<h3>How is USDT used?</h3>
+
+<ul>
+<li>As a quote currency in trading pairs.</li>
+<li>As a way to move value between supported crypto exchanges.</li>
+<li>As a trading balance when buying or selling cryptocurrencies.</li>
+</ul>
+
+<div class="example-box">
+<strong>Example</strong>
+<p>
+If 1 USDT is trading close to 1 USD, then 5,000 USDT
+has an approximate value of 5,000 US dollars.
+</p>
+</div>
+
+<h3>Is USDT exactly the same as USD?</h3>
+
+<p>
+No. USDT is designed to track the US dollar, but it is a digital
+token issued by Tether. Its market price can move away from one
+dollar. It also has issuer, reserve, regulatory and platform risks.
+</p>
+
+<div class="info-box">
+USDT is dollar-linked, but it is not a bank deposit or a direct
+claim on a US dollar held in your personal bank account.
+</div>
+`
+},
+
+{
+title: "How Trading Pairs Work",
+content: `
+<h2>How Cryptocurrency Trading Pairs Work</h2>
+
+<p>
+A trading pair shows the price of one asset in terms of another.
+The first asset is the base currency. The second is the quote currency.
+</p>
+
+<table class="data-table">
+<tr><th>Component</th><th>Meaning</th></tr>
+<tr><td>BTC</td><td>Base currency</td></tr>
+<tr><td>USDT</td><td>Quote currency</td></tr>
+<tr><td>BTC/USDT</td><td>Bitcoin priced in USDT</td></tr>
+</table>
+
+<h3>Understanding the quote</h3>
+
+<p>
+When BTC/USDT = 95,000, the quote means one BTC is valued
+at 95,000 USDT.
+</p>
+
+<ul>
+<li>0.5 BTC = 47,500 USDT.</li>
+<li>0.1 BTC = 9,500 USDT.</li>
+<li>0.01 BTC = 950 USDT.</li>
+</ul>
+
+<div class="info-box">
+Always read a trading pair from left to right.
+The first asset is being valued in the second asset.
+</div>
+
+<h3>Other examples</h3>
+
+<p>
+ETH/USDT represents Ethereum priced in USDT.
+SOL/USDT represents Solana priced in USDT.
+The same base and quote currency principle applies.
+</p>
+`
+},
+
+{
+title: "Calculating BTC/USDT Value",
+content: `
+<h2>Calculating BTC/USDT Value</h2>
+
+<p>
+You can calculate the USDT value of a Bitcoin quantity
+by multiplying the BTC quantity by the BTC/USDT price.
+</p>
+
+<div class="example-box">
+<strong>Formula</strong>
+<p>Value in USDT = BTC quantity × BTC/USDT price</p>
+</div>
+
+<h3>Example 1: Calculating Bitcoin value</h3>
+
+<p>
+Suppose you own 0.025 BTC and BTC/USDT is 90,000.
+</p>
+
+<p>0.025 × 90,000 = 2,250 USDT</p>
+
+<p>Your Bitcoin is worth approximately 2,250 USDT before fees.</p>
+
+<h3>Example 2: Calculating Bitcoin quantity</h3>
+
+<p>
+Suppose you have 5,000 USDT and BTC/USDT is 100,000.
+</p>
+
+<p>5,000 ÷ 100,000 = 0.05 BTC</p>
+
+<p>You can purchase approximately 0.05 BTC before fees.</p>
+
+<h3>Interactive BTC calculator</h3>
+
+<label for="btcAmount">BTC quantity</label>
+<input id="btcAmount" type="number" min="0" step="any" value="0.05"
+style="width:100%;padding:12px;margin:10px 0;background:#0b1322;color:white;border:1px solid #33445c;border-radius:6px;">
+
+<label for="btcPrice">BTC/USDT price</label>
+<input id="btcPrice" type="number" min="0" step="any" value="90000"
+style="width:100%;padding:12px;margin:10px 0;background:#0b1322;color:white;border:1px solid #33445c;border-radius:6px;">
+
+<button class="action-btn primary" onclick="calculateBTC()">Calculate value</button>
+
+<div class="example-box" id="calculatorResult">
+<strong>Estimated value:</strong>
+<p id="calculatedValue">4,500 USDT</p>
+</div>
+
+<p>
+This calculator estimates the value using the price entered.
+It does not include exchange fees, spread or slippage.
+</p>
+`
+},
+
+{
+title: "Understanding Price Movements",
+content: `
+<h2>Understanding BTC/USDT Price Movements</h2>
+
+<p>
+The BTC/USDT price changes as buyers and sellers interact
+in the market. The price reflects the most recent trades
+and available orders on a particular exchange.
+</p>
+
+<h3>What causes price increases?</h3>
+
+<ul>
+<li>Increased buying demand.</li>
+<li>Positive market sentiment.</li>
+<li>Institutional demand.</li>
+<li>Reduced available selling supply.</li>
+</ul>
+
+<h3>What causes price decreases?</h3>
+
+<ul>
+<li>Increased selling pressure.</li>
+<li>Negative market sentiment.</li>
+<li>Regulatory uncertainty.</li>
+<li>Macroeconomic shocks.</li>
+</ul>
+
+<h3>Market direction</h3>
+
+<p>
+A bullish market generally describes rising prices and positive
+price momentum. A bearish market generally describes falling
+prices and negative price momentum.
+</p>
+
+<div class="info-box">
+A price increase does not guarantee that the market will continue
+rising. Market conditions can change quickly.
+</div>
+
+<h3>Important terms</h3>
+<ul>
+<li><strong>Volatility:</strong> The degree of price variation.</li>
+<li><strong>Trend:</strong> The general direction of price movement.</li>
+<li><strong>Correction:</strong> A temporary movement against a prevailing trend.</li>
+<li><strong>Consolidation:</strong> A period when price moves within a relatively narrow range.</li>
+</ul>
+`
+},
+
+{
+title: "Reading BTC/USDT Candlesticks",
+content: `
+<h2>Reading BTC/USDT Candlestick Charts</h2>
+
+<p>
+Candlestick charts display price movement over selected periods.
+They help traders study the opening, closing, highest and lowest
+prices during each period.
+</p>
+
+<h3>The four parts of a candle</h3>
+
+<ul>
+<li><strong>Open:</strong> Price at the start of the period.</li>
+<li><strong>High:</strong> Highest price reached.</li>
+<li><strong>Low:</strong> Lowest price reached.</li>
+<li><strong>Close:</strong> Price at the end of the period.</li>
+</ul>
+
+<AsyncImage query="educational candlestick chart anatomy open high low close green red candles" aspectRatio="16:9" width="100%"/>
+
+<h3>Common candlestick colours</h3>
+
+<p>
+A green candle commonly indicates that the closing price was
+above the opening price. A red candle commonly indicates that
+the closing price was below the opening price.
+</p>
+
+<h3>Explore the BTC/USDT chart</h3>
+
+<div class="chart-frame">
+<iframe
+src="https://www.tradingview.com/widgetembed/?symbol=BINANCE%3ABTCUSDT&interval=60&hidesidetoolbar=0&symboledit=1&saveimage=0&toolbarbg=0f1725&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1"
+title="BTC USDT TradingView chart"
+loading="lazy">
+</iframe>
+</div>
+
+<p>
+The chart displays BTC/USDT market data from Binance through
+TradingView. Prices and candles can differ across exchanges.
+</p>
+`
+},
+
+{
+title: "Orders and Trade Execution",
+content: `
+<h2>BTC/USDT Orders and Trade Execution</h2>
+
+<p>
+An order is an instruction sent to an exchange to buy or sell
+an asset. Different order types give traders different ways
+to execute transactions.
+</p>
+
+<h3>Market order</h3>
+
+<p>
+A market order attempts to buy or sell immediately at the
+best available prices. The final execution price is not guaranteed.
+</p>
+
+<h3>Limit order</h3>
+
+<p>
+A limit order specifies the maximum price a buyer is willing
+to pay or the minimum price a seller is willing to accept.
+It may not execute if the market never reaches that price.
+</p>
+
+<h3>Stop order</h3>
+
+<p>
+A stop order activates when a specified trigger price is reached.
+The exact execution rules depend on the exchange and order type.
+</p>
+
+<h3>Other important concepts</h3>
+
+<ul>
+<li><strong>Bid:</strong> A buyer's quoted purchase price.</li>
+<li><strong>Ask:</strong> A seller's quoted selling price.</li>
+<li><strong>Spread:</strong> The difference between the best ask and best bid.</li>
+<li><strong>Slippage:</strong> The difference between an expected execution price and the actual execution price.</li>
+<li><strong>Order book:</strong> A record of available buy and sell orders.</li>
+</ul>
+
+<div class="info-box">
+An order being submitted does not always mean it will be filled.
+Execution depends on available liquidity and the exchange's rules.
+</div>
+`
+},
+
+{
+title: "Factors Influencing BTC/USDT",
+content: `
+<h2>Factors Influencing BTC/USDT Prices</h2>
+
+<p>
+The BTC/USDT market is influenced by several interconnected
+factors. Understanding them helps explain why Bitcoin's price
+can change rapidly.
+</p>
+
+<h3>1. Supply and demand</h3>
+<p>
+Buying demand relative to available selling supply influences
+the price at which Bitcoin trades.
+</p>
+
+<h3>2. Institutional activity</h3>
+<p>
+Large investment flows and institutional participation can
+influence demand, liquidity and market sentiment.
+</p>
+
+<h3>3. Economic conditions</h3>
+<p>
+Interest rates, inflation, the strength of the US dollar and
+broader financial conditions can affect demand for risk assets.
+</p>
+
+<h3>4. Regulation</h3>
+<p>
+Government decisions and regulatory developments can influence
+exchange operations, investor confidence and market access.
+</p>
+
+<h3>5. Market sentiment</h3>
+<p>
+News, expectations, fear and optimism can affect how participants
+buy and sell Bitcoin.
+</p>
+
+<h3>6. USDT's value</h3>
+<p>
+USDT is designed to track the US dollar, but it can trade above
+or below one dollar. A change in its value relative to USD can
+affect the quoted BTC/USDT price.
+</p>
+
+<div class="info-box">
+BTC/USDT is a market price, not a fixed conversion rate.
+It can differ between exchanges because of liquidity,
+trading activity and market conditions.
+</div>
+`
+},
+
+{
+title: "Trading Risks and Assessment",
+content: `
+<h2>Trading Risks and Final Assessment</h2>
+
+<p>
+Understanding BTC/USDT also requires understanding the risks
+associated with cryptocurrency markets.
+</p>
+
+<h3>Important risks</h3>
+
+<ul>
+<li><strong>Volatility:</strong> Bitcoin can experience significant price changes.</li>
+<li><strong>Exchange risk:</strong> Exchanges can experience outages, restrictions or security incidents.</li>
+<li><strong>Stablecoin risk:</strong> USDT may lose its intended price peg.</li>
+<li><strong>Liquidity risk:</strong> Some market conditions make it difficult to execute large orders at expected prices.</li>
+<li><strong>Leverage risk:</strong> Borrowed exposure can magnify losses and cause liquidation.</li>
+<li><strong>Custody risk:</strong> Poor wallet security or lost credentials can result in loss of access to assets.</li>
+</ul>
+
+<div class="info-box">
+Never assume that a stablecoin is risk-free or that Bitcoin's
+historical performance guarantees future returns.
+</div>
+
+<h3>Course completion</h3>
+
+<p>
+You have reached the final lesson. Complete the assessment below
+to test your understanding of BTC/USDT.
+</p>
+
+<div id="finalQuiz"></div>
+<button class="action-btn primary" onclick="submitQuiz()">Submit assessment</button>
+<div class="quiz-result" id="quizResult"></div>
+`
+}
+
+];
+
+let currentLesson = 0;
+
+let completed = JSON.parse(
+    localStorage.getItem(courseId) || "[]"
+);
+
+function renderLesson() {
+    const lesson = lessons[currentLesson];
+
+    document.getElementById("lessonDisplay").innerHTML = `
+        <div class="lesson-number">
+            LESSON ${String(currentLesson + 1).padStart(2,"0")} / ${lessons.length}
+        </div>
+        ${lesson.content}
+    `;
+
+    document.getElementById("previousBtn").disabled = currentLesson === 0;
+    document.getElementById("nextBtn").disabled = currentLesson === lessons.length - 1;
+
+    document.getElementById("completeBtn").textContent =
+        completed.includes(currentLesson)
+        ? "Completed ✓"
+        : "Mark as Complete ✓";
+
+    document.getElementById("completeBtn").disabled =
+        completed.includes(currentLesson);
+
+    renderSidebar();
+    updateProgress();
+
+    window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+function renderSidebar() {
+    document.getElementById("lessonList").innerHTML =
+        lessons.map((lesson,index) => `
+            <button
+                class="lesson-link
+                ${currentLesson === index ? "active" : ""}
+                ${completed.includes(index) ? "completed" : ""}"
+                onclick="openLesson(${index})">
+                ${String(index+1).padStart(2,"0")}. ${lesson.title}
+            </button>
+        `).join("");
+}
+
+function openLesson(index) {
+    currentLesson = index;
+    renderLesson();
+}
+
+function changeLesson(direction) {
+    const next = currentLesson + direction;
+
+    if (next >= 0 && next < lessons.length) {
+        currentLesson = next;
+        renderLesson();
+    }
+}
+
+function completeLesson() {
+    if (!completed.includes(currentLesson)) {
+        completed.push(currentLesson);
+
+        localStorage.setItem(courseId, JSON.stringify(completed));
+    }
+
+    updateProgress();
+    renderLesson();
+
+    if (currentLesson < lessons.length - 1) {
+        currentLesson++;
+        renderLesson();
+    }
+}
+
+function updateProgress() {
+    const percentage = Math.round(
+        (completed.length / lessons.length) * 100
+    );
+
+    document.getElementById("progressFill").style.width = percentage + "%";
+    document.getElementById("progressText").textContent =
+        percentage + "% completed";
+}
+
+function calculateBTC() {
+    const amount = Number(document.getElementById("btcAmount").value);
+    const price = Number(document.getElementById("btcPrice").value);
+
+    if (!Number.isFinite(amount) || !Number.isFinite(price) ||
+        amount <= 0 || price <= 0) {
+        document.getElementById("calculatedValue").textContent =
+            "Enter valid positive numbers.";
+        return;
+    }
+
+    document.getElementById("calculatedValue").textContent =
+        (amount * price).toLocaleString("en-US", {
+            maximumFractionDigits: 8
+        }) + " USDT";
+}
+
+const quizQuestions = [
+    {
+        q: "What does BTC/USDT represent?",
+        options: [
+            "USDT priced in Bitcoin",
+            "Bitcoin priced in USDT",
+            "Bitcoin priced in Ethereum"
+        ],
+        answer: 1,
+        explanation: "BTC is the base asset and USDT is the quote asset."
+    },
+    {
+        q: "What is USDT designed to track?",
+        options: [
+            "Bitcoin's price",
+            "The US dollar's value",
+            "Ethereum's price"
+        ],
+        answer: 1,
+        explanation: "USDT is designed to maintain a value close to one US dollar."
+    },
+    {
+        q: "If BTC/USDT is 80,000, what is 0.1 BTC worth?",
+        options: [
+            "800 USDT",
+            "8,000 USDT",
+            "80,000 USDT"
+        ],
+        answer: 1,
+        explanation: "0.1 multiplied by 80,000 equals 8,000 USDT."
+    },
+    {
+        q: "Which order specifies a desired purchase or selling price?",
+        options: [
+            "Limit order",
+            "Market order",
+            "Deposit order"
+        ],
+        answer: 0,
+        explanation: "A limit order specifies the price at which you are willing to trade."
+    },
+    {
+        q: "What does the close of a candlestick represent?",
+        options: [
+            "The highest price",
+            "The final price of the period",
+            "The opening price"
+        ],
+        answer: 1,
+        explanation: "The close is the price at the end of the selected candle period."
+    },
+    {
+        q: "What is the spread?",
+        options: [
+            "The difference between the best ask and best bid",
+            "The total number of Bitcoin",
+            "The highest price in a year"
+        ],
+        answer: 0,
+        explanation: "The spread is the difference between the best ask and best bid."
+    },
+    {
+        q: "What is slippage?",
+        options: [
+            "A guaranteed profit",
+            "A difference between expected and actual execution price",
+            "A type of cryptocurrency wallet"
+        ],
+        answer: 1,
+        explanation: "Slippage is the difference between expected and actual execution prices."
+    }
+];
+
+function renderQuiz() {
+    document.getElementById("finalQuiz").innerHTML =
+        quizQuestions.map((question,index) => `
+            <div class="quiz-question">
+                <strong>${index+1}. ${question.q}</strong>
+
+                ${question.options.map((option,optionIndex) => `
+                    <label>
+                        <input type="radio"
+                        name="question${index}"
+                        value="${optionIndex}">
+                        ${option}
+                    </label>
+                `).join("")}
+            </div>
+        `).join("");
+}
+
+function submitQuiz() {
+    let score = 0;
+    let unanswered = [];
+
+    quizQuestions.forEach((question,index) => {
+        const selected = document.querySelector(
+            'input[name="question' + index + '"]:checked'
+        );
+
+        if (!selected) {
+            unanswered.push(index + 1);
+        } else if (Number(selected.value) === question.answer) {
+            score++;
+        }
+    });
+
+    const result = document.getElementById("quizResult");
+
+    if (unanswered.length) {
+        result.style.display = "block";
+        result.style.color = "#f2b84b";
+        result.textContent =
+            "Please answer all questions. Unanswered: " +
+            unanswered.join(", ");
+        return;
+    }
+
+    result.style.display = "block";
+    result.style.color = "#21c58e";
+
+    result.innerHTML = `
+        <h3>Assessment Result: ${score}/${quizQuestions.length}</h3>
+        <p>You scored ${Math.round(score/quizQuestions.length*100)}%.</p>
+        <p>${score >= 5
+            ? "Good work! You have demonstrated a strong understanding of BTC/USDT."
+            : "Review the lessons and try the assessment again to improve your score."}
+        </p>
+        <hr>
+        ${quizQuestions.map((q,i) => `
+            <p><strong>${i+1}. ${q.answer === Number(document.querySelector('input[name="question'+i+'"]:checked').value) ? "Correct" : "Incorrect"}:</strong> ${q.explanation}</p>
+        `).join("")}
+    `;
+
+    if (score >= 5) {
+        completed = [...new Set([...completed, ...lessons.map((_,i)=>i)])];
+        localStorage.setItem(courseId, JSON.stringify(completed));
+        updateProgress();
+    }
+}
+
+renderQuiz();
+renderLesson();
+</script>
+
+<!-- AUTHENTICATION GUARD -->
+<script type="module" src="js/dashboard-guard.js"></script>
+
+</body>
+</html>
