@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/dashboard.css">
     <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/atlas-ai.css">
 
     <!-- SOLID NAVY HERO DESIGN -->
     <style>
@@ -53,7 +54,7 @@
         }
     </style>
 
-    <!-- Lightweight Charts for candlestick visualization -->
+    <!-- Lightweight Charts -->
     <script src="https://unpkg.com/lightweight-charts@4.2.2/dist/lightweight-charts.standalone.production.js"></script>
 </head>
 
@@ -74,36 +75,49 @@
             <nav class="sidebar-nav" id="primary-navigation">
 
                 <a href="dashboard.html" class="nav-link active" data-section="dashboard">
-                    <span><i data-lucide="layout-dashboard" aria-hidden="true"></i></span> Dashboard
+                    <span><i data-lucide="layout-dashboard" aria-hidden="true"></i></span>
+                    Dashboard
                 </a>
 
                 <a href="market-explorer.html" class="nav-link" data-section="market-explorer">
-                    <span><i data-lucide="compass" aria-hidden="true"></i></span> Market Explorer
+                    <span><i data-lucide="compass" aria-hidden="true"></i></span>
+                    Market Explorer
                 </a>
 
                 <a href="instrument.html" class="nav-link" data-section="instrument">
-                    <span><i data-lucide="sliders-horizontal" aria-hidden="true"></i></span> Instrument Learning
+                    <span><i data-lucide="sliders-horizontal" aria-hidden="true"></i></span>
+                    Instrument Learning
                 </a>
 
                 <a href="instrument.html?market=forex&amp;tab=liquidity"
                     class="nav-link" data-section="liquidity">
-                    <span><i data-lucide="droplets" aria-hidden="true"></i></span> Liquidity Analysis
+                    <span><i data-lucide="droplets" aria-hidden="true"></i></span>
+                    Liquidity Analysis
                 </a>
 
                 <a href="market-explorer.html" class="nav-link">
-                    <span><i data-lucide="bar-chart-2" aria-hidden="true"></i></span> Market Analytics
+                    <span><i data-lucide="bar-chart-2" aria-hidden="true"></i></span>
+                    Market Analytics
                 </a>
 
                 <a href="market-intelligence.html" class="nav-link">
-                    <span><i data-lucide="activity" aria-hidden="true"></i></span> Market Intelligence
+                    <span><i data-lucide="activity" aria-hidden="true"></i></span>
+                    Market Intelligence
                 </a>
 
                 <a href="education.html" class="nav-link" data-section="education">
-                    <span><i data-lucide="graduation-cap" aria-hidden="true"></i></span> Atlas Education
+                    <span><i data-lucide="graduation-cap" aria-hidden="true"></i></span>
+                    Atlas Education
+                </a>
 
-                <a href="market-knowledge.html" class="nav-link" data-section="education">
-                    <span>▤</span> Atlas Education
+                <a href="market-knowledge.html" class="nav-link">
+                    <span>▤</span>
+                    Market Knowledge
+                </a>
 
+                <a href="bitcoin-bull-run.html" class="nav-link">
+                    <span><i data-lucide="bitcoin" aria-hidden="true"></i></span>
+                    Bitcoin Bull Run
                 </a>
 
             </nav>
@@ -111,11 +125,13 @@
             <div class="sidebar-bottom">
 
                 <a href="dashboard.html#profile-button" class="nav-link">
-                    <span><i data-lucide="user" aria-hidden="true"></i></span> My Profile
+                    <span><i data-lucide="user" aria-hidden="true"></i></span>
+                    My Profile
                 </a>
 
                 <button id="logout-button" class="logout-button" type="button">
-                    <i data-lucide="log-out" aria-hidden="true"></i> Sign Out
+                    <i data-lucide="log-out" aria-hidden="true"></i>
+                    Sign Out
                 </button>
 
             </div>
@@ -135,7 +151,9 @@
                     aria-expanded="false"
                     aria-controls="sidebar"
                     aria-label="Toggle navigation">
+
                     <i data-lucide="menu" aria-hidden="true"></i>
+
                 </button>
 
                 <div class="breadcrumb">
@@ -359,7 +377,10 @@
                 <section class="tools-grid">
 
                     <article class="tool-card">
-                        <div class="tool-icon"><i data-lucide="arrow-left-right" aria-hidden="true"></i></div>
+                        <div class="tool-icon">
+                            <i data-lucide="arrow-left-right" aria-hidden="true"></i>
+                        </div>
+
                         <h3>Spread Calculator</h3>
 
                         <p>
@@ -373,7 +394,10 @@
                     </article>
 
                     <article class="tool-card">
-                        <div class="tool-icon"><i data-lucide="bar-chart-3" aria-hidden="true"></i></div>
+                        <div class="tool-icon">
+                            <i data-lucide="bar-chart-3" aria-hidden="true"></i>
+                        </div>
+
                         <h3>Volume Analysis</h3>
 
                         <p>
@@ -387,7 +411,10 @@
                     </article>
 
                     <article class="tool-card">
-                        <div class="tool-icon"><i data-lucide="layers" aria-hidden="true"></i></div>
+                        <div class="tool-icon">
+                            <i data-lucide="layers" aria-hidden="true"></i>
+                        </div>
+
                         <h3>Market Depth</h3>
 
                         <p>
@@ -419,13 +446,120 @@
 
     </div>
 
+    <!-- ATLAS AI FLOATING CHAT BUTTON -->
+    <button
+        id="atlas-ai-launcher"
+        class="atlas-ai-launcher"
+        type="button"
+        aria-label="Open Atlas AI assistant"
+        aria-expanded="false"
+        aria-controls="atlas-ai-panel">
+
+        ✦
+
+    </button>
+
+    <!-- ATLAS AI CHAT PANEL -->
+    <section
+        id="atlas-ai-panel"
+        class="atlas-ai-panel"
+        aria-label="Atlas AI chat"
+        hidden>
+
+        <!-- CHAT HEADER -->
+        <header class="atlas-ai-header">
+
+            <div class="atlas-ai-brand">
+
+                <div class="atlas-ai-logo">✦</div>
+
+                <div class="atlas-ai-heading">
+                    <h3>Atlas AI</h3>
+                    <p>Financial Intelligence Assistant</p>
+                </div>
+
+            </div>
+
+            <div class="atlas-ai-header-actions">
+
+                <button
+                    id="atlas-ai-close"
+                    type="button"
+                    aria-label="Close Atlas AI">
+
+                    ×
+
+                </button>
+
+            </div>
+
+        </header>
+
+        <!-- CHAT MESSAGES -->
+        <div
+            id="atlas-ai-messages"
+            class="atlas-ai-messages"
+            role="log"
+            aria-live="polite"
+            aria-relevant="additions">
+
+            <div class="atlas-ai-welcome">
+
+                <h4>Welcome to Atlas AI.</h4>
+
+                <p>
+                    Your financial intelligence assistant. Ask questions about
+                    liquidity, forex, cryptocurrency, stocks, commodities,
+                    market structure and trading concepts.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- CHAT INPUT -->
+        <div class="atlas-ai-input-area">
+
+            <form id="atlas-ai-form" class="atlas-ai-form">
+
+                <textarea
+                    id="atlas-ai-input"
+                    placeholder="Ask Atlas AI anything..."
+                    rows="1"
+                    maxlength="4000"
+                    aria-label="Your message"
+                    required></textarea>
+
+                <button
+                    id="atlas-ai-send"
+                    class="atlas-ai-send"
+                    type="submit"
+                    aria-label="Send message">
+
+                    ↑
+
+                </button>
+
+            </form>
+
+            <p class="atlas-ai-disclaimer">
+                AI-generated information. Verify market data before making decisions.
+            </p>
+
+        </div>
+
+    </section>
+
     <!-- MOBILE SIDEBAR OVERLAY -->
     <div class="sidebar-overlay" id="sidebar-overlay"></div>
 
     <!-- JAVASCRIPT -->
     <script src="https://unpkg.com/lucide@latest"></script>
+
     <script type="module" src="js/dashboard-guard.js"></script>
     <script type="module" src="js/dashboard.js"></script>
+    <script type="module" src="js/atlas-ai.js"></script>
+
     <script src="js/theme.js"></script>
 
 </body>

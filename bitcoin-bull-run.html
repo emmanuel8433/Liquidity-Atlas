@@ -1,0 +1,530 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Liquidity Atlas Bitcoin Bull Run Intelligence — Bitcoin market analysis, cycle tracking, liquidity intelligence and market signals.">
+
+    <title>Bitcoin Bull Run Intelligence | Liquidity Atlas</title>
+
+    <!-- Main Liquidity Atlas styles -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/bitcoin-bull-run.css">
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Lightweight Charts -->
+    <script src="https://unpkg.com/lightweight-charts@4.2.2/dist/lightweight-charts.standalone.production.js"></script>
+</head>
+
+<body class="bull-run-body">
+
+<div class="bull-run-layout">
+
+    <!-- MAIN SIDEBAR -->
+    <aside class="bull-run-sidebar">
+
+        <div class="sidebar-brand">
+            <a href="dashboard.html" class="brand-link">
+                <span class="brand-mark">LA</span>
+                <span class="brand-name">LIQUIDITY ATLAS</span>
+            </a>
+        </div>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="sidebar-navigation">
+
+            <a href="dashboard.html" class="sidebar-link">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="market-explorer.html" class="sidebar-link">
+                <i data-lucide="chart-no-axes-combined"></i>
+                <span>Market Explorer</span>
+            </a>
+
+            <a href="market-intelligence.html" class="sidebar-link">
+                <i data-lucide="brain-circuit"></i>
+                <span>Market Intelligence</span>
+            </a>
+
+            <a href="bitcoin-bull-run.html" class="sidebar-link active">
+                <i data-lucide="bitcoin"></i>
+                <span>Bitcoin Bull Run</span>
+            </a>
+
+            <a href="education.html" class="sidebar-link">
+                <i data-lucide="graduation-cap"></i>
+                <span>Education Centre</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-status">
+                <span class="status-indicator"></span>
+                <span>Intelligence Terminal</span>
+            </div>
+            <div class="sidebar-version">LIQUIDITY ATLAS · BTC</div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="bull-run-main">
+
+        <!-- PAGE HEADER -->
+        <header class="bull-run-header">
+
+            <div class="header-title">
+                <div class="header-eyebrow">
+                    LIQUIDITY ATLAS / MARKET INTELLIGENCE
+                </div>
+
+                <h1>Bitcoin Bull Run Intelligence</h1>
+
+                <p>
+                    Track Bitcoin's market cycle, liquidity conditions,
+                    momentum and potential bull market developments.
+                </p>
+            </div>
+
+            <div class="header-status">
+                <span class="status-indicator"></span>
+                <span data-status>Connecting to market data...</span>
+            </div>
+
+        </header>
+
+
+        <!-- INTERNAL NAVIGATION -->
+        <nav class="bitcoin-intel-nav" aria-label="Bitcoin intelligence navigation">
+
+            <button class="intel-nav-btn active" data-view="overview" type="button">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Overview</span>
+            </button>
+
+            <button class="intel-nav-btn" data-view="predictor" type="button">
+                <i data-lucide="brain-circuit"></i>
+                <span>Bull Run Predictor</span>
+            </button>
+
+            <button class="intel-nav-btn" data-view="indicators" type="button">
+                <i data-lucide="chart-line"></i>
+                <span>Indicators</span>
+            </button>
+
+            <button class="intel-nav-btn" data-view="liquidity" type="button">
+                <i data-lucide="waves"></i>
+                <span>Liquidity Intelligence</span>
+            </button>
+
+            <button class="intel-nav-btn" data-view="cycles" type="button">
+                <i data-lucide="repeat"></i>
+                <span>Cycle Comparison</span>
+            </button>
+
+            <button class="intel-nav-btn" data-view="altcoins" type="button">
+                <i data-lucide="coins"></i>
+                <span>Altcoin Scanner</span>
+            </button>
+
+            <button class="intel-nav-btn" data-view="alerts" type="button">
+                <i data-lucide="bell"></i>
+                <span>Market Alerts</span>
+            </button>
+
+        </nav>
+
+
+        <!-- ================================================= -->
+        <!-- OVERVIEW WORKSPACE -->
+        <!-- ================================================= -->
+
+        <div class="intel-view active" id="view-overview">
+
+            <!-- BITCOIN MARKET OVERVIEW -->
+            <section class="btc-market-overview">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-eyebrow">LIVE MARKET DATA</span>
+                        <h2>Bitcoin Market Overview</h2>
+                    </div>
+
+                    <span class="live-label">
+                        <span class="status-indicator"></span>
+                        Market data
+                    </span>
+                </div>
+
+                <div class="btc-overview-grid">
+
+                    <div class="btc-stat">
+                        <span class="stat-label">BTC PRICE</span>
+                        <strong id="btc-price">Loading...</strong>
+                        <span class="stat-description">USD market price</span>
+                    </div>
+
+                    <div class="btc-stat">
+                        <span class="stat-label">MARKET CAPITALIZATION</span>
+                        <strong id="btc-market-cap">Loading...</strong>
+                        <span class="stat-description">Bitcoin market value</span>
+                    </div>
+
+                    <div class="btc-stat">
+                        <span class="stat-label">BTC DOMINANCE</span>
+                        <strong id="btc-dominance">Loading...</strong>
+                        <span class="stat-description">Share of total crypto market</span>
+                    </div>
+
+                    <div class="btc-stat">
+                        <span class="stat-label">24H TRADING VOLUME</span>
+                        <strong id="btc-volume">Loading...</strong>
+                        <span class="stat-description">Reported market volume</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- HALVING COUNTDOWN -->
+            <section class="cycle-countdown-section">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-eyebrow">BITCOIN SUPPLY CYCLE</span>
+                        <h2 id="countdown-title">Next Bitcoin Halving</h2>
+                    </div>
+                </div>
+
+                <p id="countdown-description">
+                    Estimated countdown to Bitcoin's next halving.
+                    This is a block-based estimate, not a bull market prediction.
+                </p>
+
+                <div class="countdown-date">
+                    Estimated date:
+                    <strong id="target-date">Calculating...</strong>
+                </div>
+
+                <div class="countdown-grid">
+
+                    <div class="countdown-unit">
+                        <strong id="countdown-days">--</strong>
+                        <span>Days</span>
+                    </div>
+
+                    <div class="countdown-unit">
+                        <strong id="countdown-hours">--</strong>
+                        <span>Hours</span>
+                    </div>
+
+                    <div class="countdown-unit">
+                        <strong id="countdown-minutes">--</strong>
+                        <span>Minutes</span>
+                    </div>
+
+                    <div class="countdown-unit">
+                        <strong id="countdown-seconds">--</strong>
+                        <span>Seconds</span>
+                    </div>
+
+                </div>
+
+                <p class="countdown-note">
+                    Bitcoin's halving reduces the block subsidy.
+                    It does not guarantee a bull market or a particular BTC price.
+                </p>
+
+            </section>
+
+
+            <!-- BITCOIN CYCLE CHART -->
+            <section class="cycle-analysis-section">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-eyebrow">LONG-TERM MARKET STRUCTURE</span>
+                        <h2>Bitcoin Historical Cycle</h2>
+                    </div>
+                </div>
+
+                <p class="section-description">
+                    Explore Bitcoin's historical price movement and
+                    200-day moving average.
+                </p>
+
+                <div class="chart-container">
+                    <div id="btc-cycle-chart"></div>
+                </div>
+
+                <div id="btc-cycle-timeline" class="btc-cycle-timeline"></div>
+
+            </section>
+
+
+            <!-- VOLUME CHART -->
+            <section class="liquidity-section">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-eyebrow">MARKET ACTIVITY</span>
+                        <h2>Bitcoin Trading Volume</h2>
+                    </div>
+                </div>
+
+                <p class="section-description">
+                    Recent reported Bitcoin trading volume.
+                </p>
+
+                <div class="chart-container">
+                    <div id="btc-liquidity-chart"></div>
+                </div>
+
+                <p id="liquidity-insight" class="liquidity-insight">
+                    Loading Bitcoin volume analysis...
+                </p>
+
+            </section>
+
+        </div>
+
+
+        <!-- ================================================= -->
+        <!-- PREDICTOR WORKSPACE -->
+        <!-- ================================================= -->
+
+        <div class="intel-view" id="view-predictor">
+
+            <section class="intel-workspace-section">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-eyebrow">MARKET CYCLE MODEL</span>
+                        <h2>Bitcoin Bull Run Predictor</h2>
+                    </div>
+                </div>
+
+                <p class="section-description">
+                    A heuristic model evaluating selected market conditions.
+                    Its score is an analytical indicator, not a probability
+                    or guaranteed forecast.
+                </p>
+
+                <div id="la-predictor-section"></div>
+
+            </section>
+
+        </div>
+
+
+        <!-- ================================================= -->
+        <!-- TECHNICAL INDICATORS WORKSPACE -->
+        <!-- ================================================= -->
+
+        <div class="intel-view" id="view-indicators">
+
+            <section class="signals-section">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-eyebrow">TECHNICAL ANALYSIS</span>
+                        <h2>Bitcoin Market Signals</h2>
+                    </div>
+                </div>
+
+                <p class="section-description">
+                    Monitor key technical indicators used to evaluate
+                    Bitcoin's market structure.
+                </p>
+
+                <div class="table-wrapper">
+
+                    <table class="intelligence-table">
+
+                        <thead>
+                            <tr>
+                                <th>Indicator</th>
+                                <th>Current Reading</th>
+                                <th>Interpretation</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="bull-signals-body">
+                            <tr>
+                                <td colspan="3">Loading technical indicators...</td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- ================================================= -->
+        <!-- LIQUIDITY WORKSPACE -->
+        <!-- ================================================= -->
+
+        <div class="intel-view" id="view-liquidity">
+
+            <section class="intel-workspace-section">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-eyebrow">CAPITAL AND MARKET ACTIVITY</span>
+                        <h2>Liquidity Intelligence</h2>
+                    </div>
+                </div>
+
+                <p class="section-description">
+                    Examine Bitcoin trading activity and stablecoin market
+                    capitalization. These measures are not equivalent to
+                    global financial liquidity or order-book depth.
+                </p>
+
+                <div id="la-liquidity-section"></div>
+
+            </section>
+
+        </div>
+
+
+        <!-- ================================================= -->
+        <!-- CYCLE COMPARISON WORKSPACE -->
+        <!-- ================================================= -->
+
+        <div class="intel-view" id="view-cycles">
+
+            <section class="intel-workspace-section">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-eyebrow">HISTORICAL ANALYSIS</span>
+                        <h2>Bitcoin Cycle Comparison</h2>
+                    </div>
+                </div>
+
+                <p class="section-description">
+                    Compare historical halving cycles and Bitcoin's
+                    market performance where historical data is available.
+                </p>
+
+                <div id="la-cycle-comparison-section"></div>
+
+            </section>
+
+        </div>
+
+
+        <!-- ================================================= -->
+        <!-- ALTCOIN SCANNER WORKSPACE -->
+        <!-- ================================================= -->
+
+        <div class="intel-view" id="view-altcoins">
+
+            <section class="intel-workspace-section">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-eyebrow">CRYPTO MARKET SCANNER</span>
+                        <h2>Altcoin Scanner</h2>
+                    </div>
+                </div>
+
+                <p class="section-description">
+                    Screen selected altcoins using market activity,
+                    trading volume and momentum metrics. Scanner rankings
+                    are not buy recommendations.
+                </p>
+
+                <div id="la-altcoin-section"></div>
+
+            </section>
+
+        </div>
+
+
+        <!-- ================================================= -->
+        <!-- MARKET ALERTS WORKSPACE -->
+        <!-- ================================================= -->
+
+        <div class="intel-view" id="view-alerts">
+
+            <section class="intel-workspace-section">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-eyebrow">MARKET MONITORING</span>
+                        <h2>Bitcoin Market Alerts</h2>
+                    </div>
+                </div>
+
+                <p class="section-description">
+                    Monitor selected technical conditions and significant
+                    market movements while this intelligence page is open.
+                </p>
+
+                <div id="la-alerts-section"></div>
+
+            </section>
+
+        </div>
+
+
+        <!-- FOOTER -->
+        <footer class="terminal-footer">
+
+            <div class="footer-brand">
+                LIQUIDITY ATLAS
+            </div>
+
+            <p>
+                Bitcoin Bull Run Intelligence
+            </p>
+
+            <p class="footer-disclaimer">
+                Market data and analytical indicators are provided
+                for educational and informational purposes only.
+                They are not guaranteed predictions or investment advice.
+            </p>
+
+            <div class="footer-bottom">
+                <span>BTC INTELLIGENCE TERMINAL</span>
+                <span>LIQUIDITY ATLAS</span>
+            </div>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- ICON INITIALIZATION -->
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        if (window.lucide) {
+            window.lucide.createIcons();
+        }
+    });
+</script>
+
+<!-- BITCOIN INTELLIGENCE LOGIC -->
+<script type="module" src="js/bitcoin-bull-run.js"></script>
+
+</body>
+</html>

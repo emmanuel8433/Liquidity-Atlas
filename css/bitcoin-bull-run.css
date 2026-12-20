@@ -1,0 +1,754 @@
+
+
+/* =========================================
+   BITCOIN BULL RUN INTELLIGENCE
+   LIQUIDITY ATLAS
+   Dashboard Design System
+========================================= */
+
+:root {
+    --btc-bg: #081321;
+    --btc-sidebar: #0B1B30;
+    --btc-panel: #0D2036;
+    --btc-panel-light: #112943;
+    --btc-border: #203A56;
+    --btc-blue: #3986D8;
+    --btc-blue-light: #78B7FF;
+    --btc-text: #E8EEF7;
+    --btc-muted: #8498B0;
+    --btc-green: #28C997;
+    --btc-red: #EF6475;
+}
+
+.bull-run-body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--btc-bg);
+    color: var(--btc-text);
+    font-family: Arial, sans-serif;
+}
+
+.bull-run-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.bull-run-sidebar {
+    width: 250px;
+    min-width: 250px;
+    min-height: 100vh;
+    position: sticky;
+    top: 0;
+    align-self: flex-start;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    padding: 25px 16px;
+    background: var(--btc-sidebar);
+    border-right: 1px solid var(--btc-border);
+}
+
+.sidebar-brand {
+    margin-bottom: 42px;
+}
+
+.brand-link {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    text-decoration: none;
+    color: white;
+}
+
+.brand-mark {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    background: #244B78;
+    border-radius: 9px;
+    font-weight: 800;
+}
+
+.brand-name {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.sidebar-label {
+    color: #7890AC;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    margin: 0 0 15px 10px;
+}
+
+.sidebar-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    color: #A9B8CB;
+    text-decoration: none;
+    border-radius: 7px;
+    font-size: 13px;
+    transition: .2s ease;
+}
+
+.sidebar-link svg {
+    width: 17px;
+    height: 17px;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+    background: #183553;
+    color: #fff;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid var(--btc-border);
+}
+
+.sidebar-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #9DB0C7;
+    font-size: 11px;
+}
+
+.sidebar-version {
+    margin-top: 14px;
+    color: #637B96;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+/* STATUS INDICATORS */
+
+.status-indicator {
+    width: 8px;
+    height: 8px;
+    display: inline-block;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--btc-green);
+    box-shadow: 0 0 9px rgba(40,201,151,.35);
+}
+
+/* MAIN AREA */
+
+.bull-run-main {
+    flex: 1;
+    min-width: 0;
+    padding: 34px 40px;
+}
+
+.bull-run-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 27px;
+}
+
+.header-eyebrow,
+.section-eyebrow {
+    color: var(--btc-blue-light);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.bull-run-header h1 {
+    margin: 9px 0;
+    color: #F4F7FC;
+    font-size: clamp(25px, 3vw, 34px);
+}
+
+.header-title p,
+.section-description {
+    color: var(--btc-muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.header-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #9DB0C7;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+/* INTERNAL NAVIGATION */
+
+.bitcoin-intel-nav {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px;
+    margin-bottom: 30px;
+    background: #0C1D31;
+    border: 1px solid var(--btc-border);
+    border-radius: 9px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.intel-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-shrink: 0;
+    padding: 11px 13px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: #8FA3BC;
+    font-size: 11px;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.intel-nav-btn svg {
+    width: 15px;
+    height: 15px;
+}
+
+.intel-nav-btn:hover {
+    background: #142B45;
+    color: white;
+}
+
+.intel-nav-btn.active {
+    background: #193B60;
+    border-color: #315E89;
+    color: #EAF4FF;
+}
+
+/* WORKSPACE NAVIGATION */
+
+.intel-view {
+    display: none;
+    animation: intelFadeIn .25s ease;
+}
+
+.intel-view.active {
+    display: block;
+}
+
+@keyframes intelFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* SECTION HEADINGS */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    margin: 6px 0;
+    color: #F2F6FC;
+    font-size: 19px;
+}
+
+.live-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #91A8C1;
+    font-size: 10px;
+}
+
+/* MARKET OVERVIEW */
+
+.btc-market-overview,
+.cycle-countdown-section,
+.cycle-analysis-section,
+.liquidity-section,
+.intel-workspace-section {
+    margin-bottom: 27px;
+    padding: 24px;
+    background: var(--btc-panel);
+    border: 1px solid var(--btc-border);
+    border-radius: 10px;
+}
+
+.btc-overview-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--btc-border);
+    padding-top: 22px;
+    gap: 18px;
+}
+
+.btc-stat {
+    min-width: 0;
+    padding-right: 14px;
+    border-right: 1px solid var(--btc-border);
+}
+
+.btc-stat:last-child {
+    border-right: none;
+}
+
+.stat-label {
+    display: block;
+    color: #8297B0;
+    font-size: 10px;
+    letter-spacing: .8px;
+}
+
+.btc-stat strong {
+    display: block;
+    margin: 12px 0 7px;
+    color: #F4F7FC;
+    font-size: clamp(18px, 2vw, 25px);
+    overflow-wrap: anywhere;
+}
+
+.stat-description {
+    color: #8297B0;
+    font-size: 10px;
+}
+
+/* COUNTDOWN */
+
+.cycle-countdown-section {
+    background: linear-gradient(115deg, #102B48, #0D2036 65%);
+}
+
+.cycle-countdown-section > p {
+    color: #91A4BC;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.countdown-date {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 18px 0;
+    color: #8297B0;
+    font-size: 11px;
+}
+
+.countdown-date strong {
+    color: var(--btc-blue-light);
+    font-size: 13px;
+}
+
+.countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 100px));
+    gap: 12px;
+    padding: 20px 0;
+    border-top: 1px solid var(--btc-border);
+    border-bottom: 1px solid var(--btc-border);
+}
+
+.countdown-unit {
+    text-align: center;
+    padding: 15px 8px;
+    background: #132B45;
+    border: 1px solid #274664;
+    border-radius: 7px;
+}
+
+.countdown-unit strong {
+    display: block;
+    color: #E5F0FF;
+    font-size: 27px;
+    font-variant-numeric: tabular-nums;
+}
+
+.countdown-unit span {
+    display: block;
+    margin-top: 7px;
+    color: #8DA5C0;
+    font-size: 9px;
+    text-transform: uppercase;
+}
+
+.countdown-note {
+    color: #7188A2 !important;
+    font-size: 10px !important;
+}
+
+/* CHARTS */
+
+.chart-container {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    margin-top: 18px;
+    padding: 12px;
+    box-sizing: border-box;
+    background: #091827;
+    border: 1px solid #1C3855;
+    border-radius: 8px;
+}
+
+#btc-cycle-chart {
+    width: 100%;
+    height: 340px;
+}
+
+#btc-liquidity-chart {
+    width: 100%;
+    height: 260px;
+}
+
+.btc-cycle-timeline {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-top: 22px;
+}
+
+.timeline-item {
+    padding-left: 14px;
+    border-left: 2px solid #487BAF;
+}
+
+.timeline-year {
+    color: var(--btc-blue-light);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.timeline-item h3 {
+    color: #E9F1FC;
+    font-size: 13px;
+}
+
+.timeline-item p {
+    color: #8498B0;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.liquidity-insight {
+    color: #9BAEC4;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* TABLES */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background: #0D2036;
+    border: 1px solid var(--btc-border);
+    border-radius: 8px;
+}
+
+.intelligence-table {
+    width: 100%;
+    min-width: 600px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.intelligence-table th {
+    padding: 15px;
+    background: #10263F;
+    color: #8299B4;
+    font-size: 10px;
+    letter-spacing: .8px;
+    white-space: nowrap;
+}
+
+.intelligence-table td {
+    padding: 15px;
+    color: #B8C7D9;
+    font-size: 12px;
+    border-top: 1px solid var(--btc-border);
+}
+
+.intelligence-table td:first-child {
+    color: #EDF3FB;
+    font-weight: 600;
+}
+
+/* GENERATED INTELLIGENCE CONTENT */
+
+#la-predictor-section,
+#la-liquidity-section,
+#la-cycle-comparison-section,
+#la-altcoin-section,
+#la-alerts-section {
+    width: 100%;
+    min-width: 0;
+}
+
+.intel-panel,
+.la-panel {
+    padding: 20px;
+    background: #0A1B2E;
+    border: 1px solid var(--btc-border);
+    border-radius: 8px;
+    margin-top: 15px;
+}
+
+.intel-grid,
+.la-metric-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px;
+    margin: 17px 0;
+}
+
+.intel-stat,
+.la-metric {
+    padding: 17px;
+    background: #10263F;
+    border: 1px solid #254361;
+    border-radius: 7px;
+}
+
+.intel-stat span,
+.la-metric span {
+    display: block;
+    color: #8CA2BC;
+    font-size: 10px;
+}
+
+.intel-stat strong,
+.la-metric strong {
+    display: block;
+    margin-top: 10px;
+    color: #EAF3FF;
+    font-size: 21px;
+}
+
+.intel-progress,
+.la-progress {
+    height: 9px;
+    overflow: hidden;
+    margin: 15px 0;
+    background: #1B3047;
+    border-radius: 20px;
+}
+
+.intel-progress > div,
+.la-progress > div {
+    height: 100%;
+    background: linear-gradient(90deg, #2869AA, #55A9FF);
+    border-radius: inherit;
+    transition: width .4s ease;
+}
+
+.intel-muted,
+.la-muted {
+    color: #8298B1;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* ALERTS */
+
+#la-enable-notifications {
+    padding: 11px 16px;
+    background: #1C568A;
+    border: 1px solid #347AB5;
+    border-radius: 6px;
+    color: white;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+#la-enable-notifications:hover {
+    background: #276DA9;
+}
+
+#la-alert-list {
+    display: grid;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.la-alert,
+.alert-item {
+    padding: 14px;
+    background: #10263F;
+    border: 1px solid #254361;
+    border-radius: 7px;
+    color: #B9C9DC;
+    font-size: 12px;
+}
+
+/* FOOTER */
+
+.terminal-footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 35px;
+    padding: 22px 0;
+    border-top: 1px solid var(--btc-border);
+    color: #71869F;
+    font-size: 11px;
+}
+
+.footer-brand {
+    color: #A9C8EA;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.footer-disclaimer {
+    max-width: 600px;
+    line-height: 1.7;
+}
+
+.footer-bottom {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding-top: 14px;
+    border-top: 1px solid #1A3048;
+    color: #536D87;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .bull-run-main {
+        padding: 27px;
+    }
+
+    .btc-overview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .btc-stat:nth-child(2) {
+        border-right: none;
+    }
+
+    .btc-cycle-timeline {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 760px) {
+    .bull-run-layout {
+        display: block;
+    }
+
+    .bull-run-sidebar {
+        position: relative;
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+    }
+
+    .sidebar-brand {
+        margin-bottom: 20px;
+    }
+
+    .sidebar-bottom {
+        margin-top: 18px;
+    }
+
+    .bull-run-main {
+        padding: 22px 15px;
+    }
+
+    .bull-run-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .bitcoin-intel-nav {
+        margin-bottom: 20px;
+    }
+
+    .btc-market-overview,
+    .cycle-countdown-section,
+    .cycle-analysis-section,
+    .liquidity-section,
+    .intel-workspace-section {
+        padding: 17px;
+    }
+
+    .countdown-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 7px;
+    }
+
+    .countdown-unit {
+        padding: 12px 5px;
+    }
+
+    .countdown-unit strong {
+        font-size: 21px;
+    }
+
+    #btc-cycle-chart {
+        height: 260px;
+    }
+
+    .intel-grid,
+    .la-metric-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .terminal-footer {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 420px) {
+    .btc-overview-grid,
+    .btc-cycle-timeline,
+    .intel-grid,
+    .la-metric-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .btc-stat {
+        border-right: none;
+        border-bottom: 1px solid var(--btc-border);
+        padding-bottom: 13px;
+    }
+
+    .btc-stat:last-child {
+        border-bottom: none;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
