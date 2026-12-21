@@ -1,148 +1,97 @@
 ﻿
-
+```html
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta name="theme-color" content="#080A0D">
     <title>Liquidity Atlas | Market Terminal</title>
 
-    <!-- Stylesheets -->
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/dashboard.css">
     <link rel="stylesheet" href="css/theme.css">
     <link rel="stylesheet" href="css/atlas-ai.css">
-
-    <!-- SOLID NAVY HERO DESIGN -->
-    <style>
-        .dashboard-hero {
-            background: #0B1F3A !important;
-            background-image: none !important;
-            border: 1px solid #203A5B;
-            box-shadow: none;
-        }
-
-        .dashboard-hero::before,
-        .dashboard-hero::after {
-            background: none !important;
-            background-image: none !important;
-            box-shadow: none !important;
-            opacity: 0 !important;
-        }
-
-        .dashboard-hero .hero-content,
-        .dashboard-hero .hero-decoration,
-        .dashboard-hero .hero-chart-label,
-        .dashboard-hero .hero-chart-caption {
-            background-image: none !important;
-        }
-
-        .dashboard-hero h1,
-        .dashboard-hero .eyebrow,
-        .dashboard-hero .hero-description,
-        .dashboard-hero .hero-highlights,
-        .dashboard-hero .hero-chart-label,
-        .dashboard-hero .hero-chart-caption,
-        .dashboard-hero .hero-date {
-            color: #F3F6FB;
-        }
-
-        .dashboard-hero h1 span {
-            color: #8FB5E8;
-        }
-    </style>
-
-    <!-- Lightweight Charts -->
-    <script src="https://unpkg.com/lightweight-charts@4.2.2/dist/lightweight-charts.standalone.production.js"></script>
 </head>
 
-<body class="terminal-body" style="visibility: hidden;">
+<body class="terminal-body" style="visibility:hidden">
 
-    <div class="terminal-layout">
+<div class="terminal-layout">
 
-        <!-- SIDEBAR -->
-        <aside class="sidebar" id="sidebar">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
 
-            <a href="dashboard.html" class="brand">
-                <span class="brand-icon">L</span>
-                <span>LIQUIDITY <strong>ATLAS</strong></span>
+        <div class="brand">
+            <span class="brand-icon">L</span>
+            <span>LIQUIDITY <strong>ATLAS</strong></span>
+        </div>
+
+        <p class="sidebar-label">WORKSPACE</p>
+
+        <nav class="sidebar-nav" aria-label="Main navigation">
+
+            <a href="dashboard.html" class="nav-link active" aria-current="page">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Dashboard</span>
             </a>
 
-            <div class="sidebar-label">WORKSPACE</div>
+            <a href="market-explorer.html" class="nav-link">
+                <i data-lucide="compass"></i>
+                <span>Market Explorer</span>
+            </a>
 
-            <nav class="sidebar-nav" id="primary-navigation">
+            <a href="instrument.html" class="nav-link">
+                <i data-lucide="chart-no-axes-combined"></i>
+                <span>Instruments</span>
+            </a>
 
-                <a href="dashboard.html" class="nav-link active" data-section="dashboard">
-                    <span><i data-lucide="layout-dashboard" aria-hidden="true"></i></span>
-                    Dashboard
-                </a>
+            <a href="market-intelligence.html" class="nav-link">
+                <i data-lucide="activity"></i>
+                <span>Market Intelligence</span>
+            </a>
 
-                <a href="market-explorer.html" class="nav-link" data-section="market-explorer">
-                    <span><i data-lucide="compass" aria-hidden="true"></i></span>
-                    Market Explorer
-                </a>
+            <a href="education.html" class="nav-link">
+                <i data-lucide="graduation-cap"></i>
+                <span>Atlas Education</span>
+            </a>
 
-                <a href="instrument.html" class="nav-link" data-section="instrument">
-                    <span><i data-lucide="sliders-horizontal" aria-hidden="true"></i></span>
-                    Instrument Learning
-                </a>
+            <a href="bitcoin-bull-run.html" class="nav-link">
+                <i data-lucide="bitcoin"></i>
+                <span>Bitcoin Bull Run</span>
+            </a>
 
-                <a href="instrument.html?market=forex&amp;tab=liquidity"
-                    class="nav-link" data-section="liquidity">
-                    <span><i data-lucide="droplets" aria-hidden="true"></i></span>
-                    Liquidity Analysis
-                </a>
+            <a href="web3-opportunities.html" class="nav-link">
+                <i data-lucide="layers"></i>
+                <span>Web3 Opportunities</span>
+            </a>
 
-                <a href="market-explorer.html" class="nav-link">
-                    <span><i data-lucide="bar-chart-2" aria-hidden="true"></i></span>
-                    Market Analytics
-                </a>
+        </nav>
 
-                <a href="market-intelligence.html" class="nav-link">
-                    <span><i data-lucide="activity" aria-hidden="true"></i></span>
-                    Market Intelligence
-                </a>
+        <div class="sidebar-bottom">
 
-                <a href="education.html" class="nav-link" data-section="education">
-                    <span><i data-lucide="graduation-cap" aria-hidden="true"></i></span>
-                    Atlas Education
-                </a>
-
-                <a href="market-knowledge.html" class="nav-link">
-                    <span>▤</span>
-                    Market Knowledge
-                </a>
-
-                <a href="bitcoin-bull-run.html" class="nav-link">
-                    <span><i data-lucide="bitcoin" aria-hidden="true"></i></span>
-                    Bitcoin Bull Run
-                </a>
-
-            </nav>
-
-            <div class="sidebar-bottom">
-
-                <a href="dashboard.html#profile-button" class="nav-link">
-                    <span><i data-lucide="user" aria-hidden="true"></i></span>
-                    My Profile
-                </a>
-
-                <button id="logout-button" class="logout-button" type="button">
-                    <i data-lucide="log-out" aria-hidden="true"></i>
-                    Sign Out
-                </button>
-
+            <div class="sidebar-user">
+                <span class="avatar">U</span>
+                <div class="sidebar-user-copy">
+                    <strong id="user-name">User</strong>
+                    <small>Atlas account</small>
+                </div>
             </div>
 
-        </aside>
+            <button id="logout-button" class="logout-button" type="button">
+                <i data-lucide="log-out"></i>
+                <span>Sign Out</span>
+            </button>
 
-        <!-- MAIN AREA -->
-        <div class="main-area">
+        </div>
 
-            <!-- TOPBAR -->
-            <header class="terminal-topbar">
+    </aside>
+
+    <!-- MAIN AREA -->
+    <div class="main-area">
+
+        <header class="terminal-topbar">
+
+            <div class="topbar-left">
 
                 <button
                     id="menu-toggle"
@@ -150,417 +99,356 @@
                     type="button"
                     aria-expanded="false"
                     aria-controls="sidebar"
-                    aria-label="Toggle navigation">
+                    aria-label="Open navigation">
 
-                    <i data-lucide="menu" aria-hidden="true"></i>
+                    <i data-lucide="menu"></i>
 
                 </button>
 
                 <div class="breadcrumb">
-                    Workspace / <strong>Dashboard</strong>
-                </div>
-
-                <div class="topbar-right">
-
-                    <button
-                        class="theme-toggle"
-                        type="button"
-                        aria-pressed="false">
-                    </button>
-
-                    <span class="market-status">
-                        <span class="status-dot"></span>
-                        Market Overview
-                    </span>
-
-                    <div class="profile-button" id="profile-button">
-                        <span class="avatar">U</span>
-                        <span id="user-name">User</span>
-                    </div>
-
-                </div>
-
-            </header>
-
-            <!-- DASHBOARD CONTENT -->
-            <main class="dashboard-content">
-
-                <!-- DASHBOARD HERO -->
-                <section class="dashboard-hero">
-
-                    <div class="hero-content">
-
-                        <p class="eyebrow">
-                            LIQUIDITY ATLAS · MARKET INTELLIGENCE
-                        </p>
-
-                        <h1>
-                            Markets Move to Find <span>Liquidity.</span>
-                        </h1>
-
-                        <p class="hero-description">
-                            Understand the forces behind every market movement.
-                            Explore liquidity, analyse price action and discover
-                            what drives financial markets.
-                        </p>
-
-                        <div class="hero-highlights">
-                            <span>Market Intelligence</span>
-                            <span>Liquidity Analysis</span>
-                            <span>Financial Education</span>
-                        </div>
-
-                    </div>
-
-                    <!-- Decorative candlestick illustration -->
-                    <div class="hero-decoration">
-
-                        <div class="hero-chart-label">
-                            MARKET STRUCTURE
-                        </div>
-
-                        <div class="hero-candles">
-
-                            <i class="candle red" style="--wick: 58px; --body: 25px;"></i>
-                            <i class="candle green" style="--wick: 76px; --body: 36px;"></i>
-                            <i class="candle green" style="--wick: 62px; --body: 29px;"></i>
-                            <i class="candle red" style="--wick: 88px; --body: 32px;"></i>
-                            <i class="candle green" style="--wick: 72px; --body: 40px;"></i>
-                            <i class="candle green" style="--wick: 95px; --body: 43px;"></i>
-                            <i class="candle red" style="--wick: 65px; --body: 24px;"></i>
-                            <i class="candle green" style="--wick: 82px; --body: 38px;"></i>
-                            <i class="candle green" style="--wick: 70px; --body: 31px;"></i>
-
-                        </div>
-
-                        <div class="hero-chart-caption">
-                            PRICE ACTION · LIQUIDITY · MARKET FLOW
-                        </div>
-
-                    </div>
-
-                    <div class="hero-date" id="current-date"></div>
-
-                </section>
-
-                <!-- MARKET SUMMARY -->
-                <section class="overview-grid">
-
-                    <article class="overview-card">
-                        <span class="card-label">CRYPTO MARKET</span>
-                        <h2 id="crypto-market-value">Loading...</h2>
-                        <p class="card-note">Market information</p>
-                    </article>
-
-                    <article class="overview-card">
-                        <span class="card-label">FOREX MARKET</span>
-                        <h2>Global FX</h2>
-                        <p class="card-note">Currency markets</p>
-                    </article>
-
-                    <article class="overview-card">
-                        <span class="card-label">STOCK MARKET</span>
-                        <h2>Equities</h2>
-                        <p class="card-note">Global stock markets</p>
-                    </article>
-
-                    <article class="overview-card">
-                        <span class="card-label">COMMODITIES</span>
-                        <h2>Gold &amp; Oil</h2>
-                        <p class="card-note">Commodity markets</p>
-                    </article>
-
-                </section>
-
-                <!-- CHART AND MARKET SNAPSHOT -->
-                <section class="dashboard-grid">
-
-                    <!-- BITCOIN CHART -->
-                    <article class="panel chart-panel">
-
-                        <div class="panel-heading">
-
-                            <div>
-                                <h2>Bitcoin Market Performance</h2>
-                                <p class="muted">7-day historical price action</p>
-                            </div>
-
-                            <span class="data-badge">BTC / USD</span>
-
-                        </div>
-
-                        <div class="chart-container">
-                            <div id="market-chart"></div>
-                        </div>
-
-                        <p class="data-disclaimer">
-                            Historical data is informational and does not predict future prices.
-                        </p>
-
-                    </article>
-
-                    <!-- MARKET SNAPSHOT -->
-                    <article class="panel market-panel">
-
-                        <div class="panel-heading">
-
-                            <div>
-                                <h2>Market Snapshot</h2>
-                                <p class="muted">Selected crypto assets</p>
-                            </div>
-
-                        </div>
-
-                        <div id="market-snapshot">
-                            <p class="muted">Loading market data...</p>
-                        </div>
-
-                    </article>
-
-                </section>
-
-                <!-- ASSET TABLE -->
-                <section class="panel asset-panel">
-
-                    <div class="panel-heading">
-
-                        <div>
-                            <h2>Top Market Assets</h2>
-                            <p class="muted">Live data where available</p>
-                        </div>
-
-                        <span class="data-badge">CRYPTO</span>
-
-                    </div>
-
-                    <div class="table-wrapper">
-
-                        <table>
-
-                            <thead>
-                                <tr>
-                                    <th>ASSET</th>
-                                    <th>PRICE (USD)</th>
-                                    <th>24H CHANGE</th>
-                                    <th>MARKET CAP</th>
-                                    <th>STATUS</th>
-                                </tr>
-                            </thead>
-
-                            <tbody id="asset-table-body">
-                                <tr>
-                                    <td colspan="5">Loading market data...</td>
-                                </tr>
-                            </tbody>
-
-                        </table>
-
-                    </div>
-
-                    <p class="data-disclaimer">
-                        Prices and market metrics are supplied by the connected data provider.
-                    </p>
-
-                </section>
-
-                <!-- LIQUIDITY TOOLS HEADING -->
-                <section class="section-heading">
-
-                    <div>
-                        <p class="eyebrow">ANALYTICAL TOOLS</p>
-                        <h2>Liquidity Intelligence</h2>
-                    </div>
-
-                </section>
-
-                <!-- LIQUIDITY TOOLS -->
-                <section class="tools-grid">
-
-                    <article class="tool-card">
-                        <div class="tool-icon">
-                            <i data-lucide="arrow-left-right" aria-hidden="true"></i>
-                        </div>
-
-                        <h3>Spread Calculator</h3>
-
-                        <p>
-                            Calculate bid-ask spreads and percentage spreads.
-                        </p>
-
-                        <a href="instrument.html?market=forex&amp;tab=liquidity">
-                            Explore tool →
-                        </a>
-
-                    </article>
-
-                    <article class="tool-card">
-                        <div class="tool-icon">
-                            <i data-lucide="bar-chart-3" aria-hidden="true"></i>
-                        </div>
-
-                        <h3>Volume Analysis</h3>
-
-                        <p>
-                            Understand trading activity and market volume.
-                        </p>
-
-                        <a href="market-explorer.html">
-                            Explore tool →
-                        </a>
-
-                    </article>
-
-                    <article class="tool-card">
-                        <div class="tool-icon">
-                            <i data-lucide="layers" aria-hidden="true"></i>
-                        </div>
-
-                        <h3>Market Depth</h3>
-
-                        <p>
-                            Learn about order books, bids and asks.
-                        </p>
-
-                        <a href="instrument.html?market=forex&amp;tab=liquidity">
-                            Explore tool →
-                        </a>
-
-                    </article>
-
-                </section>
-
-                <!-- FOOTER -->
-                <footer class="terminal-footer">
-
-                    <span>© 2026 Liquidity Atlas</span>
-
-                    <span>
-                        Educational and market intelligence platform
-                    </span>
-
-                </footer>
-
-            </main>
-
-        </div>
-
-    </div>
-
-    <!-- ATLAS AI FLOATING CHAT BUTTON -->
-    <button
-        id="atlas-ai-launcher"
-        class="atlas-ai-launcher"
-        type="button"
-        aria-label="Open Atlas AI assistant"
-        aria-expanded="false"
-        aria-controls="atlas-ai-panel">
-
-        ✦
-
-    </button>
-
-    <!-- ATLAS AI CHAT PANEL -->
-    <section
-        id="atlas-ai-panel"
-        class="atlas-ai-panel"
-        aria-label="Atlas AI chat"
-        hidden>
-
-        <!-- CHAT HEADER -->
-        <header class="atlas-ai-header">
-
-            <div class="atlas-ai-brand">
-
-                <div class="atlas-ai-logo">✦</div>
-
-                <div class="atlas-ai-heading">
-                    <h3>Atlas AI</h3>
-                    <p>Financial Intelligence Assistant</p>
+                    Workspace <span>/</span> <strong>Dashboard</strong>
                 </div>
 
             </div>
 
-            <div class="atlas-ai-header-actions">
+            <div class="topbar-right">
 
-                <button
-                    id="atlas-ai-close"
-                    type="button"
-                    aria-label="Close Atlas AI">
+                <span class="market-status">
+                    <span class="status-dot"></span>
+                    Market Terminal
+                </span>
 
-                    ×
-
-                </button>
+                <div class="profile-button">
+                    <span class="avatar">U</span>
+                    <span id="topbar-user-name">Account</span>
+                </div>
 
             </div>
 
         </header>
 
-        <!-- CHAT MESSAGES -->
-        <div
-            id="atlas-ai-messages"
-            class="atlas-ai-messages"
-            role="log"
-            aria-live="polite"
-            aria-relevant="additions">
+        <main class="dashboard-content">
 
-            <div class="atlas-ai-welcome">
+            <!-- HERO -->
+            <section class="dashboard-hero">
 
-                <h4>Welcome to Atlas AI.</h4>
+                <div class="hero-content">
 
-                <p>
-                    Your financial intelligence assistant. Ask questions about
-                    liquidity, forex, cryptocurrency, stocks, commodities,
-                    market structure and trading concepts.
+                    <p class="eyebrow">
+                        LIQUIDITY ATLAS / MARKET INTELLIGENCE
+                    </p>
+
+                    <h1>
+                        Markets move to find <span>liquidity.</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        Explore financial markets through price action,
+                        liquidity, participation and the forces driving
+                        market behaviour.
+                    </p>
+
+                    <div class="hero-highlights">
+                        <span>
+                            <i data-lucide="chart-no-axes-combined"></i>
+                            Price Action
+                        </span>
+
+                        <span>
+                            <i data-lucide="droplets"></i>
+                            Liquidity
+                        </span>
+
+                        <span>
+                            <i data-lucide="globe"></i>
+                            Global Markets
+                        </span>
+                    </div>
+
+                </div>
+
+                <div class="hero-mark" aria-hidden="true">
+                    <span class="hero-mark-line"></span>
+                    <span class="hero-mark-text">LA / 01</span>
+                </div>
+
+                <time class="hero-date" id="current-date"></time>
+
+            </section>
+
+            <!-- MARKETS TO WATCH -->
+            <section class="market-focus">
+
+                <div class="market-focus-heading">
+
+                    <div>
+                        <p class="eyebrow">MARKET FOCUS</p>
+                        <h2>Markets to watch</h2>
+                    </div>
+
+                    <span class="section-note">
+                        Select a market to update the chart
+                    </span>
+
+                </div>
+
+                <div class="focus-list">
+
+                    <button
+                        class="focus-item is-selected"
+                        type="button"
+                        data-symbol="OANDA:XAUUSD"
+                        data-label="Gold / US Dollar"
+                        aria-pressed="true">
+
+                        <span class="focus-index">01</span>
+
+                        <span class="focus-copy">
+                            <strong>Gold</strong>
+                            <small>XAU/USD · Commodities</small>
+                        </span>
+
+                        <span class="focus-tag">FEATURED</span>
+
+                    </button>
+
+                    <button
+                        class="focus-item"
+                        type="button"
+                        data-symbol="OANDA:EURUSD"
+                        data-label="Euro / US Dollar"
+                        aria-pressed="false">
+
+                        <span class="focus-index">02</span>
+
+                        <span class="focus-copy">
+                            <strong>EUR/USD</strong>
+                            <small>Forex · Major pair</small>
+                        </span>
+
+                        <i data-lucide="arrow-up-right"></i>
+
+                    </button>
+
+                    <button
+                        class="focus-item"
+                        type="button"
+                        data-symbol="SP:SPX"
+                        data-label="S&P 500"
+                        aria-pressed="false">
+
+                        <span class="focus-index">03</span>
+
+                        <span class="focus-copy">
+                            <strong>S&amp;P 500</strong>
+                            <small>Equities · US index</small>
+                        </span>
+
+                        <i data-lucide="arrow-up-right"></i>
+
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- PROFESSIONAL CANDLESTICK CHART -->
+            <section class="panel chart-panel">
+
+                <div class="chart-heading">
+
+                    <div>
+                        <p class="eyebrow">MARKET CHART</p>
+
+                        <h2 id="chart-instrument-title">
+                            Gold / US Dollar
+                        </h2>
+
+                        <p class="muted">
+                            Interactive candlestick chart
+                        </p>
+                    </div>
+
+                    <div class="chart-controls">
+
+                        <label class="visually-hidden" for="chart-symbol">
+                            Select market
+                        </label>
+
+                        <select id="chart-symbol">
+                            <option value="OANDA:XAUUSD">Gold · XAU/USD</option>
+                            <option value="OANDA:EURUSD">EUR/USD</option>
+                            <option value="SP:SPX">S&amp;P 500</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="chart-toolbar">
+
+                    <button type="button" class="timeframe-button" data-interval="15">
+                        15m
+                    </button>
+
+                    <button type="button" class="timeframe-button" data-interval="60">
+                        1H
+                    </button>
+
+                    <button type="button" class="timeframe-button is-active" data-interval="240">
+                        4H
+                    </button>
+
+                    <button type="button" class="timeframe-button" data-interval="D">
+                        1D
+                    </button>
+
+                    <button type="button" class="timeframe-button" data-interval="W">
+                        1W
+                    </button>
+
+                    <span class="chart-toolbar-note">
+                        Candlesticks · Volume
+                    </span>
+
+                </div>
+
+                <div class="chart-frame">
+
+                    <div id="market-chart" aria-label="Interactive candlestick chart">
+
+                        <div class="chart-loading">
+                            Loading market chart...
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <p class="data-disclaimer">
+                    Market data is supplied by TradingView. Availability and
+                    pricing depend on the selected data feed. Information is
+                    educational and does not constitute investment advice.
                 </p>
 
+            </section>
+
+            <footer class="terminal-footer">
+
+                <span>© 2026 Liquidity Atlas</span>
+
+                <span>
+                    Financial education and market intelligence
+                </span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</div>
+
+<!-- ATLAS AI LAUNCHER -->
+<button
+    id="atlas-ai-launcher"
+    class="atlas-ai-launcher"
+    type="button"
+    aria-label="Open Atlas AI assistant"
+    aria-expanded="false"
+    aria-controls="atlas-ai-panel">
+
+    ✦
+
+</button>
+
+<!-- ATLAS AI PANEL -->
+<section
+    id="atlas-ai-panel"
+    class="atlas-ai-panel"
+    aria-label="Atlas AI chat"
+    hidden>
+
+    <header class="atlas-ai-header">
+
+        <div class="atlas-ai-brand">
+            <div class="atlas-ai-logo">✦</div>
+
+            <div class="atlas-ai-heading">
+                <h3>Atlas AI</h3>
+                <p>Financial Intelligence Assistant</p>
             </div>
-
         </div>
 
-        <!-- CHAT INPUT -->
-        <div class="atlas-ai-input-area">
+        <div class="atlas-ai-header-actions">
+            <button
+                id="atlas-ai-close"
+                type="button"
+                aria-label="Close Atlas AI">
+                ×
+            </button>
+        </div>
 
-            <form id="atlas-ai-form" class="atlas-ai-form">
+    </header>
 
-                <textarea
-                    id="atlas-ai-input"
-                    placeholder="Ask Atlas AI anything..."
-                    rows="1"
-                    maxlength="4000"
-                    aria-label="Your message"
-                    required></textarea>
+    <div
+        id="atlas-ai-messages"
+        class="atlas-ai-messages"
+        role="log"
+        aria-live="polite"
+        aria-relevant="additions">
 
-                <button
-                    id="atlas-ai-send"
-                    class="atlas-ai-send"
-                    type="submit"
-                    aria-label="Send message">
+        <div class="atlas-ai-welcome">
+            <h4>Welcome to Atlas AI.</h4>
 
-                    ↑
-
-                </button>
-
-            </form>
-
-            <p class="atlas-ai-disclaimer">
-                AI-generated information. Verify market data before making decisions.
+            <p>
+                Your financial intelligence assistant. Ask questions about
+                liquidity, forex, cryptocurrency, stocks, commodities,
+                market structure and trading concepts.
             </p>
-
         </div>
 
-    </section>
+    </div>
 
-    <!-- MOBILE SIDEBAR OVERLAY -->
-    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    <div class="atlas-ai-input-area">
 
-    <!-- JAVASCRIPT -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+        <form id="atlas-ai-form" class="atlas-ai-form">
 
-    <script type="module" src="js/dashboard-guard.js"></script>
-    <script type="module" src="js/dashboard.js"></script>
-    <script type="module" src="js/atlas-ai.js"></script>
+            <textarea
+                id="atlas-ai-input"
+                placeholder="Ask Atlas AI anything..."
+                rows="1"
+                maxlength="4000"
+                aria-label="Your message"
+                required></textarea>
 
-    <script src="js/theme.js"></script>
+            <button
+                id="atlas-ai-send"
+                class="atlas-ai-send"
+                type="submit"
+                aria-label="Send message">
+                ↑
+            </button>
+
+        </form>
+
+        <p class="atlas-ai-disclaimer">
+            AI-generated information. Verify market data before making decisions.
+        </p>
+
+    </div>
+
+</section>
+
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<script type="module" src="js/dashboard-guard.js"></script>
+<script type="module" src="js/dashboard.js"></script>
+<script type="module" src="js/atlas-ai.js"></script>
+<script src="js/theme.js"></script>
 
 </body>
 </html>
+```

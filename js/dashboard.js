@@ -3,7 +3,7 @@
 import { supabase } from "./supabase.js";
 
 // =========================================
-// DOM ELEMENTS
+// ELEMENTS
 // =========================================
 
 const sidebar = document.getElementById("sidebar");
@@ -11,80 +11,113 @@ const menuToggle = document.getElementById("menu-toggle");
 const sidebarOverlay = document.getElementById("sidebar-overlay");
 
 const userName = document.getElementById("user-name");
+const topbarUserName = document.getElementById("topbar-user-name");
 const currentDate = document.getElementById("current-date");
 
-const snapshot = document.getElementById("market-snapshot");
-const assetTable = document.getElementById("asset-table-body");
-const cryptoMarketValue = document.getElementById("crypto-market-value");
-
 const chartContainer = document.getElementById("market-chart");
+const chartTitle = document.getElementById("chart-instrument-title");
+const symbolSelect = document.getElementById("chart-symbol");
+
+const timeframeButtons = [
+    ...document.querySelectorAll(".timeframe-button")
+];
+
+const focusButtons = [
+    ...document.querySelectorAll(".focus-item")
+];
 
 // =========================================
-// API CONFIGURATION
+// CHART SETTINGS
 // =========================================
 
-const API_BASE = "https://api.coingecko.com/api/v3";
+let selectedSymbol = "OANDA:XAUUSD";
+let selectedInterval = "240";
 
-let marketChart = null;
-let candleSeries = null;
+const instrumentNames = {
+    "OANDA:XAUUSD": "Gold / US Dollar",
+    "OANDA:EURUSD": "Euro / US Dollar",
+    "SP:SPX": "S&P 500"
+};
+
+let chartRequest = 0;
 
 // =========================================
 // DATE
 // =========================================
 
 if (currentDate) {
-    currentDate.textContent = new Date().toLocaleDateString(
-        "en-US",
-        {
-            weekday: "long",
-            year: "numeric",
-            month: "long",
-            day: "numeric"
-        }
-    );
+    currentDate.textContent = new Intl.DateTimeFormat("en-NG", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+    }).format(new Date());
 }
 
 // =========================================
-// USER INFORMATION
+// USER SESSION
 // =========================================
 
 async function loadUser() {
+    try {
+        const { data, error } = await supabase.auth.getUser();
 
-    const { data, error } = await supabase.auth.getUser();
+        if (error || !data?.user) {
+            return;
+        }
 
-    if (error || !data.user) {
-        return;
-    }
+        const user = data.user;
 
-    const user = data.user;
+        const name =
+            user.user_metadata?.full_name ||
+            user.user_metadata?.name ||
+            user.email?.split("@")[0] ||
+            "User";
 
-    const name =
-        user.user_metadata?.full_name ||
-        user.user_metadata?.name ||
-        user.email?.split("@")[0] ||
-        "User";
+        if (userName) {
+            userName.textContent = name;
+        }
 
-    if (userName) {
-        userName.textContent = name;
+        if (topbarUserName) {
+            topbarUserName.textContent = name;
+        }
+
+    } catch (error) {
+        console.error("Unable to load account information:", error);
     }
 }
 
 // =========================================
-// LOGOUT
+// SIGN OUT
 // =========================================
 
 document.getElementById("logout-button")?.addEventListener(
     "click",
     async () => {
+        const button = document.getElementById("logout-button");
 
-        const { error } = await supabase.auth.signOut();
-
-        if (error) {
-            alert("Unable to sign out. Please try again.");
-            return;
+        if (button) {
+            button.disabled = true;
         }
 
-        window.location.replace("login.html");
+        try {
+            const { error } = await supabase.auth.signOut();
+
+            if (error) {
+                throw error;
+            }
+
+            window.location.replace("login.html");
+
+        } catch (error) {
+            console.error("Sign out failed:", error);
+
+            alert("Unable to sign out. Please try again.");
+
+            if (button) {
+                button.disabled = false;
+            }
+        }
     }
 );
 
@@ -92,455 +125,231 @@ document.getElementById("logout-button")?.addEventListener(
 // MOBILE SIDEBAR
 // =========================================
 
-menuToggle?.addEventListener("click", () => {
+function openSidebar() {
+    if (!sidebar) return;
 
-    const isOpen = sidebar.classList.toggle("open");
+    sidebar.classList.add("open");
+    sidebarOverlay?.classList.add("open");
 
-    sidebarOverlay.classList.toggle("open", isOpen);
+    menuToggle?.setAttribute("aria-expanded", "true");
+    menuToggle?.setAttribute("aria-label", "Close navigation");
 
-    menuToggle.setAttribute("aria-expanded", String(isOpen));
-
-    menuToggle.setAttribute(
-        "aria-label",
-        isOpen ? "Close navigation" : "Open navigation"
-    );
-
-});
+    document.body.classList.add("sidebar-open");
+}
 
 function closeSidebar() {
-
     sidebar?.classList.remove("open");
-
     sidebarOverlay?.classList.remove("open");
 
     menuToggle?.setAttribute("aria-expanded", "false");
-
     menuToggle?.setAttribute("aria-label", "Open navigation");
+
+    document.body.classList.remove("sidebar-open");
 }
+
+menuToggle?.addEventListener("click", () => {
+    const isOpen = sidebar?.classList.contains("open");
+
+    if (isOpen) {
+        closeSidebar();
+    } else {
+        openSidebar();
+    }
+});
 
 sidebarOverlay?.addEventListener("click", closeSidebar);
 
-sidebar?.querySelectorAll("a").forEach((link) => {
+sidebar?.querySelectorAll("a").forEach(link => {
     link.addEventListener("click", closeSidebar);
 });
 
-// =========================================
-// FORMAT CURRENCY
-// =========================================
-
-function formatCurrency(value) {
-
-    return new Intl.NumberFormat("en-US", {
-        style: "currency",
-        currency: "USD",
-        maximumFractionDigits: 2
-    }).format(value);
-
-}
-
-// =========================================
-// FORMAT PERCENTAGE
-// =========================================
-
-function formatPercentage(value) {
-
-    const number = Number(value) || 0;
-
-    const sign = number > 0 ? "+" : "";
-
-    return `${sign}${number.toFixed(2)}%`;
-
-}
-
-// =========================================
-// ESCAPE EXTERNAL TEXT
-// =========================================
-
-function escapeHTML(value) {
-
-    return String(value).replace(/[&<>"']/g, character => {
-
-        const entities = {
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#39;"
-        };
-
-        return entities[character];
-
-    });
-
-}
-
-// =========================================
-// MARKET SNAPSHOT
-// =========================================
-
-function displaySnapshot(assets) {
-
-    if (!snapshot) return;
-
-    snapshot.innerHTML = assets.map(asset => {
-
-        const change = asset.price_change_percentage_24h || 0;
-
-        const changeClass = change >= 0 ? "positive" : "negative";
-
-        const symbol = escapeHTML(asset.symbol.toUpperCase());
-
-        const name = escapeHTML(asset.name);
-
-        return `
-            <div class="snapshot-item">
-
-                <div class="asset-name">
-
-                    <span class="asset-symbol">
-                        ${symbol.slice(0, 1)}
-                    </span>
-
-                    <div>
-                        <strong>${name}</strong>
-                        <small>${symbol}</small>
-                    </div>
-
-                </div>
-
-                <div class="asset-price">
-
-                    <strong>${formatCurrency(asset.current_price)}</strong>
-
-                    <small class="${changeClass}">
-                        ${formatPercentage(change)}
-                    </small>
-
-                </div>
-
-            </div>
-        `;
-
-    }).join("");
-
-}
-
-// =========================================
-// MARKET TABLE
-// =========================================
-
-function displayAssetTable(assets) {
-
-    if (!assetTable) return;
-
-    assetTable.innerHTML = assets.map(asset => {
-
-        const change = asset.price_change_percentage_24h || 0;
-
-        const changeClass = change >= 0 ? "positive" : "negative";
-
-        const name = escapeHTML(asset.name);
-
-        const symbol = escapeHTML(asset.symbol.toUpperCase());
-
-        return `
-            <tr>
-
-                <td class="coin-cell">
-                    ${name}
-                    <small>${symbol}</small>
-                </td>
-
-                <td>${formatCurrency(asset.current_price)}</td>
-
-                <td class="${changeClass}">
-                    ${formatPercentage(change)}
-                </td>
-
-                <td>
-                    ${formatCurrency(asset.market_cap)}
-                </td>
-
-                <td class="positive">
-                    Available
-                </td>
-
-            </tr>
-        `;
-
-    }).join("");
-
-}
-
-// =========================================
-// LOAD CRYPTOCURRENCY MARKET DATA
-// =========================================
-
-async function loadMarketData() {
-
-    try {
-
-        const response = await fetch(
-            `${API_BASE}/coins/markets?vs_currency=usd&ids=bitcoin,ethereum,solana&order=market_cap_desc&per_page=3&page=1&sparkline=false&price_change_percentage=24h`
-        );
-
-        if (!response.ok) {
-            throw new Error("Market data unavailable");
-        }
-
-        const assets = await response.json();
-
-        if (!Array.isArray(assets) || assets.length === 0) {
-            throw new Error("No market data returned");
-        }
-
-        displaySnapshot(assets);
-
-        displayAssetTable(assets);
-
-    } catch (error) {
-
-        console.error("Market API error:", error);
-
-        if (snapshot) {
-            snapshot.textContent = "Market data temporarily unavailable.";
-        }
-
-        if (assetTable) {
-            assetTable.innerHTML = `
-                <tr>
-                    <td colspan="5">
-                        Unable to retrieve market information.
-                    </td>
-                </tr>
-            `;
-        }
-
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        closeSidebar();
     }
-
-}
-
-// =========================================
-// LOAD GLOBAL CRYPTO MARKET CAPITALIZATION
-// =========================================
-
-async function loadGlobalMarketData() {
-
-    try {
-
-        const response = await fetch(`${API_BASE}/global`);
-
-        if (!response.ok) {
-            throw new Error("Global market data unavailable");
-        }
-
-        const data = await response.json();
-
-        const marketCap = data.data.total_market_cap.usd;
-
-        if (cryptoMarketValue) {
-            cryptoMarketValue.textContent = formatCurrency(marketCap);
-        }
-
-    } catch (error) {
-
-        console.error("Global market error:", error);
-
-        if (cryptoMarketValue) {
-            cryptoMarketValue.textContent = "Unavailable";
-        }
-
-    }
-
-}
-
-// =========================================
-// INITIALIZE BITCOIN CANDLESTICK CHART
-// =========================================
-
-function initializeBitcoinChart() {
-
-    if (!chartContainer) {
-        throw new Error("Bitcoin chart container not found");
-    }
-
-    if (!window.LightweightCharts) {
-        throw new Error("Lightweight Charts library unavailable");
-    }
-
-    // Create chart
-
-    marketChart = LightweightCharts.createChart(chartContainer, {
-
-        width: chartContainer.clientWidth,
-
-        height: chartContainer.clientHeight || 280,
-
-        layout: {
-            background: {
-                type: LightweightCharts.ColorType.Solid,
-                color: "#142238"
-            },
-
-            textColor: "#91a3ba"
-        },
-
-        grid: {
-            vertLines: {
-                color: "#253750"
-            },
-
-            horzLines: {
-                color: "#253750"
-            }
-        },
-
-        rightPriceScale: {
-            borderColor: "#253750"
-        },
-
-        timeScale: {
-            borderColor: "#253750",
-            timeVisible: true,
-            secondsVisible: false
-        },
-
-        crosshair: {
-            mode: LightweightCharts.CrosshairMode.Normal
-        },
-
-        localization: {
-            priceFormatter: price =>
-                "$" + Number(price).toLocaleString("en-US", {
-                    maximumFractionDigits: 0
-                })
-        }
-
-    });
-
-    // Create candlestick series
-
-    candleSeries = marketChart.addCandlestickSeries({
-
-        upColor: "#20c997",
-
-        downColor: "#f06b78",
-
-        borderUpColor: "#20c997",
-
-        borderDownColor: "#f06b78",
-
-        wickUpColor: "#20c997",
-
-        wickDownColor: "#f06b78"
-
-    });
-
-}
-
-// =========================================
-// LOAD BITCOIN OHLC DATA
-// =========================================
-
-async function loadBitcoinChart() {
-
-    try {
-
-        if (!marketChart) {
-            initializeBitcoinChart();
-        }
-
-        const response = await fetch(
-            `${API_BASE}/coins/bitcoin/ohlc?vs_currency=usd&days=7`
-        );
-
-        if (!response.ok) {
-            throw new Error("Bitcoin OHLC data unavailable");
-        }
-
-        const data = await response.json();
-
-        if (!Array.isArray(data) || data.length === 0) {
-            throw new Error("No Bitcoin candlestick data returned");
-        }
-
-        // Convert CoinGecko OHLC data into chart format
-
-        const candles = data.map(item => {
-
-            const [
-                timestamp,
-                open,
-                high,
-                low,
-                close
-            ] = item;
-
-            return {
-                time: Math.floor(timestamp / 1000),
-                open: Number(open),
-                high: Number(high),
-                low: Number(low),
-                close: Number(close)
-            };
-
-        }).filter(candle => {
-
-            return (
-                Number.isFinite(candle.time) &&
-                Number.isFinite(candle.open) &&
-                Number.isFinite(candle.high) &&
-                Number.isFinite(candle.low) &&
-                Number.isFinite(candle.close)
-            );
-
-        }).sort((a, b) => a.time - b.time);
-
-        if (candles.length === 0) {
-            throw new Error("No valid candlestick data available");
-        }
-
-        // Display candlesticks
-
-        candleSeries.setData(candles);
-
-        // Automatically fit the chart to available data
-
-        marketChart.timeScale().fitContent();
-
-        console.log("Bitcoin candlestick chart loaded successfully.");
-
-    } catch (error) {
-
-        console.error("Bitcoin chart error:", error);
-
-        if (chartContainer) {
-            chartContainer.innerHTML = `
-                <p class="muted">
-                    Historical candlestick data is temporarily unavailable.
-                    Please try again later.
-                </p>
-            `;
-        }
-
-    }
-
-}
-
-// =========================================
-// RESPONSIVE CHART RESIZING
-// =========================================
+});
 
 window.addEventListener("resize", () => {
+    if (window.innerWidth > 820) {
+        closeSidebar();
+    }
+});
 
-    if (marketChart && chartContainer) {
+// =========================================
+// LOAD TRADINGVIEW LIBRARY
+// =========================================
 
-        marketChart.applyOptions({
-            width: chartContainer.clientWidth
-        });
-
+function loadTradingViewLibrary() {
+    if (window.TradingView?.widget) {
+        return Promise.resolve();
     }
 
+    return new Promise((resolve, reject) => {
+        const existingScript = document.querySelector(
+            'script[data-tradingview-loader="true"]'
+        );
+
+        if (existingScript) {
+            existingScript.addEventListener("load", resolve, {
+                once: true
+            });
+
+            existingScript.addEventListener("error", reject, {
+                once: true
+            });
+
+            return;
+        }
+
+        const script = document.createElement("script");
+
+        script.src = "https://s3.tradingview.com/tv.js";
+        script.async = true;
+        script.dataset.tradingviewLoader = "true";
+
+        script.onload = resolve;
+
+        script.onerror = () => {
+            reject(
+                new Error("TradingView library could not be loaded.")
+            );
+        };
+
+        document.head.appendChild(script);
+    });
+}
+
+// =========================================
+// RENDER MARKET CHART
+// =========================================
+
+async function renderMarketChart() {
+    if (!chartContainer) return;
+
+    const requestNumber = ++chartRequest;
+
+    chartContainer.innerHTML = `
+        <div class="chart-loading">
+            Loading ${instrumentNames[selectedSymbol]} chart...
+        </div>
+    `;
+
+    try {
+        await loadTradingViewLibrary();
+
+        if (requestNumber !== chartRequest) return;
+
+        if (!window.TradingView?.widget) {
+            throw new Error("TradingView chart library is unavailable.");
+        }
+
+        chartContainer.innerHTML = "";
+
+        new window.TradingView.widget({
+            autosize: true,
+            symbol: selectedSymbol,
+            interval: selectedInterval,
+            timezone: "Etc/UTC",
+            theme: "dark",
+            style: "1",
+            locale: "en",
+            enable_publishing: false,
+            allow_symbol_change: false,
+            hide_top_toolbar: false,
+            hide_legend: false,
+            hide_side_toolbar: false,
+            save_image: false,
+            calendar: false,
+            withdateranges: true,
+            details: false,
+            hotlist: false,
+            studies: [
+                "Volume@tv-basicstudies"
+            ],
+            support_host: "https://www.tradingview.com",
+            container_id: "market-chart"
+        });
+
+        if (chartTitle) {
+            chartTitle.textContent =
+                instrumentNames[selectedSymbol] || selectedSymbol;
+        }
+
+    } catch (error) {
+        console.error("Market chart error:", error);
+
+        if (requestNumber !== chartRequest) return;
+
+        chartContainer.innerHTML = `
+            <div class="chart-loading">
+                Chart unavailable. Check your internet connection and reload the page.
+            </div>
+        `;
+    }
+}
+
+// =========================================
+// SELECT MARKET
+// =========================================
+
+function setSelectedInstrument(symbol) {
+    if (!instrumentNames[symbol]) return;
+
+    selectedSymbol = symbol;
+
+    if (symbolSelect) {
+        symbolSelect.value = symbol;
+    }
+
+    focusButtons.forEach(button => {
+        const active = button.dataset.symbol === symbol;
+
+        button.classList.toggle("is-selected", active);
+
+        button.setAttribute(
+            "aria-pressed",
+            String(active)
+        );
+    });
+
+    renderMarketChart();
+}
+
+symbolSelect?.addEventListener("change", event => {
+    setSelectedInstrument(event.target.value);
+});
+
+focusButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        setSelectedInstrument(button.dataset.symbol);
+    });
+});
+
+// =========================================
+// TIMEFRAME SELECTION
+// =========================================
+
+timeframeButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        const interval = button.dataset.interval;
+
+        if (!interval || interval === selectedInterval) return;
+
+        selectedInterval = interval;
+
+        timeframeButtons.forEach(item => {
+            const active = item === button;
+
+            item.classList.toggle("is-active", active);
+
+            item.setAttribute(
+                "aria-pressed",
+                String(active)
+            );
+        });
+
+        renderMarketChart();
+    });
 });
 
 // =========================================
@@ -548,29 +357,16 @@ window.addEventListener("resize", () => {
 // =========================================
 
 async function initializeDashboard() {
-
     await loadUser();
-
-    await Promise.all([
-        loadMarketData(),
-        loadGlobalMarketData(),
-        loadBitcoinChart()
-    ]);
-
+    await renderMarketChart();
 }
-
-// =========================================
-// START DASHBOARD
-// =========================================
 
 initializeDashboard();
 
-// Refresh market information every 60 seconds
+// =========================================
+// INITIALIZE ICONS
+// =========================================
 
-setInterval(() => {
-
-    loadMarketData();
-
-    loadGlobalMarketData();
-
-}, 60000);
+if (window.lucide?.createIcons) {
+    window.lucide.createIcons();
+}

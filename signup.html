@@ -1,343 +1,210 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta name="theme-color" content="#090B0F">
     <title>Create Account | Liquidity Atlas</title>
 
-    <link rel="stylesheet" href="css/auth.css">
     <link rel="stylesheet" href="css/theme.css">
-
-    <style>
-        .brand-logo {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-            color: white;
-        }
-
-        .brand-icon {
-            width: 40px;
-            height: 40px;
-            flex-shrink: 0;
-        }
-
-        .brand-name {
-            font-size: 21px;
-            font-weight: 800;
-            letter-spacing: -0.7px;
-            color: #f8fafc;
-            white-space: nowrap;
-        }
-
-        .brand-name span {
-            color: #38bdf8;
-        }
-
-        .auth-icon {
-            width: 65px;
-            height: 65px;
-            margin: 0 auto 18px;
-        }
-
-        .auth-icon svg {
-            width: 100%;
-            height: 100%;
-        }
-
-        /* GOOGLE SIGNUP BUTTON */
-        .google-auth-button {
-            width: 100%;
-            min-height: 48px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            padding: 12px 18px;
-            margin-top: 22px;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            background: #ffffff;
-            color: #1e293b;
-            font-size: 15px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.2s, transform 0.2s;
-        }
-
-        .google-auth-button:hover {
-            background: #f1f5f9;
-            transform: translateY(-1px);
-        }
-
-        .google-auth-button svg {
-            width: 20px;
-            height: 20px;
-        }
-
-        .auth-divider {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin: 22px 0;
-            color: #94a3b8;
-            font-size: 13px;
-        }
-
-        .auth-divider::before,
-        .auth-divider::after {
-            content: "";
-            flex: 1;
-            height: 1px;
-            background: #64748b;
-            opacity: 0.3;
-        }
-
-        @media (max-width: 480px) {
-            .brand-name {
-                font-size: 17px;
-            }
-
-            .brand-icon {
-                width: 34px;
-                height: 34px;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="css/auth.css">
 </head>
 
-<body>
+<body class="auth-page">
 
     <header class="auth-header">
-
-        <a href="index.html" class="brand-logo" aria-label="Liquidity Atlas home">
-
-            <svg class="brand-icon" viewBox="0 0 100 100"
-                 xmlns="http://www.w3.org/2000/svg"
-                 role="img" aria-label="Liquidity Atlas compass logo">
-
-                <defs>
-                    <linearGradient id="atlasGradient" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stop-color="#38bdf8"/>
-                        <stop offset="100%" stop-color="#0284c7"/>
-                    </linearGradient>
-                </defs>
-
-                <circle cx="50" cy="50" r="44"
-                        fill="#10243b"
-                        stroke="url(#atlasGradient)"
-                        stroke-width="4"/>
-
-                <path d="M50 10 L55 38 L50 33 L45 38 Z" fill="#38bdf8"/>
-                <path d="M50 90 L45 62 L50 67 L55 62 Z" fill="#38bdf8" opacity=".65"/>
-                <path d="M10 50 L38 45 L33 50 L38 55 Z" fill="#38bdf8" opacity=".65"/>
-                <path d="M90 50 L62 55 L67 50 L62 45 Z" fill="#38bdf8" opacity=".65"/>
-
-                <path d="M25 61 L39 48 L49 55 L68 34 L77 40"
-                      fill="none"
-                      stroke="#ffffff"
-                      stroke-width="5"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"/>
-
-                <circle cx="68" cy="34" r="4"
-                        fill="#38bdf8"
-                        stroke="#ffffff"
-                        stroke-width="1.5"/>
-
-            </svg>
-
-            <span class="brand-name">LIQUIDITY <span>ATLAS</span></span>
-
+        <a href="index.html" class="brand">
+            <span class="brand-mark">L</span>
+            <span>Liquidity<span class="brand-accent">Atlas</span></span>
         </a>
 
-        <button class="theme-toggle" type="button" aria-pressed="false"></button>
-        <a href="index.html" class="back-link">Back to website</a>
-
+        <div class="header-actions">
+            <button class="theme-toggle" id="theme-toggle" type="button"
+                    aria-label="Toggle theme">
+                <i data-lucide="sun"></i>
+            </button>
+            <a href="index.html" class="back-link">Back to website</a>
+        </div>
     </header>
 
-    <main class="auth-container">
+    <main class="auth-layout">
 
-        <section class="auth-card">
+        <section class="auth-intro">
+            <div class="intro-content">
+                <span class="eyebrow">
+                    <span class="status-dot"></span>
+                    YOUR MARKET INTELLIGENCE PLATFORM
+                </span>
 
-            <div class="auth-icon">
-                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"
-                     role="img" aria-label="Liquidity Atlas compass">
+                <h1>
+                    Understand the markets.
+                    <span>See beyond the price.</span>
+                </h1>
 
-                    <defs>
-                        <linearGradient id="cardAtlasGradient" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0%" stop-color="#38bdf8"/>
-                            <stop offset="100%" stop-color="#0284c7"/>
-                        </linearGradient>
-                    </defs>
+                <p>
+                    Explore global financial markets, understand liquidity
+                    and develop a clearer perspective on how assets move.
+                    Start building your market knowledge with Liquidity Atlas.
+                </p>
 
-                    <circle cx="50" cy="50" r="44"
-                            fill="#10243b"
-                            stroke="url(#cardAtlasGradient)"
-                            stroke-width="4"/>
+                <div class="intro-divider"></div>
 
-                    <path d="M50 10 L55 38 L50 33 L45 38 Z" fill="#38bdf8"/>
-                    <path d="M50 90 L45 62 L50 67 L55 62 Z" fill="#38bdf8" opacity=".65"/>
-                    <path d="M10 50 L38 45 L33 50 L38 55 Z" fill="#38bdf8" opacity=".65"/>
-                    <path d="M90 50 L62 55 L67 50 L62 45 Z" fill="#38bdf8" opacity=".65"/>
-
-                    <path d="M25 61 L39 48 L49 55 L68 34 L77 40"
-                          fill="none"
-                          stroke="#ffffff"
-                          stroke-width="5"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"/>
-
-                    <circle cx="68" cy="34" r="4"
-                            fill="#38bdf8"
-                            stroke="#ffffff"
-                            stroke-width="1.5"/>
-                </svg>
-            </div>
-
-            <h1>Create Account</h1>
-
-            <p class="auth-subtitle">
-                Join Liquidity Atlas and explore financial markets.
-            </p>
-
-            <!-- GOOGLE SIGNUP -->
-            <button type="button" id="google-signup" class="google-auth-button">
-
-                <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-                    <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-                    <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.25 5.48-4.73 7.18l7.73 6C44.45 38.02 46.98 31.96 46.98 24.55z"/>
-                    <path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.52 2.56 10.78l7.97-6.19z"/>
-                    <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.15 1.45-4.89 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-                </svg>
-
-                Continue with Google
-
-            </button>
-
-            <div class="auth-divider">
-                OR SIGN UP WITH EMAIL
-            </div>
-
-            <!-- EMAIL SIGNUP -->
-            <form id="signup-form">
-
-                <div class="form-group">
-                    <label for="full-name">Full Name</label>
-
-                    <input
-                        type="text"
-                        id="full-name"
-                        placeholder="Enter your full name"
-                        required
-                    >
-                </div>
-
-                <div class="form-group">
-                    <label for="signup-email">Email Address</label>
-
-                    <input
-                        type="email"
-                        id="signup-email"
-                        placeholder="you@example.com"
-                        required
-                    >
-                </div>
-
-                <div class="form-group">
-                    <label for="signup-password">Password</label>
-
-                    <div class="password-wrapper">
-                        <input
-                            type="password"
-                            id="signup-password"
-                            placeholder="Minimum 8 characters"
-                            minlength="8"
-                            required
-                        >
-
-                        <button
-                            type="button"
-                            class="toggle-password"
-                            data-toggle="signup-password"
-                        >
-                            Show
-                        </button>
+                <div class="intro-note">
+                    <span class="note-icon">
+                        <i data-lucide="chart-no-axes-combined"></i>
+                    </span>
+                    <div>
+                        <strong>Knowledge meets market intelligence.</strong>
+                        <span>One platform. A broader view of the markets.</span>
                     </div>
                 </div>
+            </div>
 
-                <div class="form-group">
-                    <label for="confirm-password">Confirm Password</label>
+            <div class="intro-bottom">
+                <span>LIQUIDITY ATLAS</span>
+                <span>MARKET INTELLIGENCE · EDUCATION</span>
+            </div>
+        </section>
 
-                    <div class="password-wrapper">
-                        
+        <section class="auth-form-section">
+            <div class="auth-card">
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-                        <input
-                            type="password"
-                            id="confirm-password"
-                            placeholder="Enter password again"
-                            minlength="8"
-                            required
-                        >
-
-                        <button
-                            type="button"
-                            class="toggle-password"
-                            data-toggle="confirm-password"
-                        >
-                            Show
-                        </button>
+                <div class="auth-heading">
+                    <div class="auth-icon">
+                        <i data-lucide="user-round-plus"></i>
                     </div>
+
+                    <span class="form-eyebrow">GET STARTED</span>
+                    <h2>Create your account</h2>
+                    <p>Join Liquidity Atlas and start exploring the markets.</p>
                 </div>
 
-                <label class="terms">
-                    <input type="checkbox" id="agree-terms" required>
-                    I agree to the terms and conditions.
-                </label>
-
-                <button type="submit" class="auth-button">
-                    Create Account
+                <button class="google-button" id="google-signup" type="button">
+                    <span class="google-icon">G</span>
+                    Continue with Google
                 </button>
 
-                <p id="signup-message" class="form-message"></p>
+                <div class="form-separator">
+                    <span></span>
+                    <small>OR CONTINUE WITH EMAIL</small>
+                    <span></span>
+                </div>
 
-            </form>
+                <form id="signup-form">
 
-            <div class="auth-footer">
-                Already have an account?
-                <a href="login.html">Sign In</a>
+                    <div class="form-group">
+                        <label for="full-name">Full name</label>
+                        <input
+                            type="text"
+                            id="full-name"
+                            name="full-name"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signup-email">Email address</label>
+                        <input
+                            type="email"
+                            id="signup-email"
+                            name="email"
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signup-password">Password</label>
+                        <div class="password-wrapper">
+                            <input
+                                type="password"
+                                id="signup-password"
+                                name="password"
+                                placeholder="Create a password"
+                                autocomplete="new-password"
+                                required
+                            >
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                data-toggle="signup-password"
+                                aria-label="Show password"
+                            >
+                                <i data-lucide="eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirm-password">Confirm password</label>
+                        <div class="password-wrapper">
+                            <input
+                                type="password"
+                                id="confirm-password"
+                                name="confirm-password"
+                                placeholder="Confirm your password"
+                                autocomplete="new-password"
+                                required
+                            >
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                data-toggle="confirm-password"
+                                aria-label="Show password"
+                            >
+                                <i data-lucide="eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <label class="terms">
+                        <input type="checkbox" id="agree-terms" required>
+                        <span>
+                            I agree to the terms and conditions.
+                        </span>
+                    </label>
+
+                    <button type="submit" class="auth-button">
+                        Create account
+                        <i data-lucide="arrow-right"></i>
+                    </button>
+
+                    <div
+                        id="signup-message"
+                        class="form-message"
+                        role="status"
+                        aria-live="polite"
+                    ></div>
+
+                </form>
+
+                <div class="auth-footer">
+                    Already have an account?
+                    <a href="login.html">Sign in</a>
+                </div>
+
+                <p class="auth-security">
+                    <i data-lucide="shield-check"></i>
+                    Your account is protected by secure authentication.
+                </p>
+
             </div>
-
         </section>
 
     </main>
 
-    <script type="module" src="js/auth.js"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        lucide.createIcons();
+    </script>
     <script src="js/theme.js"></script>
+    <script type="module" src="js/auth.js"></script>
 
 </body>
 </html>
+

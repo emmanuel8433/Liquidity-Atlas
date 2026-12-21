@@ -2,259 +2,182 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta name="theme-color" content="#090B0F">
     <title>Sign In | Liquidity Atlas</title>
 
-    <link rel="stylesheet" href="css/auth.css">
     <link rel="stylesheet" href="css/theme.css">
-
-    <style>
-        .brand-logo {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-            color: white;
-        }
-
-        .brand-icon {
-            width: 40px;
-            height: 40px;
-        }
-
-        .brand-name {
-            font-size: 21px;
-            font-weight: 800;
-            color: #f8fafc;
-            white-space: nowrap;
-        }
-
-        .brand-name span {
-            color: #38bdf8;
-        }
-
-        .auth-icon {
-            width: 65px;
-            height: 65px;
-            margin-bottom: 18px;
-        }
-
-        .auth-icon svg {
-            width: 100%;
-            height: 100%;
-        }
-
-        .google-auth-button {
-            width: 100%;
-            min-height: 48px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            padding: 12px 18px;
-            margin-bottom: 22px;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            background: white;
-            color: #1e293b;
-            font-size: 15px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .google-auth-button:hover {
-            background: #f1f5f9;
-        }
-
-        .google-auth-button svg {
-            width: 20px;
-            height: 20px;
-        }
-
-        .auth-divider {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin: 22px 0;
-            color: #94a3b8;
-            font-size: 13px;
-        }
-
-        .auth-divider::before,
-        .auth-divider::after {
-            content: "";
-            flex: 1;
-            height: 1px;
-            background: #64748b;
-            opacity: .3;
-        }
-
-        .forgot-password {
-            color: #38bdf8;
-            font-size: 13px;
-            text-decoration: none;
-        }
-
-        @media(max-width:480px) {
-            .brand-name {
-                font-size: 17px;
-            }
-
-            .brand-icon {
-                width: 34px;
-                height: 34px;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="css/auth.css">
 </head>
 
-<body>
+<body class="auth-page">
 
     <header class="auth-header">
-
-        <a href="index.html" class="brand-logo">
-            <svg class="brand-icon" viewBox="0 0 100 100"
-                xmlns="http://www.w3.org/2000/svg">
-
-                <circle cx="50" cy="50" r="44"
-                    fill="#10243b"
-                    stroke="#38bdf8"
-                    stroke-width="4"/>
-
-                <path d="M50 10 L55 38 L50 33 L45 38 Z"
-                    fill="#38bdf8"/>
-
-                <path d="M25 61 L39 48 L49 55 L68 34 L77 40"
-                    fill="none"
-                    stroke="white"
-                    stroke-width="5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"/>
-            </svg>
-
-            <span class="brand-name">LIQUIDITY <span>ATLAS</span></span>
+        <a href="index.html" class="brand">
+            <span class="brand-mark">L</span>
+            <span>Liquidity<span class="brand-accent">Atlas</span></span>
         </a>
 
-        <button class="theme-toggle" type="button"
-            aria-pressed="false"></button>
-
-        <a href="index.html" class="back-link">Back to website</a>
-
+        <div class="header-actions">
+            <button class="theme-toggle" id="theme-toggle" type="button"
+                    aria-label="Toggle theme">
+                <i data-lucide="sun"></i>
+            </button>
+            <a href="index.html" class="back-link">Back to website</a>
+        </div>
     </header>
 
-    <main class="auth-container">
+    <main class="auth-layout">
 
-        <section class="auth-card">
+        <section class="auth-intro">
+            <div class="intro-content">
+                <span class="eyebrow">
+                    <span class="status-dot"></span>
+                    YOUR MARKET INTELLIGENCE PLATFORM
+                </span>
 
-            <div class="auth-icon">
-                <svg viewBox="0 0 100 100"
-                    xmlns="http://www.w3.org/2000/svg">
+                <h1>
+                    Your market perspective.
+                    <span>All in one place.</span>
+                </h1>
 
-                    <circle cx="50" cy="50" r="44"
-                        fill="#10243b"
-                        stroke="#38bdf8"
-                        stroke-width="4"/>
+                <p>
+                    Return to your financial market workspace.
+                    Explore assets, study market behaviour and
+                    develop your understanding of liquidity.
+                </p>
 
-                    <path d="M25 61 L39 48 L49 55 L68 34 L77 40"
-                        fill="none"
-                        stroke="white"
-                        stroke-width="5"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"/>
-                </svg>
+                <div class="intro-divider"></div>
+
+                <div class="intro-note">
+                    <span class="note-icon">
+                        <i data-lucide="activity"></i>
+                    </span>
+                    <div>
+                        <strong>Stay informed. Think analytically.</strong>
+                        <span>Make your market research more meaningful.</span>
+                    </div>
+                </div>
             </div>
 
-            <h1>Welcome Back</h1>
-
-            <p class="auth-subtitle">
-                Sign in to your Liquidity Atlas account.
-            </p>
-
-            <button type="button"
-                id="google-login"
-                class="google-auth-button">
-
-                <svg viewBox="0 0 48 48"
-                    xmlns="http://www.w3.org/2000/svg">
-                    <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-                    <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.25 5.48-4.73 7.18l7.73 6C44.45 38.02 46.98 31.96 46.98 24.55z"/>
-                    <path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.52 2.56 10.78l7.97-6.19z"/>
-                    <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.15 1.45-4.89 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-                </svg>
-
-                Continue with Google
-            </button>
-
-            <div class="auth-divider">
-                OR SIGN IN WITH EMAIL
+            <div class="intro-bottom">
+                <span>LIQUIDITY ATLAS</span>
+                <span>MARKET INTELLIGENCE · EDUCATION</span>
             </div>
+        </section>
 
-            <form id="login-form">
+        <section class="auth-form-section">
+            <div class="auth-card">
 
-                <div class="form-group">
-                    <label for="login-email">Email Address</label>
+                <div class="auth-heading">
+                    <div class="auth-icon">
+                        <i data-lucide="user-round"></i>
+                    </div>
 
-                    <input
-                        type="email"
-                        id="login-email"
-                        placeholder="you@example.com"
-                        required>
+                    <span class="form-eyebrow">WELCOME BACK</span>
+                    <h2>Sign in to your account</h2>
+                    <p>Enter your details to continue to Liquidity Atlas.</p>
                 </div>
 
-                <div class="form-group">
-                    <label for="login-password">Password</label>
+                <button class="google-button" id="google-login" type="button">
+                    <span class="google-icon">G</span>
+                    Continue with Google
+                </button>
 
-                    <div class="password-wrapper">
+                <div class="form-separator">
+                    <span></span>
+                    <small>OR SIGN IN WITH EMAIL</small>
+                    <span></span>
+                </div>
+
+                <form id="login-form">
+
+                    <div class="form-group">
+                        <label for="login-email">Email address</label>
                         <input
-                            type="password"
-                            id="login-password"
-                            placeholder="Enter your password"
-                            required>
+                            type="email"
+                            id="login-email"
+                            name="email"
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <div class="password-wrapper">
+                            <input
+                                type="password"
+                                id="login-password"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                data-toggle="login-password"
+                                aria-label="Show password"
+                            >
+                                <i data-lucide="eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="remember">
+                            <input type="checkbox" id="remember-me">
+                            <span>Remember me</span>
+                        </label>
 
                         <button
                             type="button"
-                            class="toggle-password"
-                            data-toggle="login-password">
-                            Show
+                            id="forgot-password"
+                            class="forgot-password"
+                        >
+                            Forgot password?
                         </button>
                     </div>
+
+                    <button type="submit" class="auth-button">
+                        Sign in
+                        <i data-lucide="arrow-right"></i>
+                    </button>
+
+                    <div
+                        id="login-message"
+                        class="form-message"
+                        role="status"
+                        aria-live="polite"
+                    ></div>
+
+                </form>
+
+                <div class="auth-footer">
+                    Don't have an account?
+                    <a href="signup.html">Create an account</a>
                 </div>
 
-                <div class="form-options">
-                    <label class="remember">
-                        <input type="checkbox" id="remember-me">
-                        Remember me
-                    </label>
+                <p class="auth-security">
+                    <i data-lucide="shield-check"></i>
+                    Your account is protected by secure authentication.
+                </p>
 
-                    <a href="#" class="forgot-password">
-                        Forgot password?
-                    </a>
-                </div>
-
-                <button type="submit" class="auth-button">
-                    Sign In
-                </button>
-
-                <p id="login-message" class="form-message"></p>
-
-            </form>
-
-            <div class="auth-footer">
-                Don't have an account?
-                <a href="signup.html">Create Account</a>
             </div>
-
         </section>
 
     </main>
 
-    <script type="module" src="js/auth.js"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        lucide.createIcons();
+    </script>
     <script src="js/theme.js"></script>
+    <script type="module" src="js/auth.js"></script>
 
 </body>
 </html>

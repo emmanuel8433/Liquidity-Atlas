@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080A0D">
+
+    <title>Web3 Opportunities | Liquidity Atlas</title>
+
+    <link rel="stylesheet" href="css/web3-opportunities.css">
+</head>
+
+<body>
+    <main class="workspace">
+
+        <header class="topbar">
+            <a href="dashboard.html" class="back-link">← Liquidity Atlas</a>
+
+            <span class="live-indicator">
+                <span class="live-dot"></span>
+                ON-CHAIN INTELLIGENCE
+            </span>
+        </header>
+
+        <section class="page-heading">
+            <div>
+                <p class="eyebrow">LIQUIDITY ATLAS / WEB3</p>
+                <h1>Web3 <span>Opportunities</span></h1>
+                <p class="intro">
+                    Discover protocols, follow capital flows and investigate
+                    emerging opportunities across Web3.
+                </p>
+            </div>
+
+            <div class="heading-status">
+                <span>DATA PROVIDER</span>
+                <strong>DeFiLlama</strong>
+                <small>Public API</small>
+            </div>
+        </section>
+
+        <nav class="section-nav" aria-label="Web3 sections">
+            <a href="#protocol-discovery" class="active">Protocol Discovery</a>
+            <span class="nav-coming">Whale Tracking <small>Planned</small></span>
+            <span class="nav-coming">Smart Money <small>Planned</small></span>
+            <span class="nav-coming">Airdrop Radar <small>Planned</small></span>
+        </nav>
+
+        <section class="market-strip" aria-label="Protocol data summary">
+
+            <div class="metric">
+                <span>PROTOCOLS TRACKED</span>
+                <strong id="protocol-count">—</strong>
+            </div>
+
+            <div class="metric">
+                <span>BLOCKCHAINS</span>
+                <strong id="chain-count">—</strong>
+            </div>
+
+            <div class="metric">
+                <span>FILTERED RESULTS</span>
+                <strong id="result-count">—</strong>
+            </div>
+
+            <div class="metric update-metric">
+                <span>LAST UPDATED</span>
+                <strong id="last-updated">Waiting for data</strong>
+            </div>
+
+        </section>
+
+        <section class="discovery-section" id="protocol-discovery">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">RESEARCH TERMINAL</p>
+                    <h2>DeFi Protocol Discovery</h2>
+                    <p>
+                        Explore protocol fundamentals and changes in total value locked.
+                    </p>
+                </div>
+
+                <button id="refresh-button" class="refresh-button" type="button">
+                    ↻ Refresh data
+                </button>
+            </div>
+
+            <div class="filters">
+
+                <label class="search-field">
+                    <span>SEARCH</span>
+                    <input
+                        type="search"
+                        id="protocol-search"
+                        placeholder="Search protocol or token..."
+                    >
+                </label>
+
+                <label>
+                    <span>BLOCKCHAIN</span>
+                    <select id="chain-filter">
+                        <option value="all">All chains</option>
+                    </select>
+                </label>
+
+                <label>
+                    <span>CATEGORY</span>
+                    <select id="category-filter">
+                        <option value="all">All categories</option>
+                    </select>
+                </label>
+
+                <label>
+                    <span>SORT BY</span>
+                    <select id="sort-filter">
+                        <option value="tvl">Highest TVL</option>
+                        <option value="growth">Highest 7D growth</option>
+                        <option value="decline">Lowest 7D change</option>
+                        <option value="name">Protocol name</option>
+                    </select>
+                </label>
+
+            </div>
+
+            <div class="table-toolbar">
+                <span>PROTOCOL MARKET DATA</span>
+                <span id="data-status">Connecting to data provider...</span>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>PROTOCOL</th>
+                            <th>CATEGORY</th>
+                            <th>CHAINS</th>
+                            <th>TVL</th>
+                            <th>24H CHANGE</th>
+                            <th>7D CHANGE</th>
+                            <th>RESEARCH</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="protocol-table">
+                        <tr>
+                            <td colspan="7" class="table-message">
+                                Loading live protocol data...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="data-note">
+                Source: DeFiLlama public API. TVL means total value locked.
+                TVL changes are research signals, not proof of profitability.
+                Data can be delayed or revised.
+            </p>
+
+        </section>
+
+        <footer class="page-footer">
+            <span>LIQUIDITY ATLAS</span>
+            <span>WEB3 INTELLIGENCE</span>
+        </footer>
+
+    </main>
+
+    <script src="js/web3-opportunities.js"></script>
+</body>
+</html>

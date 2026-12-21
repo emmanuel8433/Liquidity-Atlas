@@ -5,254 +5,932 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Liquidity Atlas | Market Intelligence</title>
+    <meta name="theme-color" content="#08090c">
+
+    <title>Liquidity Atlas | Understand the Flow of Markets</title>
+    <meta name="description" content="Explore global financial markets, understand liquidity, study market cycles and develop a deeper understanding of financial market movements.">
+
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/theme.css">
     <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 
     <style>
-        body {
+        :root {
+            --bg: #08090c;
+            --surface: #10141b;
+            --surface-2: #141a23;
+            --border: #252d39;
+            --text: #f5f7fa;
+            --muted: #929baa;
+            --blue: #3998ff;
+            --blue-light: #75baff;
+            --green: #20c997;
+            --purple: #a78bfa;
+            --gold: #eab85c;
+            --max-width: 1200px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body.home-page {
             margin: 0;
-            font-family: Arial, sans-serif;
-            background: #0b1120;
-            color: white;
+            overflow-x: hidden;
+            background: var(--bg);
+            color: var(--text);
+            font-family: Inter, -apple-system, BlinkMacSystemFont,
+                "Segoe UI", sans-serif;
+            -webkit-font-smoothing: antialiased;
         }
 
-        header {
+        body.home-page::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            opacity: .13;
+            background-image:
+                linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+            background-size: 48px 48px;
+            mask-image: linear-gradient(to bottom, black, transparent 80%);
+        }
+
+        body.home-page header,
+        body.home-page main,
+        body.home-page footer {
+            position: relative;
+            z-index: 1;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        .container {
+            width: min(var(--max-width), 88%);
+            margin: 0 auto;
+        }
+
+        /* HEADER */
+
+        body.home-page header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            min-height: 78px;
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            gap: 16px;
-            padding: 22px 8%;
+            justify-content: space-between;
+            padding: 14px 6%;
+            background: rgba(8,9,12,.88);
+            border-bottom: 1px solid rgba(255,255,255,.06);
+            backdrop-filter: blur(18px);
         }
 
-        /* BRAND LOGO */
         .brand-logo {
             display: inline-flex;
             align-items: center;
             gap: 11px;
             text-decoration: none;
-            color: white;
         }
 
         .brand-icon {
-            width: 43px;
-            height: 43px;
+            width: 42px;
+            height: 42px;
             flex-shrink: 0;
         }
 
         .brand-name {
-            font-size: 23px;
+            color: var(--text);
+            font-size: 19px;
             font-weight: 800;
-            letter-spacing: -0.8px;
-            color: #f8fafc;
+            letter-spacing: -1px;
             white-space: nowrap;
         }
 
         .brand-name span {
-            color: #38bdf8;
+            color: var(--blue);
         }
 
-        .hero {
-            min-height: 70vh;
+        body.home-page header nav {
             display: flex;
-            flex-direction: column;
-            justify-content: center;
             align-items: center;
-            text-align: center;
-            padding: 40px 20px;
+            gap: 13px;
         }
 
-        .hero h2 {
-            font-size: clamp(36px, 6vw, 60px);
-            width: 100%;
-            max-width: 850px;
-            margin-bottom: 15px;
-        }
-
-        .hero p {
-            color: #a5b4c8;
-            max-width: 650px;
-            line-height: 1.8;
-        }
-
-        .buttons {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 15px;
-            margin-top: 25px;
-        }
-
-        .buttons a {
-            padding: 14px 25px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: bold;
-            transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease, box-shadow .2s ease;
-        }
-
-        .buttons a:hover,
-        .buttons a:focus-visible {
-            transform: translateY(-2px);
-            outline: none;
-            box-shadow: 0 8px 18px rgba(0, 0, 0, .22);
-        }
-
-        .signup-btn {
-            background: #0284c7;
-            color: white;
-        }
-
-        .signup-btn:hover,
-        .signup-btn:focus-visible {
-            background: #38bdf8;
-        }
-
-        .login-btn {
-            border: 1px solid #64748b;
-            color: white;
-        }
-
-        .login-btn:hover,
-        .login-btn:focus-visible {
-            border-color: #38bdf8;
-            color: #38bdf8;
+        .theme-toggle {
+            min-width: 40px;
+            min-height: 40px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: var(--surface);
+            color: var(--text);
+            cursor: pointer;
         }
 
         .header-login {
+            padding: 11px 19px;
+            border: 1px solid #344253;
+            border-radius: 8px;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .2s ease;
+        }
+
+        .header-login:hover {
+            border-color: var(--blue);
+            color: var(--blue-light);
+        }
+
+        /* HERO */
+
+        .hero {
+            position: relative;
+            min-height: 660px;
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            align-items: center;
+            gap: 55px;
+            padding: 95px 0 100px;
+        }
+
+        .hero-copy {
+            position: relative;
+            z-index: 2;
+        }
+
+        .eyebrow {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            padding: 11px 17px;
-            border: 1px solid #38bdf8;
+            gap: 9px;
+            margin-bottom: 23px;
+            color: var(--blue-light);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 22px;
+            height: 1px;
+            background: var(--blue);
+        }
+
+        .hero h1 {
+            max-width: 650px;
+            margin: 0 0 24px;
+            color: #f6f8fb;
+            font-size: clamp(43px, 5.4vw, 70px);
+            font-weight: 760;
+            line-height: 1.08;
+            letter-spacing: -3.5px;
+        }
+
+        .hero h1 span {
+            color: var(--blue);
+        }
+
+        .hero-description {
+            max-width: 530px;
+            margin: 0;
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.95;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 13px;
+            margin-top: 34px;
+        }
+
+        .hero-buttons a {
+            min-height: 49px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 0 23px;
             border-radius: 8px;
+            font-size: 13px;
+            font-weight: 750;
+            text-decoration: none;
+            transition: .22s ease;
+        }
+
+        .primary-btn {
             color: white;
-            font-size: 14px;
+            background: linear-gradient(135deg, #3998ff, #1975df);
+            border: 1px solid #3998ff;
+            box-shadow: 0 9px 30px rgba(57,152,255,.16);
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(57,152,255,.3);
+        }
+
+        .secondary-btn {
+            color: #e8edf5;
+            background: rgba(255,255,255,.035);
+            border: 1px solid #354151;
+        }
+
+        .secondary-btn:hover {
+            border-color: var(--blue);
+            transform: translateY(-3px);
+        }
+
+        .hero-note {
+            margin-top: 24px;
+            color: #667283;
+            font-size: 11px;
+        }
+
+        /* HERO MARKET VISUAL */
+
+        .hero-visual {
+            position: relative;
+            min-width: 0;
+            padding: 20px;
+            border: 1px solid #283443;
+            border-radius: 16px;
+            background:
+                radial-gradient(ellipse at 60% 40%, rgba(57,152,255,.09), transparent 60%),
+                linear-gradient(145deg, #131a24, #0c1017);
+            box-shadow: 0 30px 90px rgba(0,0,0,.32);
+            overflow: hidden;
+        }
+
+        .visual-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-bottom: 17px;
+            border-bottom: 1px solid rgba(255,255,255,.07);
+        }
+
+        .visual-heading {
+            color: #edf2f8;
+            font-size: 12px;
+            font-weight: 750;
+        }
+
+        .visual-label {
+            color: var(--green);
+            font-size: 10px;
             font-weight: 700;
-            text-decoration: none;
-            transition: background .2s ease, color .2s ease, transform .2s ease;
+            letter-spacing: .8px;
         }
 
-        .header-login::after {
-            content: "→";
-            font-size: 17px;
-            line-height: 1;
-            transition: transform .2s ease;
+        .chart-area {
+            position: relative;
+            margin-top: 16px;
         }
 
-        .header-login:hover,
-        .header-login:focus-visible {
-            background: #38bdf8;
-            color: #0b1120;
-            outline: none;
-            transform: translateY(-2px);
-        }
-
-        .header-login:hover::after,
-        .header-login:focus-visible::after {
-            transform: translateX(3px);
-        }
-
-        .markets {
-            padding: 40px 8%;
-            text-align: center;
-        }
-
-        .market-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 20px;
-            margin-top: 30px;
-        }
-
-        .market-card {
+        .chart-area svg {
+            width: 100%;
+            height: auto;
             display: block;
-            background: #172337;
-            padding: 30px 20px;
-            border-radius: 12px;
-            border: 1px solid #26364d;
-            color: inherit;
+        }
+
+        .visual-bottom {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 13px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255,255,255,.07);
+        }
+
+        .visual-metric small {
+            display: block;
+            margin-bottom: 7px;
+            color: #778395;
+            font-size: 9px;
+            letter-spacing: .6px;
+            text-transform: uppercase;
+        }
+
+        .visual-metric strong {
+            color: #eaf0f7;
+            font-size: 12px;
+        }
+
+        .visual-disclaimer {
+            margin: 15px 0 0;
+            color: #687587;
+            font-size: 9px;
+            line-height: 1.6;
+        }
+
+        /* INTRO STRIP */
+
+        .intro-strip {
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            background: rgba(255,255,255,.015);
+        }
+
+        .intro-strip-inner {
+            min-height: 105px;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr 1fr 1fr;
+            align-items: center;
+            gap: 25px;
+            padding: 23px 0;
+        }
+
+        .intro-lead {
+            color: #e9eef5;
+            font-size: 13px;
+            font-weight: 750;
+            line-height: 1.6;
+        }
+
+        .intro-item {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .intro-dot {
+            width: 8px;
+            height: 8px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: var(--blue);
+            box-shadow: 0 0 12px rgba(57,152,255,.5);
+        }
+
+        /* GENERAL SECTION */
+
+        .section {
+            padding: 105px 0;
+        }
+
+        .section-heading {
+            max-width: 650px;
+            margin-bottom: 48px;
+        }
+
+        .section-kicker {
+            display: block;
+            margin-bottom: 14px;
+            color: var(--blue-light);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .section-heading h2 {
+            margin: 0 0 16px;
+            color: #f4f6fa;
+            font-size: clamp(30px, 4vw, 43px);
+            line-height: 1.15;
+            letter-spacing: -1.8px;
+        }
+
+        .section-heading p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        /* LIQUIDITY EXPLANATION */
+
+        .liquidity-section {
+            display: grid;
+            grid-template-columns: .9fr 1.1fr;
+            align-items: center;
+            gap: 75px;
+        }
+
+        .liquidity-copy h2 {
+            margin: 0 0 19px;
+            color: #f5f7fa;
+            font-size: clamp(31px, 4vw, 44px);
+            line-height: 1.17;
+            letter-spacing: -1.8px;
+        }
+
+        .liquidity-copy p {
+            margin: 0 0 17px;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.95;
+        }
+
+        .text-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+            color: var(--blue-light);
+            font-size: 13px;
+            font-weight: 750;
             text-decoration: none;
-            transition: border-color .2s ease, background .2s ease, transform .2s ease, box-shadow .2s ease;
         }
 
-        .market-card:hover {
-            background: #1b2b43;
-            border-color: #38bdf8;
-            box-shadow: 0 12px 24px rgba(0, 0, 0, .22);
-            transform: translateY(-4px);
+        .text-link:hover {
+            color: white;
         }
 
-        .market-card h3 {
-            color: #38bdf8;
+        .principles {
+            border-top: 1px solid var(--border);
         }
 
-        footer {
+        .principle {
+            display: grid;
+            grid-template-columns: 45px 1fr;
+            gap: 16px;
+            padding: 22px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .principle-number {
+            color: var(--blue);
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .principle h3 {
+            margin: 0 0 7px;
+            color: #edf2f8;
+            font-size: 14px;
+        }
+
+        .principle p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        /* MARKETS */
+
+        .markets-section {
+            padding: 95px 0 105px;
+            border-top: 1px solid rgba(255,255,255,.055);
+            border-bottom: 1px solid rgba(255,255,255,.055);
+            background: rgba(255,255,255,.012);
+        }
+
+        .markets-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .market-item {
+            position: relative;
+            min-height: 190px;
+            padding: 25px 22px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            background: linear-gradient(145deg, #141a23, #0e1218);
+            transition: .23s ease;
+        }
+
+        .market-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            background: #171e28;
+        }
+
+        .market-item::after {
+            content: "";
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            right: -55px;
+            bottom: -60px;
+            border-radius: 50%;
+            background: var(--accent);
+            opacity: .08;
+            filter: blur(28px);
+        }
+
+        .market-item:nth-child(1) { --accent: #3998ff; }
+        .market-item:nth-child(2) { --accent: #20c997; }
+        .market-item:nth-child(3) { --accent: #a78bfa; }
+        .market-item:nth-child(4) { --accent: #eab85c; }
+
+        .market-symbol {
+            display: inline-flex;
+            width: 36px;
+            height: 36px;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            border: 1px solid var(--accent);
+            border-radius: 9px;
+            color: var(--accent);
+            font-size: 17px;
+            font-weight: 800;
+            background: rgba(255,255,255,.025);
+        }
+
+        .market-item h3 {
+            margin: 0 0 9px;
+            color: #f0f3f8;
+            font-size: 16px;
+        }
+
+        .market-item p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        /* INTELLIGENCE */
+
+        .intelligence {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 70px;
+        }
+
+        .intelligence-copy h2 {
+            margin: 0 0 18px;
+            color: #f4f7fb;
+            font-size: clamp(32px, 4vw, 45px);
+            line-height: 1.14;
+            letter-spacing: -1.8px;
+        }
+
+        .intelligence-copy p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .intelligence-list {
+            margin-top: 28px;
+        }
+
+        .intelligence-list div {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 0;
+            border-bottom: 1px solid var(--border);
+            color: #d7dfe9;
+            font-size: 13px;
+        }
+
+        .check {
+            color: var(--green);
+            font-weight: 800;
+        }
+
+        .intelligence-panel {
+            padding: 29px;
+            border: 1px solid #293544;
+            border-radius: 13px;
+            background:
+                radial-gradient(ellipse at 80% 0%, rgba(57,152,255,.1), transparent 55%),
+                #10151d;
+        }
+
+        .panel-heading {
+            margin-bottom: 25px;
+            color: #f1f4f8;
+            font-size: 14px;
+            font-weight: 750;
+        }
+
+        .intelligence-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 18px 0;
+            border-top: 1px solid rgba(255,255,255,.07);
+        }
+
+        .intelligence-icon {
+            width: 35px;
+            height: 35px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 9px;
+            background: rgba(57,152,255,.1);
+            color: var(--blue-light);
+            font-size: 15px;
+        }
+
+        .intelligence-row h3 {
+            margin: 1px 0 6px;
+            color: #eaf0f7;
+            font-size: 13px;
+        }
+
+        .intelligence-row p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        /* EDUCATION */
+
+        .education-section {
+            padding: 85px 0;
+            border-top: 1px solid var(--border);
+            background: linear-gradient(110deg, rgba(57,152,255,.045), transparent 65%);
+        }
+
+        .education-inner {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+            gap: 35px;
+        }
+
+        .education-inner h2 {
+            margin: 0 0 13px;
+            color: #f4f7fb;
+            font-size: clamp(27px, 3.5vw, 37px);
+            letter-spacing: -1.3px;
+        }
+
+        .education-inner p {
+            max-width: 650px;
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        /* FINAL CTA */
+
+        .final-cta {
+            padding: 105px 20px;
             text-align: center;
-            padding: 30px;
-            color: #94a3b8;
         }
 
-        @media (max-width: 560px) {
-            header {
-                padding: 18px 20px;
-                flex-wrap: wrap;
+        .final-cta h2 {
+            max-width: 730px;
+            margin: 0 auto 17px;
+            color: #f6f8fb;
+            font-size: clamp(34px, 5vw, 53px);
+            line-height: 1.13;
+            letter-spacing: -2px;
+        }
+
+        .final-cta p {
+            max-width: 570px;
+            margin: 0 auto;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .final-cta .hero-buttons {
+            justify-content: center;
+        }
+
+        /* FOOTER */
+
+        body.home-page footer {
+            padding: 35px 6%;
+            border-top: 1px solid rgba(255,255,255,.07);
+            background: #07080b;
+        }
+
+        .footer-inner {
+            max-width: var(--max-width);
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .footer-brand {
+            color: #e7edf5;
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .footer-brand span {
+            color: var(--blue);
+        }
+
+        .footer-description {
+            margin-top: 8px;
+            color: #707c8c;
+            font-size: 11px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            color: #929baa;
+            font-size: 11px;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: var(--blue-light);
+        }
+
+        .footer-copy {
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,.06);
+            color: #657080;
+            font-size: 10px;
+            text-align: center;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 950px) {
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 45px;
+                padding-top: 85px;
             }
 
-            header nav {
-                margin-left: auto;
+            .hero-copy {
+                max-width: 700px;
+            }
+
+            .hero-visual {
+                max-width: 650px;
+                width: 100%;
+            }
+
+            .intro-strip-inner {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .liquidity-section,
+            .intelligence {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .markets-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            body.home-page header {
+                min-height: 68px;
+                padding: 12px 18px;
             }
 
             .brand-name {
-                font-size: 19px;
+                font-size: 15px;
             }
 
             .brand-icon {
-                width: 36px;
-                height: 36px;
+                width: 35px;
+                height: 35px;
+            }
+
+            body.home-page header nav {
+                gap: 7px;
+            }
+
+            .header-login {
+                padding: 9px 12px;
+                font-size: 11px;
+            }
+
+            .theme-toggle {
+                min-width: 36px;
+                min-height: 36px;
+            }
+
+            .container {
+                width: 89%;
             }
 
             .hero {
                 min-height: auto;
-                padding: 56px 20px;
+                gap: 35px;
+                padding: 75px 0 65px;
             }
 
-            .hero h2 {
-                font-size: clamp(30px, 11vw, 42px);
+            .hero h1 {
+                font-size: clamp(40px, 11vw, 56px);
+                letter-spacing: -2.7px;
             }
 
-            .markets {
-                padding: 32px 20px;
+            .hero-description {
+                font-size: 13px;
             }
 
-            .market-grid {
+            .hero-buttons a {
+                flex: 1;
+                padding: 0 15px;
+            }
+
+            .hero-visual {
+                padding: 15px;
+            }
+
+            .intro-strip-inner {
+                grid-template-columns: 1fr 1fr;
+                gap: 20px 12px;
+            }
+
+            .intro-lead {
+                font-size: 12px;
+            }
+
+            .intro-item {
+                font-size: 10px;
+            }
+
+            .section {
+                padding: 75px 0;
+            }
+
+            .section-heading {
+                margin-bottom: 32px;
+            }
+
+            .liquidity-copy h2,
+            .intelligence-copy h2 {
+                font-size: 34px;
+            }
+
+            .markets-section {
+                padding: 75px 0;
+            }
+
+            .markets-grid {
+                grid-template-columns: 1fr;
+                gap: 11px;
+            }
+
+            .market-item {
+                min-height: 155px;
+            }
+
+            .intelligence-panel {
+                padding: 20px;
+            }
+
+            .education-inner {
                 grid-template-columns: 1fr;
             }
 
-            .buttons {
-                width: 100%;
+            .education-inner .hero-buttons {
+                margin-top: 0;
             }
 
-            .buttons a {
-                flex: 1 1 140px;
-                text-align: center;
+            .final-cta {
+                padding: 80px 20px;
             }
 
-            .hero p {
-                width: 100%;
-                overflow-wrap: anywhere;
-            }
-        }
-
-        @media (max-width: 340px) {
-            header {
+            .footer-inner {
                 align-items: flex-start;
                 flex-direction: column;
             }
 
-            .buttons a {
-                width: 100%;
+            .footer-links {
+                gap: 16px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
             }
         }
     </style>
@@ -261,123 +939,513 @@
 <body class="home-page">
 
     <header>
-
-        <!-- LIQUIDITY ATLAS BRAND LOGO -->
         <a href="index.html" class="brand-logo" aria-label="Liquidity Atlas home">
-
             <svg class="brand-icon" viewBox="0 0 100 100"
                  xmlns="http://www.w3.org/2000/svg"
                  role="img" aria-label="Liquidity Atlas compass logo">
-
                 <defs>
                     <linearGradient id="atlasGradient" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stop-color="#38bdf8"/>
-                        <stop offset="100%" stop-color="#0284c7"/>
+                        <stop offset="0%" stop-color="#3998ff"/>
+                        <stop offset="100%" stop-color="#20c997"/>
                     </linearGradient>
                 </defs>
-
-                <!-- Outer compass -->
-                <circle cx="50" cy="50" r="44"
-                        fill="#10243b"
-                        stroke="url(#atlasGradient)"
-                        stroke-width="4"/>
-
-                <!-- Compass directions -->
-                <path d="M50 10 L55 38 L50 33 L45 38 Z"
-                      fill="#38bdf8"/>
-
-                <path d="M50 90 L45 62 L50 67 L55 62 Z"
-                      fill="#38bdf8" opacity=".65"/>
-
-                <path d="M10 50 L38 45 L33 50 L38 55 Z"
-                      fill="#38bdf8" opacity=".65"/>
-
-                <path d="M90 50 L62 55 L67 50 L62 45 Z"
-                      fill="#38bdf8" opacity=".65"/>
-
-                <!-- Market movement line -->
+                <circle cx="50" cy="50" r="44" fill="#111923"
+                        stroke="url(#atlasGradient)" stroke-width="4"/>
+                <path d="M50 10 L55 38 L50 33 L45 38 Z" fill="#3998ff"/>
+                <path d="M50 90 L45 62 L50 67 L55 62 Z" fill="#3998ff" opacity=".65"/>
+                <path d="M10 50 L38 45 L33 50 L38 55 Z" fill="#3998ff" opacity=".65"/>
+                <path d="M90 50 L62 55 L67 50 L62 45 Z" fill="#3998ff" opacity=".65"/>
                 <path d="M25 61 L39 48 L49 55 L68 34 L77 40"
-                      fill="none"
-                      stroke="#ffffff"
-                      stroke-width="5"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"/>
-
-                <!-- Market point -->
-                <circle cx="68" cy="34" r="4"
-                        fill="#38bdf8"
-                        stroke="#ffffff"
-                        stroke-width="1.5"/>
-
+                      fill="none" stroke="#fff" stroke-width="5"
+                      stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="68" cy="34" r="4" fill="#20c997"
+                        stroke="#fff" stroke-width="1.5"/>
             </svg>
-
             <span class="brand-name">LIQUIDITY <span>ATLAS</span></span>
-
         </a>
 
-        <nav style="display:flex; align-items:center; gap:10px">
-            <button class="theme-toggle" type="button" aria-pressed="false"></button>
-            <a href="login.html" class="header-login">Log in</a>
+        <nav>
+            <button class="theme-toggle" type="button" aria-pressed="false"
+                    aria-label="Toggle theme"></button>
+            <a href="login.html" class="header-login">Log in →</a>
         </nav>
-
     </header>
 
     <main>
-        <section class="hero">
-            <h2>Understand the Flow of Global Financial Markets.</h2>
+
+        <!-- HERO -->
+        <section class="hero container">
+
+            <div class="hero-copy">
+                <div class="eyebrow">Financial market intelligence</div>
+
+                <h1>
+                    Markets move.
+                    <span>Understand why.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Financial markets are driven by liquidity, participation,
+                    supply and demand. Liquidity Atlas brings these forces
+                    into focus, helping you explore global markets, understand
+                    market behaviour and make sense of the movements behind
+                    financial assets.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="signup.html" class="primary-btn">
+                        Explore Liquidity Atlas <span>→</span>
+                    </a>
+                    <a href="#intelligence" class="secondary-btn">
+                        Discover the platform
+                    </a>
+                </div>
+
+                <div class="hero-note">
+                    Market education. Research. Intelligence. One platform.
+                </div>
+            </div>
+
+            <!-- CUSTOM MARKET VISUAL: ILLUSTRATIVE, NOT LIVE DATA -->
+            <div class="hero-visual">
+                <div class="visual-top">
+                    <span class="visual-heading">Understanding Market Structure</span>
+                    <span class="visual-label">MARKET CONCEPT</span>
+                </div>
+
+                <div class="chart-area">
+                    <svg viewBox="0 0 540 290" role="img"
+                         aria-label="Illustrative candlestick chart showing price movement and liquidity levels">
+
+                        <defs>
+                            <linearGradient id="chartGlow" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#3998ff" stop-opacity=".23"/>
+                                <stop offset="100%" stop-color="#3998ff" stop-opacity="0"/>
+                            </linearGradient>
+                            <linearGradient id="lineGlow" x1="0" y1="0" x2="1" y2="0">
+                                <stop offset="0%" stop-color="#3998ff" stop-opacity=".1"/>
+                                <stop offset="100%" stop-color="#20c997"/>
+                            </linearGradient>
+                        </defs>
+
+                        <g stroke="#293341" stroke-width="1" stroke-dasharray="4 6">
+                            <line x1="0" y1="40" x2="540" y2="40"/>
+                            <line x1="0" y1="90" x2="540" y2="90"/>
+                            <line x1="0" y1="140" x2="540" y2="140"/>
+                            <line x1="0" y1="190" x2="540" y2="190"/>
+                            <line x1="0" y1="240" x2="540" y2="240"/>
+                        </g>
+
+                        <rect x="0" y="72" width="540" height="24"
+                              fill="#3998ff" opacity=".055"/>
+                        <rect x="0" y="188" width="540" height="26"
+                              fill="#20c997" opacity=".045"/>
+
+                        <g stroke="#3998ff" stroke-width="1.2" opacity=".65">
+                            <line x1="0" y1="83" x2="540" y2="83" stroke-dasharray="5 5"/>
+                        </g>
+
+                        <g stroke="#20c997" stroke-width="1.2" opacity=".55">
+                            <line x1="0" y1="201" x2="540" y2="201" stroke-dasharray="5 5"/>
+                        </g>
+
+                        <path d="M0 220 L35 205 L70 214 L105 170 L140 181 L175 140 L210 157 L245 112 L280 128 L315 90 L350 109 L385 65 L420 82 L455 50 L490 67 L540 29 L540 270 L0 270 Z"
+                              fill="url(#chartGlow)"/>
+
+                        <path d="M0 220 L35 205 L70 214 L105 170 L140 181 L175 140 L210 157 L245 112 L280 128 L315 90 L350 109 L385 65 L420 82 L455 50 L490 67 L540 29"
+                              fill="none" stroke="url(#lineGlow)"
+                              stroke-width="3" stroke-linecap="round"
+                              stroke-linejoin="round"/>
+
+                        <g stroke-width="2" stroke-linecap="round">
+                            <g stroke="#20c997">
+                                <line x1="50" y1="175" x2="50" y2="222"/>
+                                <rect x="44" y="187" width="12" height="23" rx="1" fill="#20c997"/>
+                                <line x1="120" y1="140" x2="120" y2="196"/>
+                                <rect x="114" y="150" width="12" height="30" rx="1" fill="#20c997"/>
+                                <line x1="190" y1="120" x2="190" y2="169"/>
+                                <rect x="184" y="133" width="12" height="22" rx="1" fill="#20c997"/>
+                                <line x1="260" y1="90" x2="260" y2="145"/>
+                                <rect x="254" y="102" width="12" height="30" rx="1" fill="#20c997"/>
+                                <line x1="330" y1="72" x2="330" y2="122"/>
+                                <rect x="324" y="83" width="12" height="24" rx="1" fill="#20c997"/>
+                                <line x1="400" y1="45" x2="400" y2="103"/>
+                                <rect x="394" y="57" width="12" height="31" rx="1" fill="#20c997"/>
+                                <line x1="470" y1="30" x2="470" y2="85"/>
+                                <rect x="464" y="42" width="12" height="26" rx="1" fill="#20c997"/>
+                            </g>
+                            <g stroke="#e06d79">
+                                <line x1="85" y1="183" x2="85" y2="231"/>
+                                <rect x="79" y="190" width="12" height="24" rx="1" fill="#e06d79"/>
+                                <line x1="155" y1="148" x2="155" y2="203"/>
+                                <rect x="149" y="161" width="12" height="24" rx="1" fill="#e06d79"/>
+                                <line x1="225" y1="111" x2="225" y2="165"/>
+                                <rect x="219" y="125" width="12" height="23" rx="1" fill="#e06d79"/>
+                                <line x1="295" y1="90" x2="295" y2="142"/>
+                                <rect x="289" y="103" width="12" height="22" rx="1" fill="#e06d79"/>
+                                <line x1="365" y1="59" x2="365" y2="117"/>
+                                <rect x="359" y="75" width="12" height="22" rx="1" fill="#e06d79"/>
+                                <line x1="435" y1="43" x2="435" y2="91"/>
+                                <rect x="429" y="53" width="12" height="20" rx="1" fill="#e06d79"/>
+                            </g>
+                        </g>
+
+                        <g fill="#8ea0b5" font-size="10">
+                            <text x="8" y="67">Liquidity zone</text>
+                            <text x="8" y="183">Support area</text>
+                        </g>
+
+                        <circle cx="540" cy="29" r="5" fill="#20c997"
+                                stroke="#fff" stroke-width="1.5"/>
+                    </svg>
+                </div>
+
+                <div class="visual-bottom">
+                    <div class="visual-metric">
+                        <small>Market structure</small>
+                        <strong>Price action</strong>
+                    </div>
+                    <div class="visual-metric">
+                        <small>Market forces</small>
+                        <strong>Liquidity</strong>
+                    </div>
+                    <div class="visual-metric">
+                        <small>Research</small>
+                        <strong>Analysis</strong>
+                    </div>
+                </div>
+
+                <p class="visual-disclaimer">
+                    Illustrative market visualization. This graphic does not
+                    represent live prices or a trading signal.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- PLATFORM OVERVIEW -->
+        <section class="intro-strip">
+            <div class="container intro-strip-inner">
+                <div class="intro-lead">
+                    One destination for understanding financial markets.
+                </div>
+                <div class="intro-item">
+                    <span class="intro-dot"></span>
+                    Global market coverage
+                </div>
+                <div class="intro-item">
+                    <span class="intro-dot" style="background:#20c997"></span>
+                    Liquidity-focused research
+                </div>
+                <div class="intro-item">
+                    <span class="intro-dot" style="background:#a78bfa"></span>
+                    Financial education
+                </div>
+            </div>
+        </section>
+
+        <!-- LIQUIDITY EXPLAINED -->
+        <section class="section container">
+            <div class="liquidity-section">
+
+                <div class="liquidity-copy">
+                    <span class="section-kicker">The foundation</span>
+
+                    <h2>Price is only part of the story.</h2>
+
+                    <p>
+                        A chart shows you where price has been and where it
+                        is moving. But understanding the forces behind those
+                        movements requires looking deeper.
+                    </p>
+
+                    <p>
+                        Liquidity represents the availability of buyers and
+                        sellers in a market. It influences how easily assets
+                        can be traded and how prices respond to buying and
+                        selling pressure.
+                    </p>
+
+                    <p>
+                        Liquidity Atlas is built around this broader
+                        perspective: understanding the relationship between
+                        liquidity, market structure, participation and price.
+                    </p>
+
+                    <a href="signup.html" class="text-link">
+                        Start exploring <span>→</span>
+                    </a>
+                </div>
+
+                <div class="principles">
+                    <div class="principle">
+                        <span class="principle-number">01</span>
+                        <div>
+                            <h3>Liquidity and market depth</h3>
+                            <p>
+                                Explore how buyers, sellers and available
+                                liquidity influence market activity.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="principle">
+                        <span class="principle-number">02</span>
+                        <div>
+                            <h3>Market structure and price behaviour</h3>
+                            <p>
+                                Study trends, ranges, support, resistance
+                                and the behaviour of price.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="principle">
+                        <span class="principle-number">03</span>
+                        <div>
+                            <h3>Cycles and market participation</h3>
+                            <p>
+                                Understand how market conditions, capital
+                                flows and investor participation change
+                                over time.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- MARKETS -->
+        <section class="markets-section">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="section-kicker">Explore the markets</span>
+                    <h2>One platform. Multiple financial markets.</h2>
+                    <p>
+                        Move beyond a single asset class. Explore the
+                        different markets that shape the global financial
+                        system and understand what makes each one move.
+                    </p>
+                </div>
+
+                <div class="markets-grid">
+
+                    <article class="market-item">
+                        <div class="market-symbol">FX</div>
+                        <h3>Forex</h3>
+                        <p>
+                            Explore currency pairs, exchange rates,
+                            central bank influence and global currency flows.
+                        </p>
+                    </article>
+
+                    <article class="market-item">
+                        <div class="market-symbol">₿</div>
+                        <h3>Cryptocurrency</h3>
+                        <p>
+                            Study digital assets, Bitcoin cycles, altcoins,
+                            on-chain activity and crypto market liquidity.
+                        </p>
+                    </article>
+
+                    <article class="market-item">
+                        <div class="market-symbol">↗</div>
+                        <h3>Stocks</h3>
+                        <p>
+                            Understand equities, company valuations,
+                            stock market behaviour and investor activity.
+                        </p>
+                    </article>
+
+                    <article class="market-item">
+                        <div class="market-symbol">◈</div>
+                        <h3>Commodities</h3>
+                        <p>
+                            Explore gold, crude oil and other commodities
+                            influenced by supply, demand and macroeconomic
+                            conditions.
+                        </p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- INTELLIGENCE -->
+        <section class="section container" id="intelligence">
+
+            <div class="intelligence">
+
+                <div class="intelligence-copy">
+                    <span class="section-kicker">Inside Liquidity Atlas</span>
+
+                    <h2>Turn market information into understanding.</h2>
+
+                    <p>
+                        Financial information is everywhere. The challenge
+                        is knowing what matters, how different factors
+                        connect and how to interpret what is happening.
+                    </p>
+
+                    <p>
+                        Liquidity Atlas brings together market exploration,
+                        analytical tools and educational resources to help
+                        users develop a more structured understanding of
+                        financial markets.
+                    </p>
+
+                    <div class="intelligence-list">
+                        <div>
+                            <span class="check">✓</span>
+                            Market exploration and asset research
+                        </div>
+                        <div>
+                            <span class="check">✓</span>
+                            Bitcoin and crypto market intelligence
+                        </div>
+                        <div>
+                            <span class="check">✓</span>
+                            Liquidity-focused market analysis
+                        </div>
+                        <div>
+                            <span class="check">✓</span>
+                            Financial education and learning resources
+                        </div>
+                    </div>
+                </div>
+
+                <div class="intelligence-panel">
+                    <div class="panel-heading">The Liquidity Atlas approach</div>
+
+                    <div class="intelligence-row">
+                        <div class="intelligence-icon">⌕</div>
+                        <div>
+                            <h3>Explore</h3>
+                            <p>
+                                Discover assets and explore different
+                                financial markets.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="intelligence-row">
+                        <div class="intelligence-icon">⌁</div>
+                        <div>
+                            <h3>Understand</h3>
+                            <p>
+                                Learn about liquidity, market structure,
+                                cycles and the forces behind price movements.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="intelligence-row">
+                        <div class="intelligence-icon">◫</div>
+                        <div>
+                            <h3>Analyse</h3>
+                            <p>
+                                Use market information and analytical
+                                resources to investigate market conditions.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="intelligence-row">
+                        <div class="intelligence-icon">↗</div>
+                        <div>
+                            <h3>Develop</h3>
+                            <p>
+                                Build financial knowledge and improve
+                                your ability to interpret market behaviour.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- EDUCATION -->
+        <section class="education-section">
+            <div class="container education-inner">
+
+                <div>
+                    <span class="section-kicker">Atlas Education</span>
+                    <h2>Learn the markets, not just the terminology.</h2>
+                    <p>
+                        Build your understanding of financial instruments,
+                        trading concepts, liquidity and market behaviour
+                        through structured educational resources designed
+                        to make complex ideas easier to understand.
+                    </p>
+                </div>
+
+                <div class="hero-buttons">
+                    <a href="signup.html" class="primary-btn">
+                        Start learning →
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- FINAL CTA -->
+        <section class="final-cta">
+            <span class="section-kicker">Your market journey starts here</span>
+
+            <h2>See beyond the charts. Understand the markets.</h2>
 
             <p>
-                Explore market liquidity across Forex,
-                Cryptocurrency, Stocks and Commodities.
-                Understand how assets move and discover
-                the dynamics behind financial markets.
+                Explore financial markets from a deeper perspective.
+                Develop your knowledge, investigate market behaviour
+                and discover the forces behind global financial activity.
             </p>
 
-            <div class="buttons">
-                <a href="signup.html" class="signup-btn">
-                    Get Started
+            <div class="hero-buttons">
+                <a href="signup.html" class="primary-btn">
+                    Create your account →
                 </a>
-
-                <a href="login.html" class="login-btn">
-                    Login
+                <a href="login.html" class="secondary-btn">
+                    Already a member? Log in
                 </a>
             </div>
         </section>
 
-        <section class="markets">
-            <h2>Explore Financial Markets</h2>
-
-            <div class="market-grid">
-
-                <a class="market-card" href="login.html">
-                    <h3>Forex</h3>
-                    <p>Explore global currency markets.</p>
-                </a>
-
-                <a class="market-card" href="login.html">
-                    <h3>Cryptocurrency</h3>
-                    <p>Understand digital asset liquidity.</p>
-                </a>
-
-                <a class="market-card" href="login.html">
-                    <h3>Stocks</h3>
-                    <p>Explore equity market activity.</p>
-                </a>
-
-                <a class="market-card" href="login.html">
-                    <h3>Commodities</h3>
-                    <p>Explore gold, oil and other assets.</p>
-                </a>
-
-            </div>
-        </section>
     </main>
 
+    <!-- FOOTER -->
     <footer>
-        © 2026 Liquidity Atlas. All rights reserved.
+        <div class="footer-inner">
+
+            <div>
+                <div class="footer-brand">
+                    LIQUIDITY <span>ATLAS</span>
+                </div>
+                <div class="footer-description">
+                    Understand the flow of global financial markets.
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="#intelligence">Platform</a>
+                <a href="login.html">Log in</a>
+                <a href="signup.html">Create account</a>
+            </div>
+
+        </div>
+
+        <div class="footer-copy">
+            © 2026 Liquidity Atlas. All rights reserved.
+            Market information is provided for educational and research
+            purposes and should not be treated as financial advice.
+        </div>
     </footer>
 
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="js/theme.js"></script>
+
 </body>
 </html>
