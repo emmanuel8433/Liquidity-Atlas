@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#000000">
+<title>Trading Chart | Liquidity Atlas</title>
+<style>
+html,body{margin:0;height:100%;background:#000;color:#eaecef;font-family:system-ui,sans-serif}
+body{display:flex;flex-direction:column;height:100vh;height:100dvh}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 12px}
+a{color:#f0b90b;text-decoration:none;font-weight:600}
+button{background:#1e2026;color:#fff;border:0;border-radius:6px;padding:8px 12px}
+#chart{flex:1;min-height:0}
+</style>
+</head>
+<body style="visibility:hidden">
+<header>
+  <a href="dashboard.html">‹ Liquidity Atlas</a>
+  <button id="full" type="button">Full screen</button>
+</header>
+<div id="chart">Loading chart...</div>
+
+<script type="module" src="js/dashboard-guard.js"></script>
+<script src="https://s3.tradingview.com/tv.js"></script>
+<script>
+if (window.TradingView) {
+  new TradingView.widget({
+    container_id: "chart",
+    autosize: true,
+    symbol: "BINANCE:BTCUSDT",
+    interval: "60",
+    timezone: "Africa/Lagos",
+    theme: "dark",
+    style: "1",
+    locale: "en",
+    allow_symbol_change: true,
+    hide_side_toolbar: false,
+    hide_top_toolbar: false,
+    withdateranges: true,
+    details: true,
+    hotlist: true,
+    calendar: true,
+    save_image: true
+  });
+} else {
+  document.getElementById("chart").textContent = "Chart could not load. Check your connection and reload.";
+}
+document.getElementById("full").onclick = () => {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen?.();
+};
+</script>
+</body>
+</html>

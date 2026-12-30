@@ -2278,3 +2278,43 @@ async function initializeBitcoinIntelligence() {
 
 initializeCountdown();
 initializeBitcoinIntelligence();
+
+// Black theme
+const blackStyle = document.createElement("style");
+blackStyle.textContent = `
+  .la-panel, .la-indicator-card, .la-table-shell, .la-chart-box, .la-alert-item {
+    background:#0d0f12; border-color:#23262d;
+  }
+  .la-table th { background:#15171c; color:#9aa2ad; }
+  .la-table td { border-color:#23262d; }
+  .la-table tbody tr:hover { background:#15171c; }
+  .la-score-gauge {
+    background: radial-gradient(circle,#0d0f12 60%,transparent 61%),
+                conic-gradient(#f7931a var(--score,0%),#23262d 0);
+  }
+  .la-score-meter, .la-meter { background:#23262d; }
+  .la-score-meter span { background:#f7931a; }
+  .la-meter span { background:#f7931a; }
+  .la-tag { background:#15171c; color:#f7931a; }
+  .la-action-button, .la-action-button:hover { background:#f7931a; border-color:#f7931a; color:#000; }
+`;
+document.head.appendChild(blackStyle);
+
+const originalCreateChart = createChart;
+createChart = function (containerId, height) {
+  const chart = originalCreateChart(containerId, height);
+  chart.applyOptions({
+    layout: { background: { type: "solid", color: "#000000" }, textColor: "#9aa2ad" },
+    grid: { vertLines: { color: "#15171c" }, horzLines: { color: "#15171c" } },
+    rightPriceScale: { borderColor: "#23262d" },
+    timeScale: { borderColor: "#23262d" }
+  });
+  const addArea = chart.addAreaSeries.bind(chart);
+  chart.addAreaSeries = options => addArea({
+    ...options,
+    lineColor: "#0ecb81",
+    topColor: "rgba(14,203,129,0.22)",
+    bottomColor: "rgba(14,203,129,0)"
+  });
+  return chart;
+};

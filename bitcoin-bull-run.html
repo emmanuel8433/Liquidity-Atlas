@@ -19,6 +19,41 @@
 
     <!-- Lightweight Charts -->
     <script src="https://unpkg.com/lightweight-charts@4.2.2/dist/lightweight-charts.standalone.production.js"></script>
+    <style>
+  html, body.bull-run-body, .bull-run-layout, .bull-run-main, .bull-run-sidebar,
+  .bull-run-header, .bitcoin-intel-nav, .intel-view, .terminal-footer {
+    background:#000 !important; background-image:none !important; color:#eaecef;
+  }
+
+  .bull-run-main section, .btc-stat, .countdown-unit,
+  .bull-run-main [id^="la-"] [class*="card"],
+  .bull-run-main [id^="la-"] [class*="panel"] {
+    background:#0d0f12 !important; background-image:none !important;
+    border:1px solid #23262d !important; border-radius:14px !important;
+    box-shadow:none !important;
+  }
+
+  .bull-run-main section { padding:16px !important; margin:12px 0 !important; min-width:0; }
+  .btc-stat, .countdown-unit { background:#15171c !important; }
+  .bull-run-main h1, .bull-run-main h2, .bull-run-main h3, .btc-stat strong, .countdown-unit strong { color:#fff !important; }
+  .bull-run-main p, .stat-label, .stat-description, .countdown-unit span { color:#9aa2ad !important; }
+  .section-eyebrow, .header-eyebrow { color:#f7931a !important; }
+
+  .intel-nav-btn { background:#0d0f12 !important; color:#9aa2ad !important; border:1px solid #23262d !important; border-radius:20px !important; }
+  .intel-nav-btn.active { color:#f7931a !important; border-color:#f7931a !important; }
+  .intelligence-table th, .intelligence-table td { background:transparent !important; color:#eaecef !important; border-color:#23262d !important; }
+  .chart-container { background:#000 !important; border-radius:10px; overflow:hidden; }
+
+  @media (max-width:700px) {
+    .bull-run-main { padding:10px !important; margin:0 !important; width:100% !important; box-sizing:border-box; }
+    .bitcoin-intel-nav { display:flex !important; overflow-x:auto; gap:8px; }
+    .intel-nav-btn { flex:0 0 auto; }
+    .btc-overview-grid { display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:8px !important; }
+    .countdown-grid { display:grid !important; grid-template-columns:repeat(4,minmax(0,1fr)) !important; gap:6px !important; }
+    .btc-stat strong { font-size:18px !important; overflow-wrap:anywhere; }
+    .table-wrapper { overflow-x:auto; }
+  }
+</style>
 </head>
 
 <body class="bull-run-body">
