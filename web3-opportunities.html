@@ -9,6 +9,7 @@
     <title>Web3 Opportunities | Liquidity Atlas</title>
 
     <link rel="stylesheet" href="css/web3-opportunities.css">
+    <style>[hidden]{display:none!important}</style>
 </head>
 
 <body>
@@ -42,9 +43,9 @@
 
         <nav class="section-nav" aria-label="Web3 sections">
             <a href="#protocol-discovery" class="active">Protocol Discovery</a>
-            <span class="nav-coming">Whale Tracking <small>Planned</small></span>
-            <span class="nav-coming">Smart Money <small>Planned</small></span>
-            <span class="nav-coming">Airdrop Radar <small>Planned</small></span>
+            <a href="#whale-tracking">Whale Tracking</a>
+            <a href="#smart-money">Smart Money</a>
+            <a href="#airdrop-radar">Airdrop Radar</a>
         </nav>
 
         <section class="market-strip" aria-label="Protocol data summary">
@@ -161,6 +162,69 @@
 
         </section>
 
+        <section class="discovery-section" id="whale-tracking" hidden>
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">LIVE TRADES</p>
+                    <h2>Whale Tracking</h2>
+                    <p>Binance trades of $100,000 or more.</p>
+                </div>
+            </div>
+            <div class="table-toolbar">
+                <span>LARGE TRADES</span>
+                <span id="whale-status">Waiting for large trades...</span>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead><tr><th>TIME</th><th>PAIR</th><th>SIDE</th><th>VALUE</th></tr></thead>
+                    <tbody id="whale-table"></tbody>
+                </table>
+            </div>
+            <p class="data-note">These are exchange trades, not identified wallets. A large trade is not a signal to copy.</p>
+        </section>
+
+        <section class="discovery-section" id="smart-money" hidden>
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">PLAN BEFORE YOU TRADE</p>
+                    <h2>Smart Money</h2>
+                    <p>Calculate your position size and reward-to-risk.</p>
+                </div>
+            </div>
+            <div class="filters" id="planner">
+                <label><span>ACCOUNT ($)</span><input type="number" id="p-account" value="1000"></label>
+                <label><span>RISK (%)</span><input type="number" id="p-risk" value="1"></label>
+                <label><span>ENTRY</span><input type="number" id="p-entry"></label>
+                <label><span>STOP</span><input type="number" id="p-stop"></label>
+                <label><span>TARGET</span><input type="number" id="p-target"></label>
+            </div>
+            <div class="table-toolbar"><span id="plan-result">Enter entry, stop and target.</span></div>
+            <p class="data-note">
+                Research wallets:
+                <a href="https://intel.arkm.com" target="_blank" rel="noopener">Arkham</a> ·
+                <a href="https://nansen.ai" target="_blank" rel="noopener">Nansen</a> ·
+                <a href="https://debank.com" target="_blank" rel="noopener">DeBank</a>.
+                Not financial advice. You can lose money.
+            </p>
+        </section>
+
+        <section class="discovery-section" id="airdrop-radar" hidden>
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">RESEARCH CANDIDATES</p>
+                    <h2>Airdrop Radar</h2>
+                    <p>Large protocols with no token listed on DeFiLlama.</p>
+                </div>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead><tr><th>PROTOCOL</th><th>CATEGORY</th><th>TVL</th><th>RESEARCH</th></tr></thead>
+                    <tbody id="airdrop-table"><tr><td colspan="4" class="table-message">Loading...</td></tr></tbody>
+                </table>
+            </div>
+            <p class="data-note">No airdrop is confirmed. Never share your seed phrase or pay to claim.</p>
+        </section>
+
         <footer class="page-footer">
             <span>LIQUIDITY ATLAS</span>
             <span>WEB3 INTELLIGENCE</span>
@@ -169,6 +233,69 @@
     </main>
 
     <script src="js/web3-opportunities.js"></script>
+    <script>
+    (() => {
+        const el = id => document.getElementById(id);
+        const ids = ['protocol-discovery', 'whale-tracking', 'smart-money', 'airdrop-radar'];
+        const safe = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+        let socket, airdropsLoaded = false;
+
+        function whales() {
+            if (socket && socket.readyState < 2) return;
+            const pairs = ['btc', 'eth', 'sol', 'bnb', 'xrp', 'doge'].map(c => c + 'usdt@aggTrade').join('/');
+            socket = new WebSocket('wss://data-stream.binance.vision/stream?streams=' + pairs);
+            socket.onmessage = e => {
+                const d = JSON.parse(e.data).data, value = d.p * d.q;
+                if (value < 100000) return;
+                el('whale-status').textContent = 'Live';
+                el('whale-table').insertAdjacentHTML('afterbegin',
+                    `<tr><td>${new Date(d.T).toLocaleTimeString()}</td><td>${d.s}</td><td>${d.m ? 'Sell' : 'Buy'}</td><td>$${Math.round(value).toLocaleString()}</td></tr>`);
+                if (el('whale-table').rows.length > 40) el('whale-table').deleteRow(-1);
+            };
+            socket.onclose = () => el('whale-status').textContent = 'Disconnected. Open this tab again to retry.';
+        }
+
+        async function airdrops() {
+            if (airdropsLoaded) return;
+            airdropsLoaded = true;
+            try {
+                const data = await (await fetch('https://api.llama.fi/protocols')).json();
+                el('airdrop-table').innerHTML = data
+                    .filter(p => p.category !== 'CEX' && (!p.symbol || p.symbol === '-') && !p.gecko_id && !p.parentProtocol)
+                    .sort((a, b) => b.tvl - a.tvl)
+                    .slice(0, 25)
+                    .map(p => `<tr><td>${safe(p.name)}</td><td>${safe(p.category)}</td><td>$${((p.tvl || 0) / 1e6).toFixed(1)}M</td><td><a href="https://defillama.com/protocol/${encodeURIComponent(p.slug)}" target="_blank" rel="noopener">View</a></td></tr>`)
+                    .join('');
+            } catch (error) {
+                airdropsLoaded = false;
+                el('airdrop-table').innerHTML = '<tr><td colspan="4" class="table-message">Could not load. Open this tab again to retry.</td></tr>';
+            }
+        }
+
+        function show() {
+            const id = ids.includes(location.hash.slice(1)) ? location.hash.slice(1) : ids[0];
+            ids.forEach(s => el(s).hidden = s !== id);
+            document.querySelector('.market-strip').hidden = id !== ids[0];
+            document.querySelectorAll('.section-nav a').forEach(a =>
+                a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+            if (id === 'whale-tracking') whales();
+            if (id === 'airdrop-radar') airdrops();
+        }
+
+        el('planner').addEventListener('input', () => {
+            const [account, risk, entry, stop, target] =
+                ['account', 'risk', 'entry', 'stop', 'target'].map(n => Number(el('p-' + n).value));
+            const gap = Math.abs(entry - stop);
+            const valid = account > 0 && risk > 0 && entry > 0 && stop > 0 && target > 0 && gap > 0 && (target - entry) * (entry - stop) > 0;
+            el('plan-result').textContent = valid
+                ? `Size: ${(account * risk / 100 / gap).toPrecision(4)} units · Risk: $${(account * risk / 100).toFixed(2)} · Reward:risk ${(Math.abs(target - entry) / gap).toFixed(2)}`
+                : 'Check your numbers. Stop and target go on opposite sides of entry.';
+        });
+
+        window.addEventListener('hashchange', show);
+        show();
+    })();
+    </script>
 <p style="text-align:center;font-size:12px;opacity:.8;padding:16px">Liquidity Atlas is an independent educational project, not affiliated with or endorsed by any company, exchange or asset named here. <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
 </body>
 </html>

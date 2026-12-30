@@ -1,372 +1,107 @@
-
-
 import { supabase } from "./supabase.js";
 
-// =========================================
-// ELEMENTS
-// =========================================
+const $ = id => document.getElementById(id);
+const sidebar = $("sidebar");
+const menuToggle = $("menu-toggle");
+const overlay = $("sidebar-overlay");
 
-const sidebar = document.getElementById("sidebar");
-const menuToggle = document.getElementById("menu-toggle");
-const sidebarOverlay = document.getElementById("sidebar-overlay");
-
-const userName = document.getElementById("user-name");
-const topbarUserName = document.getElementById("topbar-user-name");
-const currentDate = document.getElementById("current-date");
-
-const chartContainer = document.getElementById("market-chart");
-const chartTitle = document.getElementById("chart-instrument-title");
-const symbolSelect = document.getElementById("chart-symbol");
-
-const timeframeButtons = [
-    ...document.querySelectorAll(".timeframe-button")
-];
-
-const focusButtons = [
-    ...document.querySelectorAll(".focus-item")
-];
-
-// =========================================
-// CHART SETTINGS
-// =========================================
-
-let selectedSymbol = "OANDA:XAUUSD";
-let selectedInterval = "240";
-
-const instrumentNames = {
-    "OANDA:XAUUSD": "Gold / US Dollar",
-    "OANDA:EURUSD": "Euro / US Dollar",
-    "SP:SPX": "S&P 500"
-};
-
-let chartRequest = 0;
-
-// =========================================
-// DATE
-// =========================================
-
-if (currentDate) {
-    currentDate.textContent = new Intl.DateTimeFormat("en-NG", {
-        weekday: "long",
-        day: "numeric",
-        month: "long",
-        year: "numeric"
-    }).format(new Date());
-}
-
-// =========================================
-// USER SESSION
-// =========================================
-
+// Account
 async function loadUser() {
     try {
         const { data, error } = await supabase.auth.getUser();
-
-        if (error || !data?.user) {
-            return;
-        }
-
+        if (error || !data?.user) return;
         const user = data.user;
-
-        const name =
-            user.user_metadata?.full_name ||
-            user.user_metadata?.name ||
-            user.email?.split("@")[0] ||
-            "User";
-
-        if (userName) {
-            userName.textContent = name;
-        }
-
-        if (topbarUserName) {
-            topbarUserName.textContent = name;
-        }
-
+        const name = user.user_metadata?.full_name || user.user_metadata?.name ||
+            user.email?.split("@")[0] || "User";
+        ["user-name", "topbar-user-name", "welcome-name"].forEach(id => $(id).textContent = name);
     } catch (error) {
         console.error("Unable to load account information:", error);
     }
 }
 
-// =========================================
-// SIGN OUT
-// =========================================
-
-document.getElementById("logout-button")?.addEventListener(
-    "click",
-    async () => {
-        const button = document.getElementById("logout-button");
-
-        if (button) {
-            button.disabled = true;
-        }
-
-        try {
-            const { error } = await supabase.auth.signOut();
-
-            if (error) {
-                throw error;
-            }
-
-            window.location.replace("login.html");
-
-        } catch (error) {
-            console.error("Sign out failed:", error);
-
-            alert("Unable to sign out. Please try again.");
-
-            if (button) {
-                button.disabled = false;
-            }
-        }
-    }
-);
-
-// =========================================
-// MOBILE SIDEBAR
-// =========================================
-
-function openSidebar() {
-    if (!sidebar) return;
-
-    sidebar.classList.add("open");
-    sidebarOverlay?.classList.add("open");
-
-    menuToggle?.setAttribute("aria-expanded", "true");
-    menuToggle?.setAttribute("aria-label", "Close navigation");
-
-    document.body.classList.add("sidebar-open");
-}
-
-function closeSidebar() {
-    sidebar?.classList.remove("open");
-    sidebarOverlay?.classList.remove("open");
-
-    menuToggle?.setAttribute("aria-expanded", "false");
-    menuToggle?.setAttribute("aria-label", "Open navigation");
-
-    document.body.classList.remove("sidebar-open");
-}
-
-menuToggle?.addEventListener("click", () => {
-    const isOpen = sidebar?.classList.contains("open");
-
-    if (isOpen) {
-        closeSidebar();
-    } else {
-        openSidebar();
-    }
-});
-
-sidebarOverlay?.addEventListener("click", closeSidebar);
-
-sidebar?.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", closeSidebar);
-});
-
-document.addEventListener("keydown", event => {
-    if (event.key === "Escape") {
-        closeSidebar();
-    }
-});
-
-window.addEventListener("resize", () => {
-    if (window.innerWidth > 820) {
-        closeSidebar();
-    }
-});
-
-// =========================================
-// LOAD TRADINGVIEW LIBRARY
-// =========================================
-
-function loadTradingViewLibrary() {
-    if (window.TradingView?.widget) {
-        return Promise.resolve();
-    }
-
-    return new Promise((resolve, reject) => {
-        const existingScript = document.querySelector(
-            'script[data-tradingview-loader="true"]'
-        );
-
-        if (existingScript) {
-            existingScript.addEventListener("load", resolve, {
-                once: true
-            });
-
-            existingScript.addEventListener("error", reject, {
-                once: true
-            });
-
-            return;
-        }
-
-        const script = document.createElement("script");
-
-        script.src = "https://s3.tradingview.com/tv.js";
-        script.async = true;
-        script.dataset.tradingviewLoader = "true";
-
-        script.onload = resolve;
-
-        script.onerror = () => {
-            reject(
-                new Error("TradingView library could not be loaded.")
-            );
-        };
-
-        document.head.appendChild(script);
-    });
-}
-
-// =========================================
-// RENDER MARKET CHART
-// =========================================
-
-async function renderMarketChart() {
-    if (!chartContainer) return;
-
-    const requestNumber = ++chartRequest;
-
-    chartContainer.innerHTML = `
-        <div class="chart-loading">
-            Loading ${instrumentNames[selectedSymbol]} chart...
-        </div>
-    `;
-
+$("logout-button")?.addEventListener("click", async event => {
+    const button = event.currentTarget;
+    button.disabled = true;
     try {
-        await loadTradingViewLibrary();
-
-        if (requestNumber !== chartRequest) return;
-
-        if (!window.TradingView?.widget) {
-            throw new Error("TradingView chart library is unavailable.");
-        }
-
-        chartContainer.innerHTML = "";
-
-        new window.TradingView.widget({
-            autosize: true,
-            symbol: selectedSymbol,
-            interval: selectedInterval,
-            timezone: "Etc/UTC",
-            theme: "dark",
-            style: "1",
-            locale: "en",
-            enable_publishing: false,
-            allow_symbol_change: false,
-            hide_top_toolbar: false,
-            hide_legend: false,
-            hide_side_toolbar: false,
-            save_image: false,
-            calendar: false,
-            withdateranges: true,
-            details: false,
-            hotlist: false,
-            studies: [
-                "Volume@tv-basicstudies"
-            ],
-            support_host: "https://www.tradingview.com",
-            container_id: "market-chart"
-        });
-
-        if (chartTitle) {
-            chartTitle.textContent =
-                instrumentNames[selectedSymbol] || selectedSymbol;
-        }
-
+        const { error } = await supabase.auth.signOut();
+        if (error) throw error;
+        window.location.replace("login.html");
     } catch (error) {
-        console.error("Market chart error:", error);
+        console.error("Sign out failed:", error);
+        alert("Unable to sign out. Please try again.");
+        button.disabled = false;
+    }
+});
 
-        if (requestNumber !== chartRequest) return;
+// Mobile menu
+function setSidebar(open) {
+    sidebar?.classList.toggle("open", open);
+    overlay?.classList.toggle("open", open);
+    document.body.classList.toggle("sidebar-open", open);
+    menuToggle?.setAttribute("aria-expanded", String(open));
+    menuToggle?.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+}
+menuToggle?.addEventListener("click", () => setSidebar(!sidebar.classList.contains("open")));
+overlay?.addEventListener("click", () => setSidebar(false));
+sidebar?.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setSidebar(false)));
+document.addEventListener("keydown", e => e.key === "Escape" && setSidebar(false));
+window.addEventListener("resize", () => window.innerWidth > 820 && setSidebar(false));
 
-        chartContainer.innerHTML = `
-            <div class="chart-loading">
-                Chart unavailable. Check your internet connection and reload the page.
-            </div>
-        `;
+// Date and market hours
+$("current-date").textContent = new Intl.DateTimeFormat("en-NG", { dateStyle: "medium" }).format(new Date());
+
+function marketStatus() {
+    const now = new Date();
+    const day = now.getUTCDay(), hour = now.getUTCHours();
+    const forexClosed = day === 6 || (day === 5 && hour >= 21) || (day === 0 && hour < 21);
+    $("forex-status").textContent = forexClosed ? "Closed" : "Open";
+
+    const ny = new Date(now.toLocaleString("en-US", { timeZone: "America/New_York" }));
+    const minutes = ny.getHours() * 60 + ny.getMinutes();
+    const open = ny.getDay() > 0 && ny.getDay() < 6 && minutes >= 570 && minutes < 960;
+    $("stock-status").textContent = open ? "Open" : "Closed";
+}
+
+// Crypto data from CoinGecko
+const URL_COINS = "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=bitcoin,ethereum,solana,binancecoin,ripple,cardano,dogecoin,tron&order=market_cap_desc";
+
+const safe = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const money = n => n == null ? "Unavailable" : "$" + n.toLocaleString("en-US", { maximumSignificantDigits: 6 });
+const big = n => n == null ? "Unavailable" : "$" + new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 }).format(n);
+const change = n => n == null ? "<span>-</span>" :
+    `<span class="${n >= 0 ? "up" : "down"}">${n >= 0 ? "+" : ""}${n.toFixed(2)}%</span>`;
+
+let hasData = false;
+
+async function loadMarkets() {
+    try {
+        const response = await fetch(URL_COINS);
+        if (!response.ok) throw new Error("Data request failed");
+        const data = await response.json();
+        const main = ["btc", "eth", "sol"];
+
+        $("coins").innerHTML = data.filter(c => main.includes(c.symbol)).map(c => `
+            <div class="box">${safe(c.name)}<b>${money(c.current_price)}</b>
+            ${change(c.price_change_percentage_24h)} in 24h<br>
+            Volume ${big(c.total_volume)} · Market cap ${big(c.market_cap)}</div>`).join("");
+
+        $("assets").innerHTML = `<div class="line"><span>Asset</span><span>Price</span><span>24h</span></div>` +
+            data.map(c => `<div class="line"><span>${safe(c.name)} (${safe(c.symbol.toUpperCase())})<small>Vol ${big(c.total_volume)}</small></span>
+            <span>${money(c.current_price)}</span>${change(c.price_change_percentage_24h)}</div>`).join("");
+
+        const up = data.filter(c => c.price_change_percentage_24h > 0).length;
+        $("summary").textContent = `${up} of ${data.length} tracked coins are up over 24 hours.`;
+        $("updated").textContent = `Source: CoinGecko. Fetched ${new Date().toLocaleTimeString()}.`;
+        hasData = true;
+    } catch (error) {
+        console.error("Market data error:", error);
+        if (hasData) $("updated").textContent = "Could not refresh. Showing the last figures loaded.";
+        else $("summary").textContent = "Market data is unavailable. It will retry in a minute.";
     }
 }
 
-// =========================================
-// SELECT MARKET
-// =========================================
-
-function setSelectedInstrument(symbol) {
-    if (!instrumentNames[symbol]) return;
-
-    selectedSymbol = symbol;
-
-    if (symbolSelect) {
-        symbolSelect.value = symbol;
-    }
-
-    focusButtons.forEach(button => {
-        const active = button.dataset.symbol === symbol;
-
-        button.classList.toggle("is-selected", active);
-
-        button.setAttribute(
-            "aria-pressed",
-            String(active)
-        );
-    });
-
-    renderMarketChart();
-}
-
-symbolSelect?.addEventListener("change", event => {
-    setSelectedInstrument(event.target.value);
-});
-
-focusButtons.forEach(button => {
-    button.addEventListener("click", () => {
-        setSelectedInstrument(button.dataset.symbol);
-    });
-});
-
-// =========================================
-// TIMEFRAME SELECTION
-// =========================================
-
-timeframeButtons.forEach(button => {
-    button.addEventListener("click", () => {
-        const interval = button.dataset.interval;
-
-        if (!interval || interval === selectedInterval) return;
-
-        selectedInterval = interval;
-
-        timeframeButtons.forEach(item => {
-            const active = item === button;
-
-            item.classList.toggle("is-active", active);
-
-            item.setAttribute(
-                "aria-pressed",
-                String(active)
-            );
-        });
-
-        renderMarketChart();
-    });
-});
-
-// =========================================
-// INITIALIZE DASHBOARD
-// =========================================
-
-async function initializeDashboard() {
-    await loadUser();
-    await renderMarketChart();
-}
-
-initializeDashboard();
-
-// =========================================
-// INITIALIZE ICONS
-// =========================================
-
-if (window.lucide?.createIcons) {
-    window.lucide.createIcons();
-}
+loadUser();
+marketStatus();
+loadMarkets();
+setInterval(() => { marketStatus(); loadMarkets(); }, 60000);
+window.lucide?.createIcons();
